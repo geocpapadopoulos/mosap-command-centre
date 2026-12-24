@@ -1734,23 +1734,64 @@
           studies: homeProjects.filter(function (p) { return projectGroupKey(p) === "studies"; }).length
         };
 
-        var groups = [
-          {
-            key: "portals",
-            title: "Πύλες & Εφαρμογές",
-            items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "portals"; })
-          },
-          {
-            key: "dashboards",
-            title: "Πίνακες Δεδομένων & Προβλεπτικής",
-            items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "dashboards"; })
-          },
-          {
-            key: "studies",
-            title: "Μελέτες, Εκθέσεις & Εσωτερικά Έργα",
-            items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "studies"; })
-          }
-        ];
+        var topIds = {
+          "ba97b67f-ab10-4399-b891-f8d9f30e8f3e": 1,
+          "32d75d10-d7a3-45dc-ac35-5be0ef6f59f7": 2
+        };
+        var bottomIds = {
+          "de7946fa-71eb-4c4f-87d2-ba9de3ba9414": 1
+        };
+        var groups;
+        if (hf.category === "all") {
+          var topItems = filteredProjects.filter(function (p) { return !!topIds[p.id]; }).sort(function (a, b) { return topIds[a.id] - topIds[b.id]; });
+          var bottomItems = filteredProjects.filter(function (p) { return !!bottomIds[p.id]; });
+          var middleProjects = filteredProjects.filter(function (p) { return !topIds[p.id] && !bottomIds[p.id]; });
+          groups = [
+            {
+              key: "featured",
+              title: "Κύρια Εργαλεία & Πρόβλεψη",
+              items: topItems
+            },
+            {
+              key: "portals",
+              title: "Πύλες & Εφαρμογές",
+              items: middleProjects.filter(function (p) { return projectGroupKey(p) === "portals"; })
+            },
+            {
+              key: "dashboards",
+              title: "Πίνακες Δεδομένων & Προβλεπτικής",
+              items: middleProjects.filter(function (p) { return projectGroupKey(p) === "dashboards"; })
+            },
+            {
+              key: "studies",
+              title: "Μελέτες, Εκθέσεις & Εσωτερικά Έργα",
+              items: middleProjects.filter(function (p) { return projectGroupKey(p) === "studies"; })
+            },
+            {
+              key: "bottom",
+              title: "Λοιπές Πύλες",
+              items: bottomItems
+            }
+          ];
+        } else {
+          groups = [
+            {
+              key: "portals",
+              title: "Πύλες & Εφαρμογές",
+              items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "portals"; })
+            },
+            {
+              key: "dashboards",
+              title: "Πίνακες Δεδομένων & Προβλεπτικής",
+              items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "dashboards"; })
+            },
+            {
+              key: "studies",
+              title: "Μελέτες, Εκθέσεις & Εσωτερικά Έργα",
+              items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "studies"; })
+            }
+          ];
+        }
 
         var html = "";
         html += '<div class="page-header">';
