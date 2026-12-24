@@ -1167,6 +1167,11 @@
       .mobile-tasks-list { display: flex; }
       .gate-card { padding: 28px 20px 24px; }
     }
+    .home-proj-filter-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .home-proj-filter-grid.has-reset { grid-template-columns: 1.8fr 1fr auto; }
+    @media (max-width: 640px) {
+      .home-proj-filter-grid, .home-proj-filter-grid.has-reset { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1248,8 +1253,8 @@
         <nav class="nav-tabs" aria-label="Κύρια πλοήγηση">
           <button class="nav-tab active" data-tab="home">Αρχική</button>
           <button class="nav-tab" data-tab="tasks">Εργασίες <span class="nav-count" id="nav-tasks-count">0</span></button>
-          <button class="nav-tab" data-tab="notes">Σημειώσεις &amp; METIS <span class="nav-count" id="nav-notes-count">0</span></button>
-          <button class="nav-tab" data-tab="projects">Έργα &amp; Πύλες <span class="nav-count" id="nav-projects-count">0</span></button>
+          <button class="nav-tab" data-tab="notes">Σημειώσεις & METIS <span class="nav-count" id="nav-notes-count">0</span></button>
+          <button class="nav-tab" data-tab="projects">Έργα & Πύλες <span class="nav-count" id="nav-projects-count">0</span></button>
         </nav>
 
         <div class="user-area">
@@ -1328,6 +1333,11 @@
           status: "all",
           search: ""
         },
+        homeProjectFilters: {
+          category: "all",
+          access: "all",
+          search: ""
+        },
         realtimeChannel: null,
         loginEmail: ""
       };
@@ -1337,10 +1347,10 @@
       function esc(str) {
         if (str === null || str === undefined) return "";
         return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """)
           .replace(/'/g, "&#39;");
       }
 
@@ -1681,6 +1691,20 @@
       }
 
       /* ----- TAB 1: HOME ----- */
+      function projectGroupKey(p) {
+        if (p.category === "portal" || p.category === "tool") return "portals";
+        if (p.category === "dashboard") return "dashboards";
+        return "studies";
+      }
+
+      function projectAccessKey(p) {
+        if (p.status === "draft" || (!p.url && p.status !== "internal")) return "unpublished";
+        if (!p.url) return "internal";
+        var note = String(p.access_note || "").toLowerCase();
+        if (note.indexOf("περιορισμ") >= 0 || note.indexOf("ιδιωτ") >= 0 || note.indexOf("εξουσιοδοτημ") >= 0) return "restricted";
+        return "public";
+      }
+
       function renderHome() {
         var activeProjects = state.projects.filter(function (p) { return p.status === "active"; }).length;
         var pendingCount = state.tasks.filter(function (t) { return t.status === "pending"; }).length;
@@ -1689,18 +1713,41 @@
         var overdueCount = state.tasks.filter(isOverdue).length;
 
         var homeProjects = state.projects.filter(function (p) { return p.show_on_home !== false; });
+        var hf = state.homeProjectFilters;
+        var hq = hf.search.trim().toLowerCase();
+        var filteredProjects = homeProjects.filter(function (p) {
+          if (hf.category !== "all" && projectGroupKey(p) !== hf.category) return false;
+          if (hf.access !== "all" && projectAccessKey(p) !== hf.access) return false;
+          if (hq) {
+            var hay = [p.title_el, p.short_label, p.description_el, p.access_note, p.slug].join(" ").toLowerCase();
+            if (hay.indexOf(hq) < 0) return false;
+          }
+          return true;
+        });
+        var isFiltered = hf.category !== "all" || hf.access !== "all" || hq !== "";
+
+        var catCounts = {
+          all: homeProjects.length,
+          portals: homeProjects.filter(function (p) { return projectGroupKey(p) === "portals"; }).length,
+          dashboards: homeProjects.filter(function (p) { return projectGroupKey(p) === "dashboards"; }).length,
+          studies: homeProjects.filter(function (p) { return projectGroupKey(p) === "studies"; }).length
+        };
+
         var groups = [
           {
+            key: "portals",
             title: "Πύλες & Εφαρμογές",
-            items: homeProjects.filter(function (p) { return p.category === "portal" || p.category === "tool"; })
+            items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "portals"; })
           },
           {
+            key: "dashboards",
             title: "Πίνακες Δεδομένων & Προβλεπτικής",
-            items: homeProjects.filter(function (p) { return p.category === "dashboard"; })
+            items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "dashboards"; })
           },
           {
+            key: "studies",
             title: "Μελέτες, Εκθέσεις & Εσωτερικά Έργα",
-            items: homeProjects.filter(function (p) { return p.category === "report" || p.category === "study"; })
+            items: filteredProjects.filter(function (p) { return projectGroupKey(p) === "studies"; })
           }
         ];
 
@@ -1708,7 +1755,7 @@
         html += '<div class="page-header">';
         html += '  <div>';
         html += '    <h1 class="page-title">Αρχική Επισκόπηση ΜοΣΑΠ</h1>';
-        html += '    <p class="page-sub">Άμεση πρόσβαση σε όλες τις πύλες, τους πίνακες, τις μελέτες και τη ζωντανή ροή εργασιών της Μονάδας.</p>';
+        html += '    <p class="page-sub">Άμεση πρόσβαση στη ζωντανή λίστα εργασιών, σε όλες τις πύλες, τους πίνακες και τις μελέτες της Μονάδας.</p>';
         html += '  </div>';
         html += '  <div class="header-actions">';
         if (state.isAssigner) {
@@ -1720,11 +1767,6 @@
 
         // KPI Strip
         html += '<div class="kpi-grid">';
-        html += '  <div class="kpi-card" style="--kpi-accent:var(--cobalt);" data-jump-tab="projects">';
-        html += '    <div class="kpi-label">Ενεργά Έργα</div>';
-        html += '    <div class="kpi-value">' + activeProjects + '</div>';
-        html += '    <div class="kpi-meta">Σύνολο ' + state.projects.length + ' καταχωρισμένα έργα</div>';
-        html += '  </div>';
         html += '  <div class="kpi-card" style="--kpi-accent:var(--warn);" data-jump-tasks="pending">';
         html += '    <div class="kpi-label">Σε Αναμονή</div>';
         html += '    <div class="kpi-value">' + pendingCount + '</div>';
@@ -1738,57 +1780,22 @@
         html += '  <div class="kpi-card" style="--kpi-accent:var(--success);" data-jump-tasks="delivered">';
         html += '    <div class="kpi-label">Παραδόθηκαν</div>';
         html += '    <div class="kpi-value">' + deliveredCount + '</div>';
-        html += '    <div class="kpi-meta">' + state.notes.length + ' σημειώσεις &amp; METIS</div>';
+        html += '    <div class="kpi-meta">' + state.notes.length + ' σημειώσεις & METIS</div>';
+        html += '  </div>';
+        html += '  <div class="kpi-card" style="--kpi-accent:var(--cobalt);" data-jump-tab="projects">';
+        html += '    <div class="kpi-label">Ενεργά Έργα</div>';
+        html += '    <div class="kpi-value">' + activeProjects + '</div>';
+        html += '    <div class="kpi-meta">Σύνολο ' + state.projects.length + ' καταχωρισμένα έργα</div>';
         html += '  </div>';
         html += '</div>';
 
-        // ALL PROJECTS AS PROMINENT BUTTONS
+        // LIVE TASKS LIST (elevated right below KPI strip, full width)
+        var topTasks = state.tasks.filter(function (t) { return t.status !== "delivered"; }).slice(0, 8);
+        if (topTasks.length === 0) topTasks = state.tasks.slice(0, 8);
         html += '<div class="section-block">';
-        html += '  <div class="section-head">';
-        html += '    <h2 class="section-title"><span class="section-rule"></span>Όλα τα Έργα, Πύλες &amp; Μελέτες ΜοΣΑΠ (' + homeProjects.length + ')</h2>';
-        html += '    <button class="btn btn-secondary btn-sm" data-jump-tab="projects">Διαχείριση Μητρώου Έργων</button>';
-        html += '  </div>';
-
-        groups.forEach(function (g) {
-          if (g.items.length === 0) return;
-          html += '<div class="cat-group">';
-          html += '  <h3 class="cat-label">' + esc(g.title) + ' <span class="cat-count">' + g.items.length + '</span></h3>';
-          html += '  <div class="projects-grid">';
-          g.items.forEach(function (p) {
-            var accent = p.accent_color || "#0047AB";
-            if (p.url) {
-              html += '<a class="proj-btn" style="--accent:' + esc(accent) + ';" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">';
-            } else {
-              html += '<button type="button" class="proj-btn" style="--accent:' + esc(accent) + ';" data-open-project="' + esc(p.id) + '">';
-            }
-            html += '  <div>';
-            html += '    <div class="proj-top">';
-            html += '      <div class="proj-icon-wrap">' + iconSvg(p.icon, 18) + '</div>';
-            html += '      <h4 class="proj-title">' + esc(p.title_el) + '</h4>';
-            html += '      <span class="proj-ext" aria-hidden="true">' + iconSvg(p.url ? "external" : "folder", 15) + '</span>';
-            html += '    </div>';
-            html += '    <p class="proj-desc">' + esc(p.description_el) + '</p>';
-            html += '  </div>';
-            html += '  <div class="proj-foot">';
-            html +=      accessBadgeForProject(p);
-            html += '    <span style="font-size:0.74rem;font-weight:600;color:var(--cobalt);">' + (p.url ? "Άνοιγμα συνδέσμου" : "Λεπτομέρειες αρχείου") + '</span>';
-            html += '  </div>';
-            html += (p.url ? '</a>' : '</button>');
-          });
-          html += '  </div>';
-          html += '</div>';
-        });
-        html += '</div>';
-
-        // Snapshot Split: Upcoming Tasks + Recent Notes
-        var topTasks = state.tasks.filter(function (t) { return t.status !== "delivered"; }).slice(0, 5);
-        if (topTasks.length === 0) topTasks = state.tasks.slice(0, 5);
-        var topNotes = state.notes.slice(0, 4);
-
-        html += '<div class="home-split">';
         html += '  <div class="panel">';
         html += '    <div class="panel-head">';
-        html += '      <h3 class="panel-title">Ζωντανή Λίστα Εργασιών</h3>';
+        html += '      <h2 class="section-title" style="margin:0;"><span class="section-rule"></span>Ζωντανή Λίστα Εργασιών</h2>';
         html += '      <button class="btn btn-secondary btn-sm" data-jump-tab="tasks">Όλες οι εργασίες (' + state.tasks.length + ')</button>';
         html += '    </div>';
         html += '    <div style="overflow-x:auto;">';
@@ -1796,15 +1803,15 @@
           html += '      <div class="panel-body" style="color:var(--text-soft);">Δεν υπάρχουν καταχωρισμένες εργασίες.</div>';
         } else {
           html += '      <table class="tasks-table">';
-          html += '        <thead><tr><th>Ημ. Ανάθεσης</th><th>Τίτλος Εργασίας</th><th>Υπεύθυνος</th><th>Προθεσμία</th><th>Κατάσταση</th></tr></thead>';
+          html += '        <thead><tr><th>Ημερομηνία Ανάθεσης</th><th>Τίτλος Εργασίας</th><th>Υπεύθυνος</th><th>Προθεσμία</th><th>Κατάσταση</th></tr></thead>';
           html += '        <tbody>';
           topTasks.forEach(function (t) {
             html += '<tr>';
             html += '  <td style="white-space:nowrap;">' + esc(formatDateEL(t.assigned_date)) + '</td>';
             html += '  <td><div class="task-title-main">' + esc(t.title) + '</div></td>';
-            html += '  <td><span class="badge badge-navy">' + esc(t.assignee) + '</span></td>';
+            html += '  <td style="white-space:nowrap;"><span class="badge badge-navy">' + esc(t.assignee) + '</span></td>';
             html += '  <td style="white-space:nowrap;">' + deadlineHtml(t.deadline, t.status) + '</td>';
-            html += '  <td>' + statusBadge(t.status) + '</td>';
+            html += '  <td style="white-space:nowrap;">' + statusBadge(t.status) + '</td>';
             html += '</tr>';
           });
           html += '        </tbody>';
@@ -1812,10 +1819,84 @@
         }
         html += '    </div>';
         html += '  </div>';
+        html += '</div>';
 
+        // ALL PROJECTS AS PROMINENT BUTTONS WITH FILTER BAR
+        html += '<div class="section-block">';
+        html += '  <div class="section-head">';
+        html += '    <h2 class="section-title"><span class="section-rule"></span>Όλα τα Έργα, Πύλες & Μελέτες ΜοΣΑΠ (' + (isFiltered ? filteredProjects.length + ' από ' + homeProjects.length : homeProjects.length) + ')</h2>';
+        html += '    <button class="btn btn-secondary btn-sm" data-jump-tab="projects">Διαχείριση Μητρώου Έργων</button>';
+        html += '  </div>';
+
+        html += '  <div class="filter-tabs" style="margin-bottom:10px;">';
+        var homeTabs = [
+          { key: "all", label: "Όλα" },
+          { key: "portals", label: "Πύλες & Εφαρμογές" },
+          { key: "dashboards", label: "Πίνακες Δεδομένων & Προβλεπτικής" },
+          { key: "studies", label: "Μελέτες & Εσωτερικά Έργα" }
+        ];
+        homeTabs.forEach(function (ht) {
+          html += '<button type="button" class="filter-pill' + (hf.category === ht.key ? ' active' : '') + '" data-home-proj-cat="' + ht.key + '">';
+          html += esc(ht.label) + ' <span class="filter-pill-count">' + catCounts[ht.key] + '</span>';
+          html += '</button>';
+        });
+        html += '  </div>';
+
+        html += '  <div class="home-proj-filter-grid' + (isFiltered ? ' has-reset' : '') + '">';
+        html += '    <input id="home-proj-search" class="input" type="search" placeholder="Αναζήτηση έργου, πύλης ή μελέτης..." value="' + esc(hf.search) + '" />';
+        html += '    <select id="home-proj-access" class="select">';
+        html += '      <option value="all"' + (hf.access === "all" ? ' selected' : '') + '>Όλες οι προσβάσεις</option>';
+        html += '      <option value="public"' + (hf.access === "public" ? ' selected' : '') + '>Δημόσιοι σύνδεσμοι</option>';
+        html += '      <option value="restricted"' + (hf.access === "restricted" ? ' selected' : '') + '>Περιορισμένη / Ιδιωτικοί</option>';
+        html += '      <option value="internal"' + (hf.access === "internal" ? ' selected' : '') + '>Εσωτερικά αρχεία</option>';
+        html += '      <option value="unpublished"' + (hf.access === "unpublished" ? ' selected' : '') + '>Μη δημοσιευμένα</option>';
+        html += '    </select>';
+        if (isFiltered) {
+          html += '    <button type="button" id="home-proj-reset" class="btn btn-secondary">Καθαρισμός</button>';
+        }
+        html += '  </div>';
+
+        if (filteredProjects.length === 0) {
+          html += '  <div class="empty-state">Δεν βρέθηκαν έργα με τα επιλεγμένα φίλτρα. <button type="button" class="btn btn-secondary btn-sm" id="home-proj-reset-empty" style="margin-left:8px;">Εμφάνιση όλων</button></div>';
+        } else {
+          groups.forEach(function (g) {
+            if (g.items.length === 0) return;
+            html += '<div class="cat-group">';
+            html += '  <h3 class="cat-label">' + esc(g.title) + ' <span class="cat-count">' + g.items.length + '</span></h3>';
+            html += '  <div class="projects-grid">';
+            g.items.forEach(function (p) {
+              var accent = p.accent_color || "#0047AB";
+              if (p.url) {
+                html += '<a class="proj-btn" style="--accent:' + esc(accent) + ';" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">';
+              } else {
+                html += '<button type="button" class="proj-btn" style="--accent:' + esc(accent) + ';" data-open-project="' + esc(p.id) + '">';
+              }
+              html += '  <div>';
+              html += '    <div class="proj-top">';
+              html += '      <div class="proj-icon-wrap">' + iconSvg(p.icon, 18) + '</div>';
+              html += '      <h4 class="proj-title">' + esc(p.title_el) + '</h4>';
+              html += '      <span class="proj-ext" aria-hidden="true">' + iconSvg(p.url ? "external" : "folder", 15) + '</span>';
+              html += '    </div>';
+              html += '    <p class="proj-desc">' + esc(p.description_el) + '</p>';
+              html += '  </div>';
+              html += '  <div class="proj-foot">';
+              html +=      accessBadgeForProject(p);
+              html += '    <span style="font-size:0.74rem;font-weight:600;color:var(--cobalt);">' + (p.url ? "Άνοιγμα συνδέσμου" : "Λεπτομέρειες αρχείου") + '</span>';
+              html += '  </div>';
+              html += (p.url ? '</a>' : '</button>');
+            });
+            html += '  </div>';
+            html += '</div>';
+          });
+        }
+        html += '</div>';
+
+        // Recent Notes & METIS
+        var topNotes = state.notes.slice(0, 4);
+        html += '<div class="section-block">';
         html += '  <div class="panel">';
         html += '    <div class="panel-head">';
-        html += '      <h3 class="panel-title">Πρόσφατες Σημειώσεις &amp; METIS</h3>';
+        html += '      <h3 class="panel-title">Πρόσφατες Σημειώσεις & METIS</h3>';
         html += '      <button class="btn btn-secondary btn-sm" data-jump-tab="notes">Όλες (' + state.notes.length + ')</button>';
         html += '    </div>';
         html += '    <div class="panel-body">';
@@ -1838,6 +1919,40 @@
         html += '</div>';
 
         $("tab-home").innerHTML = html;
+
+        $("tab-home").querySelectorAll("[data-home-proj-cat]").forEach(function (btn) {
+          btn.onclick = function () {
+            state.homeProjectFilters.category = btn.getAttribute("data-home-proj-cat");
+            renderHome();
+          };
+        });
+        var hps = $("home-proj-search");
+        if (hps) {
+          hps.oninput = function (e) {
+            state.homeProjectFilters.search = e.target.value;
+            renderHome();
+            var again = $("home-proj-search");
+            if (again) {
+              again.focus();
+              again.setSelectionRange(again.value.length, again.value.length);
+            }
+          };
+        }
+        var hpa = $("home-proj-access");
+        if (hpa) {
+          hpa.onchange = function (e) {
+            state.homeProjectFilters.access = e.target.value;
+            renderHome();
+          };
+        }
+        var resetFn = function () {
+          state.homeProjectFilters = { category: "all", access: "all", search: "" };
+          renderHome();
+        };
+        var hr = $("home-proj-reset");
+        if (hr) hr.onclick = resetFn;
+        var hre = $("home-proj-reset-empty");
+        if (hre) hre.onclick = resetFn;
       }
 
       /* ----- TAB 2: TASKS ----- */
@@ -2121,7 +2236,7 @@
         var html = "";
         html += '<div class="page-header">';
         html += '  <div>';
-        html += '    <h1 class="page-title">Σημειώσεις, Αποφάσεις &amp; METIS</h1>';
+        html += '    <h1 class="page-title">Σημειώσεις, Αποφάσεις & METIS</h1>';
         html += '    <p class="page-sub">Μητρώο επιτελικών σημειώσεων, αποφάσεων, συναντήσεων, Συμβουλίου METIS και αριθμών πρωτοκόλλου.</p>';
         html += '  </div>';
         html += '  <div class="header-actions">';
@@ -2217,7 +2332,7 @@
         var html = "";
         html += '<div class="page-header">';
         html += '  <div>';
-        html += '    <h1 class="page-title">Πλήρες Μητρώο Έργων &amp; Πυλών</h1>';
+        html += '    <h1 class="page-title">Πλήρες Μητρώο Έργων & Πυλών</h1>';
         html += '    <p class="page-sub">Διαχείριση συνδέσμων, περιγραφών, κατηγοριοποίησης και εμφάνισης στην Αρχική σελίδα.</p>';
         html += '  </div>';
         html += '  <div class="header-actions">';
@@ -2249,7 +2364,7 @@
         } else {
           html += '<div class="table-wrap">';
           html += '  <table class="tasks-table">';
-          html += '    <thead><tr><th>Έργο / Πύλη</th><th>Πρόσβαση &amp; Κατάσταση</th><th>Αρχική</th><th>Ενέργειες</th></tr></thead>';
+          html += '    <thead><tr><th>Έργο / Πύλη</th><th>Πρόσβαση & Κατάσταση</th><th>Αρχική</th><th>Ενέργειες</th></tr></thead>';
           html += '    <tbody>';
           filtered.forEach(function (p) {
             html += '<tr>';
@@ -2347,7 +2462,7 @@
         }
         body += '</div>';
 
-        body += '<div><strong style="font-size:0.84rem;color:var(--navy);">Συνδεδεμένες Σημειώσεις &amp; METIS (' + linkedNotes.length + ')</strong>';
+        body += '<div><strong style="font-size:0.84rem;color:var(--navy);">Συνδεδεμένες Σημειώσεις & METIS (' + linkedNotes.length + ')</strong>';
         if (linkedNotes.length === 0) {
           body += '<div style="font-size:0.82rem;color:var(--text-soft);margin-top:4px;">Καμία συνδεδεμένη σημείωση.</div>';
         } else {
