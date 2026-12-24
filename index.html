@@ -1172,6 +1172,320 @@
     @media (max-width: 640px) {
       .home-proj-filter-grid, .home-proj-filter-grid.has-reset { grid-template-columns: 1fr; }
     }
+
+    /* ===== Manual Signals Repository (Αποθετήριο Χειροκίνητων Σημάτων) ===== */
+    .sig-page-kicker {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .sig-pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--cobalt) 100%);
+      border-radius: var(--radius);
+      border-bottom: 3px solid var(--gold);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      color: #fff;
+    }
+
+    .sig-pipeline-title {
+      grid-column: 1 / -1;
+      margin: 0 0 2px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e6cf93;
+    }
+
+    .sig-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .sig-step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sig-step-main { font-size: 0.86rem; font-weight: 700; line-height: 1.35; }
+    .sig-step-who { font-size: 0.76rem; color: rgba(255, 255, 255, 0.8); margin-top: 2px; }
+
+    .sig-submit-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .sig-submit-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #fafbfd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sig-submit-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+    .sig-submit-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+
+    .sig-checks {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sig-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .sig-check input { accent-color: var(--cobalt); width: 15px; height: 15px; margin: 0; }
+    .sig-check:has(input:checked) { border-color: var(--cobalt); background: var(--cobalt-soft); }
+
+    .sig-submit-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sig-submit-by { font-size: 0.78rem; color: var(--text-soft); }
+
+    .kpi-card.sig-kpi-active { border-color: var(--cobalt); box-shadow: 0 0 0 2px rgba(0, 71, 171, 0.18); }
+
+    .sig-filter-controls {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sig-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+      gap: 14px;
+    }
+
+    .sig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--stage-color, var(--cobalt));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sig-card-head {
+      padding: 14px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sig-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .sig-stage {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--stage-color, var(--cobalt));
+      white-space: nowrap;
+    }
+
+    .sig-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .sig-url {
+      font-size: 0.78rem;
+      color: var(--cobalt);
+      word-break: break-all;
+      text-decoration: none;
+    }
+    .sig-url:hover { text-decoration: underline; }
+
+    .sig-meta {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+
+    .sig-card-body {
+      padding: 0 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .sig-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .sig-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--cat-color, var(--cobalt));
+      white-space: nowrap;
+    }
+
+    .sig-meters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sig-meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .sig-meter-bars { display: flex; gap: 3px; }
+    .sig-meter-seg { flex: 1; height: 7px; border-radius: 3px; background: #e6ebf3; }
+    .sig-meter-seg.on { background: var(--cobalt); }
+    .sig-meter-seg.on-unc { background: var(--gold); }
+
+    .sig-block {
+      background: #f8fafd;
+      border: 1px solid #e8edf5;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .sig-block-title {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .sig-block.gold { background: var(--gold-soft); border-color: rgba(176, 141, 60, 0.3); }
+    .sig-block.eva { background: var(--cobalt-soft); border-color: #cfe0fa; }
+    .sig-block.lab { background: #f3eefb; border-color: #ddd0f3; }
+    .sig-block.decision { background: var(--success-bg); border-color: #bbf7d0; }
+
+    .sig-card-foot {
+      padding: 10px 16px;
+      border-top: 1px solid #eef2f7;
+      background: #fafbfd;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .sig-empty-icon {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sig-modal-section {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 1240px) {
+      .nav-tab { padding: 7px 8px; font-size: 0.8rem; gap: 5px; }
+      .brand-text-sub { display: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .sig-pipeline { grid-template-columns: 1fr; }
+      .sig-filter-controls { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sig-submit-grid { grid-template-columns: 1fr; }
+      .sig-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .sig-filter-controls { grid-template-columns: 1fr; }
+      .sig-meters { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1255,6 +1569,7 @@
           <button class="nav-tab" data-tab="tasks">Εργασίες <span class="nav-count" id="nav-tasks-count">0</span></button>
           <button class="nav-tab" data-tab="notes">Σημειώσεις & METIS <span class="nav-count" id="nav-notes-count">0</span></button>
           <button class="nav-tab" data-tab="projects">Έργα & Πύλες <span class="nav-count" id="nav-projects-count">0</span></button>
+          <button class="nav-tab" data-tab="signals">Χειροκίνητα Σήματα <span class="nav-count" id="nav-signals-count">0</span></button>
         </nav>
 
         <div class="user-area">
@@ -1283,6 +1598,9 @@
 
       <!-- TAB 4: PROJECTS REGISTRY -->
       <section id="tab-projects" class="tab-panel hidden"></section>
+
+      <!-- TAB 5: MANUAL SIGNALS REPOSITORY -->
+      <section id="tab-signals" class="tab-panel hidden"></section>
     </main>
   </div>
 
@@ -1315,6 +1633,16 @@
         projects: [],
         tasks: [],
         notes: [],
+        signals: [],
+        signalsError: "",
+        signalFilters: {
+          stage: "all",
+          search: "",
+          target: "all",
+          strength: "all"
+        },
+        signalFormDraft: null,
+        signalFormFocus: null,
         activeTab: "home",
         expandedTaskNotes: {},
         taskFilters: {
@@ -1627,12 +1955,21 @@
         var results = await Promise.all([
           sb.from("mosap_projects").select("*").order("sort_order", { ascending: true }).order("title_el", { ascending: true }),
           sb.from("mosap_tasks").select("*").order("assigned_date", { ascending: false }).order("created_at", { ascending: false }),
-          sb.from("mosap_notes").select("*").order("entry_date", { ascending: false }).order("created_at", { ascending: false })
+          sb.from("mosap_notes").select("*").order("entry_date", { ascending: false }).order("created_at", { ascending: false }),
+          sb.from("mosap_manual_signals").select("*").order("submitted_at", { ascending: false })
         ]);
 
         if (!results[0].error && Array.isArray(results[0].data)) state.projects = results[0].data;
         if (!results[1].error && Array.isArray(results[1].data)) state.tasks = results[1].data;
         if (!results[2].error && Array.isArray(results[2].data)) state.notes = results[2].data;
+        if (results[3]) {
+          if (!results[3].error && Array.isArray(results[3].data)) {
+            state.signals = results[3].data;
+            state.signalsError = "";
+          } else if (results[3].error) {
+            state.signalsError = results[3].error.message || "σφάλμα";
+          }
+        }
       }
 
       function setupRealtime() {
@@ -1651,6 +1988,9 @@
             .on("postgres_changes", { event: "*", schema: "public", table: "mosap_projects" }, function () {
               refreshAllData().then(renderAll);
             })
+            .on("postgres_changes", { event: "*", schema: "public", table: "mosap_manual_signals" }, function () {
+              refreshAllData().then(renderAll);
+            })
             .subscribe();
         } catch (e) {
           console.warn("Realtime subscription skipped:", e);
@@ -1664,6 +2004,7 @@
         $("nav-tasks-count").textContent = String(pendingTasks);
         $("nav-notes-count").textContent = String(state.notes.length);
         $("nav-projects-count").textContent = String(state.projects.length);
+        $("nav-signals-count").textContent = String(state.signals.filter(function (s) { return s.stage !== "archived"; }).length);
       }
 
       function setActiveTab(tab) {
@@ -1676,6 +2017,7 @@
         $("tab-tasks").classList.toggle("hidden", tab !== "tasks");
         $("tab-notes").classList.toggle("hidden", tab !== "notes");
         $("tab-projects").classList.toggle("hidden", tab !== "projects");
+        $("tab-signals").classList.toggle("hidden", tab !== "signals");
         renderActiveTab();
       }
 
@@ -1689,6 +2031,7 @@
         else if (state.activeTab === "tasks") renderTasks();
         else if (state.activeTab === "notes") renderNotes();
         else if (state.activeTab === "projects") renderProjects();
+        else if (state.activeTab === "signals") renderSignals();
       }
 
       /* ----- TAB 1: HOME ----- */
@@ -2473,7 +2816,7 @@
           '<div class="modal-card">' +
           '  <div class="modal-head">' +
           '    <h3 class="modal-title">' + esc(title) + '</h3>' +
-          '    <button type="button" class="modal-close" id="modal-close-btn" aria-label="Κλείσιμο">&times;</button>' +
+          '    <button type="button" class="modal-close" id="modal-close-btn" aria-label="Κλείσιμο">×</button>' +
           '  </div>' +
           '  <div class="modal-body">' + bodyHtml + '</div>' +
           '  <div class="modal-foot">' + footHtml + '</div>' +
@@ -2802,10 +3145,536 @@
         showToast("Η εξαγωγή CSV ολοκληρώθηκε.", "ok");
       }
 
+
+      /* ----- TAB 5: MANUAL SIGNALS REPOSITORY ----- */
+      var SIG_STAGES = [
+        { key: "submitted", label: "Υποβληθέν", plural: "Υποβληθέντα", color: "#64748b" },
+        { key: "pre_authorized", label: "Προεγκεκριμένο", plural: "Προεγκεκριμένα", color: "#0047AB" },
+        { key: "under_evaluation", label: "Υπό Αξιολόγηση", plural: "Υπό Αξιολόγηση", color: "#b08d3c" },
+        { key: "finalized", label: "Οριστικοποιημένο", plural: "Οριστικοποιημένα", color: "#15803d" },
+        { key: "archived", label: "Αρχείο", plural: "Αρχείο", color: "#475569" }
+      ];
+
+      /* General Foresight register categories (general-foresight-data.json, categories) */
+      var SIG_CATEGORIES = [
+        { key: "Economic", label: "Οικονομία", steepv: "Οικονομικό", color: "#B45309" },
+        { key: "Geopolitics & Security", label: "Γεωπολιτική και Ασφάλεια", steepv: "Πολιτικό", color: "#AD1457" },
+        { key: "Education", label: "Εκπαίδευση", steepv: "Κοινωνικό", color: "#b07d00" },
+        { key: "Demographics", label: "Δημογραφία", steepv: "Κοινωνικό", color: "#00838F" },
+        { key: "Political", label: "Πολιτική", steepv: "Πολιτικό", color: "#1565C0" },
+        { key: "Environmental", label: "Περιβάλλον", steepv: "Περιβαλλοντικό", color: "#2E7D32" },
+        { key: "Technological", label: "Τεχνολογία", steepv: "Τεχνολογικό", color: "#6D28D9" },
+        { key: "Legal", label: "Νομικό Πλαίσιο", steepv: "Πολιτικό (νομικό)", color: "#7A1F4A" },
+        { key: "Social", label: "Κοινωνία", steepv: "Κοινωνικό", color: "#C05621" }
+      ];
+
+      /* General Foresight timescales (signal_scoring), written with hyphens to avoid en dashes */
+      var SIG_HORIZONS = [
+        { key: "<6 months", label: "Κάτω από 6 μήνες" },
+        { key: "6-24 months", label: "6 έως 24 μήνες" },
+        { key: "2-5 years", label: "2 έως 5 έτη" },
+        { key: "5+ years", label: "Πάνω από 5 έτη" }
+      ];
+
+      var SIG_DASHBOARDS = [
+        { key: "general_foresight", label: "General Foresight" },
+        { key: "cyprus_foresight", label: "Cyprus Foresight Dashboard" }
+      ];
+
+      function sigStageInfo(stage) {
+        for (var i = 0; i < SIG_STAGES.length; i++) if (SIG_STAGES[i].key === stage) return SIG_STAGES[i];
+        return SIG_STAGES[0];
+      }
+
+      function sigCategoryInfo(cat) {
+        if (!cat) return null;
+        for (var i = 0; i < SIG_CATEGORIES.length; i++) if (SIG_CATEGORIES[i].key === cat) return SIG_CATEGORIES[i];
+        return { key: cat, label: cat, steepv: "", color: "#475569" };
+      }
+
+      function sigHorizonLabel(h) {
+        if (!h) return "";
+        var norm = String(h).split(String.fromCharCode(8211)).join("-").split(String.fromCharCode(8212)).join("-");
+        for (var i = 0; i < SIG_HORIZONS.length; i++) if (SIG_HORIZONS[i].key === norm) return SIG_HORIZONS[i].label;
+        return norm;
+      }
+
+      function sigStrengthInfo(s) {
+        if (s === "weak") return { label: "Ασθενές σήμα", cls: "badge-slate" };
+        if (s === "strong") return { label: "Ισχυρό σήμα", cls: "badge-navy" };
+        return { label: "Ισχύς απροσδιόριστη", cls: "badge-slate" };
+      }
+
+      function sigDashboardLabel(k) {
+        for (var i = 0; i < SIG_DASHBOARDS.length; i++) if (SIG_DASHBOARDS[i].key === k) return SIG_DASHBOARDS[i].label;
+        return k;
+      }
+
+      function sigArr(v) {
+        return Array.isArray(v) ? v : [];
+      }
+
+      function sigHost(url) {
+        try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+      }
+
+      function sigSafeUrl(url) {
+        var u = String(url || "").trim();
+        return /^https?:\/\//i.test(u) ? u : "";
+      }
+
+      function sigCurrentEmail() {
+        return String((state.session && state.session.user && state.session.user.email) || "").toLowerCase();
+      }
+
+      function sigMeterHtml(label, value, unc) {
+        var v = (value === null || value === undefined || value === "") ? null : Number(value);
+        var bars = "";
+        for (var i = 1; i <= 5; i++) {
+          bars += '<span class="sig-meter-seg' + (v !== null && i <= v ? (unc ? " on on-unc" : " on") : "") + '"></span>';
+        }
+        return '<div><div class="sig-meter-label"><span>' + esc(label) + '</span><span>' + (v === null ? "Χωρίς βαθμό" : v + "/5") + '</span></div><div class="sig-meter-bars">' + bars + '</div></div>';
+      }
+
+      function sigBlockHtml(title, text, cls) {
+        if (!text) return "";
+        return '<div class="sig-block ' + (cls || "") + '"><span class="sig-block-title">' + esc(title) + '</span>' + esc(text) + '</div>';
+      }
+
+      function sigDashPillsHtml(arr, cls, prefix) {
+        return sigArr(arr).map(function (k) {
+          return '<span class="badge ' + cls + '">' + esc((prefix || "") + sigDashboardLabel(k)) + '</span>';
+        }).join("");
+      }
+
+      function sigQuickActions(s) {
+        var out = [];
+        if (s.stage === "submitted") out.push(["pre_authorized", "Προεγκεκριμένο", "btn-accept"]);
+        if (s.stage === "pre_authorized") out.push(["under_evaluation", "Έναρξη Αξιολόγησης", "btn-warn-sm"]);
+        if (s.stage === "under_evaluation") out.push(["finalized", "Οριστικοποίηση", "btn-deliver"]);
+        if (s.stage === "finalized") out.push(["under_evaluation", "Επανεξέταση", "btn-warn-sm"]);
+        if (s.stage === "archived") out.push(["submitted", "Επαναφορά", "btn-accept"]);
+        else out.push(["archived", "Αρχειοθέτηση", "btn-secondary btn-sm"]);
+        return out.map(function (a) {
+          return '<button class="btn ' + a[2] + '" data-signal-stage-to="' + a[0] + '" data-signal-id="' + esc(s.id) + '">' + esc(a[1]) + '</button>';
+        }).join("");
+      }
+
+      function sigCardHtml(s) {
+        var st = sigStageInfo(s.stage);
+        var cat = sigCategoryInfo(s.steep_category);
+        var strn = sigStrengthInfo(s.signal_strength);
+        var safe = sigSafeUrl(s.url);
+        var title = s.signal_title || (s.stage === "submitted" ? "Σύνδεσμος σε αναμονή προεγκεκριμένου σήματος" : "Σήμα χωρίς τίτλο");
+        var h = "";
+        h += '<article class="sig-card" style="--stage-color:' + st.color + ';">';
+        h += '  <div class="sig-card-head">';
+        h += '    <div class="sig-badges">';
+        h += '      <span class="sig-stage">' + esc(st.label) + '</span>';
+        h += '      <span class="badge ' + strn.cls + '">' + esc(strn.label) + '</span>';
+        if (s.workshop_candidate) h += '      <span class="badge badge-gold">Υποψήφιο για εργαστήριο ΜοΣΑΠ</span>';
+        h += '    </div>';
+        h += '    <h3 class="sig-title">' + esc(title) + '</h3>';
+        if (safe) {
+          h += '    <a class="sig-url" href="' + esc(safe) + '" target="_blank" rel="noopener noreferrer">' + esc(sigHost(safe) || safe) + ' · ' + esc(safe) + '</a>';
+        } else {
+          h += '    <span class="sig-url" style="color:var(--text-soft);">' + esc(s.url) + '</span>';
+        }
+        h += '    <div class="sig-meta">';
+        h += '      <span>Υποβολή: ' + esc(memberNameByEmail(s.submitted_by) || s.submitted_by) + '</span>';
+        h += '      <span>' + esc(formatDateTimeNicosia(s.submitted_at)) + ' (ώρα Κύπρου)</span>';
+        if (s.source_name) h += '      <span>Πηγή: ' + esc(s.source_name) + '</span>';
+        if (s.source_date) h += '      <span>Ημερομηνία πηγής: ' + esc(formatDateEL(s.source_date)) + '</span>';
+        h += '    </div>';
+        h += '  </div>';
+        h += '  <div class="sig-card-body">';
+        h += '    <div class="sig-pills">';
+        if (cat) {
+          h += '      <span class="sig-cat-pill" style="--cat-color:' + cat.color + ';">' + esc(cat.label) + '</span>';
+          if (cat.steepv) h += '      <span class="badge badge-slate">STEEPV: ' + esc(cat.steepv) + '</span>';
+        }
+        if (s.horizon) h += '      <span class="badge badge-gold">Χρονικός ορίζοντας: ' + esc(sigHorizonLabel(s.horizon)) + '</span>';
+        h += sigDashPillsHtml(s.target_dashboards, "badge-cobalt", "Στόχος: ");
+        h += '    </div>';
+        if (s.stage !== "submitted" || s.impact_score || s.uncertainty_score) {
+          h += '    <div class="sig-meters">' + sigMeterHtml("Επίπτωση (1 έως 5)", s.impact_score, false) + sigMeterHtml("Αβεβαιότητα (1 έως 5)", s.uncertainty_score, true) + '</div>';
+        }
+        h += sigBlockHtml("Σημείωση υποβάλλοντος", s.submitter_note, "");
+        h += sigBlockHtml("Σύνοψη σήματος", s.signal_summary, "");
+        h += sigBlockHtml("Στρατηγική σημασία", s.strategic_implication, "gold");
+        h += sigBlockHtml("Τροχός του Μέλλοντος (Futures Wheel) και κρίσιμη αβεβαιότητα", s.futures_wheel_note, "gold");
+        h += sigBlockHtml("Σημείωση αξιολόγησης Eva", s.eva_review_note, "eva");
+        h += sigBlockHtml("Σημείωση Cyprus Foresight Lab", s.foresight_lab_note, "lab");
+        h += sigBlockHtml("Απόφαση αξιολόγησης", s.evaluation_decision, "decision");
+        if (sigArr(s.finalized_dashboards).length) {
+          h += '    <div class="sig-pills">' + sigDashPillsHtml(s.finalized_dashboards, "badge-green", "Οριστικοποιήθηκε για: ") + '</div>';
+        }
+        h += '  </div>';
+        h += '  <div class="sig-card-foot">';
+        h += sigQuickActions(s);
+        h += '    <button class="btn btn-secondary btn-sm" data-edit-signal="' + esc(s.id) + '">Επεξεργασία και Αξιολόγηση</button>';
+        h += '    <button class="btn btn-danger-sm" data-delete-signal="' + esc(s.id) + '">Διαγραφή</button>';
+        if (s.updated_at && s.updated_by) h += '    <span class="status-meta" style="margin-left:auto;">Τελευταία ενημέρωση: ' + esc(memberNameByEmail(s.updated_by) || s.updated_by) + ', ' + esc(formatDateTimeNicosia(s.updated_at)) + '</span>';
+        h += '  </div>';
+        h += '</article>';
+        return h;
+      }
+
+      function sigCaptureForm() {
+        var ids = ["sig-url", "sig-title", "sig-note", "sig-strength", "sig-target-gf", "sig-target-cy"];
+        var snap = {};
+        var any = false;
+        ids.forEach(function (id) {
+          var el = $(id);
+          if (!el) return;
+          any = true;
+          snap[id] = (el.type === "checkbox") ? el.checked : el.value;
+        });
+        if (any) state.signalFormDraft = snap;
+        var ae = document.activeElement;
+        state.signalFormFocus = (ae && ae.id && ids.indexOf(ae.id) >= 0) ? ae.id : null;
+      }
+
+      function sigRestoreForm() {
+        var snap = state.signalFormDraft;
+        if (!snap) return;
+        Object.keys(snap).forEach(function (id) {
+          var el = $(id);
+          if (!el) return;
+          if (el.type === "checkbox") el.checked = snap[id];
+          else el.value = snap[id];
+        });
+        if (state.signalFormFocus && $(state.signalFormFocus)) {
+          try { $(state.signalFormFocus).focus(); } catch (e) {}
+        }
+      }
+
+      function getFilteredSignals() {
+        var f = state.signalFilters;
+        var q = (f.search || "").trim().toLowerCase();
+        var list = state.signals.filter(function (s) {
+          if (f.stage === "all") { if (s.stage === "archived") return false; }
+          else if (s.stage !== f.stage) return false;
+          if (f.target !== "all" && sigArr(s.target_dashboards).indexOf(f.target) < 0 && sigArr(s.finalized_dashboards).indexOf(f.target) < 0) return false;
+          if (f.strength !== "all") {
+            if (f.strength === "unset") { if (s.signal_strength) return false; }
+            else if (s.signal_strength !== f.strength) return false;
+          }
+          if (q) {
+            var hay = [s.url, s.signal_title, s.signal_summary, s.submitter_note, s.source_name, s.strategic_implication, s.eva_review_note, s.foresight_lab_note, memberNameByEmail(s.submitted_by)].join(" ").toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+        list.sort(function (a, b) { return String(b.submitted_at).localeCompare(String(a.submitted_at)); });
+        return list;
+      }
+
+      function renderSignals() {
+        sigCaptureForm();
+        var all = state.signals;
+        var countStage = function (k) { return all.filter(function (s) { return s.stage === k; }).length; };
+        var nonArchived = all.filter(function (s) { return s.stage !== "archived"; }).length;
+        var f = state.signalFilters;
+
+        var h = "";
+        h += '<div class="page-header">';
+        h += '  <div>';
+        h += '    <h1 class="page-title">Αποθετήριο Χειροκίνητων Σημάτων</h1>';
+        h += '    <span class="sig-page-kicker">Manual Signals Repository</span>';
+        h += '    <p class="page-sub">Σύνδεσμοι που υποβάλλουν τα μέλη της Μονάδας Στρατηγικής Ανάλυσης και Πρόβλεψης (ΜοΣΑΠ) και μετατρέπονται σε προεγκεκριμένα σήματα, σε μορφή General Foresight, πριν από την αξιολόγηση και την οριστικοποίησή τους για τα δύο ταμπλό πρόβλεψης.</p>';
+        h += '  </div>';
+        h += '  <div class="header-actions"><button class="btn btn-primary" data-action="focus-signal-form">+ Υποβολή Νέου Συνδέσμου</button></div>';
+        h += '</div>';
+
+        if (state.signalsError) {
+          h += '<div class="notice-bar">Το αποθετήριο δεν φορτώθηκε: ' + esc(state.signalsError) + '</div>';
+        }
+
+        h += '<div class="sig-pipeline">';
+        h += '  <p class="sig-pipeline-title">Ροή εργασίας σε τρία στάδια</p>';
+        h += '  <div class="sig-step"><span class="sig-step-num">1</span><div><div class="sig-step-main">Υποβολή συνδέσμου</div><div class="sig-step-who">Γιώργος, Δρ Κασουλίδης, Νάντια</div></div></div>';
+        h += '  <div class="sig-step"><span class="sig-step-num">2</span><div><div class="sig-step-main">Προεγκεκριμένο σήμα σε μορφή General Foresight</div><div class="sig-step-who">Eva</div></div></div>';
+        h += '  <div class="sig-step"><span class="sig-step-num">3</span><div><div class="sig-step-main">Αξιολόγηση και Οριστικοποίηση για General Foresight / Cyprus Foresight Dashboard</div><div class="sig-step-who">Eva και Cyprus Foresight Lab</div></div></div>';
+        h += '</div>';
+
+        h += '<section class="sig-submit-panel" id="sig-submit-panel">';
+        h += '  <div class="sig-submit-head"><h2 class="section-title"><span class="section-rule"></span>Υποβολή Νέου Συνδέσμου</h2><span class="badge badge-gold">Βήμα 1</span></div>';
+        h += '  <form class="sig-submit-body" id="sig-submit-form" novalidate>';
+        h += '    <div class="sig-submit-grid">';
+        h += '      <div><label class="field-label" for="sig-url">Σύνδεσμος (URL) *</label><input id="sig-url" class="input" type="url" inputmode="url" placeholder="https://..." autocomplete="off" /></div>';
+        h += '      <div><label class="field-label" for="sig-strength">Αρχική εκτίμηση ισχύος</label><select id="sig-strength" class="select"><option value="">Απροσδιόριστο</option><option value="weak">Ασθενές</option><option value="strong">Ισχυρό</option></select></div>';
+        h += '    </div>';
+        h += '    <div><label class="field-label" for="sig-title">Τίτλος (προαιρετικά)</label><input id="sig-title" class="input" type="text" placeholder="Σύντομη περιγραφή του θέματος" /></div>';
+        h += '    <div><span class="field-label">Ταμπλό προορισμού *</span><div class="sig-checks">';
+        h += '      <label class="sig-check"><input type="checkbox" id="sig-target-gf" value="general_foresight" checked /> General Foresight</label>';
+        h += '      <label class="sig-check"><input type="checkbox" id="sig-target-cy" value="cyprus_foresight" /> Cyprus Foresight Dashboard</label>';
+        h += '    </div></div>';
+        h += '    <div><label class="field-label" for="sig-note">Σημείωση (προαιρετικά)</label><textarea id="sig-note" class="textarea" style="min-height:70px;" placeholder="Γιατί αξίζει να εξεταστεί ως σήμα;"></textarea></div>';
+        h += '    <div class="sig-submit-foot">';
+        h += '      <span class="sig-submit-by">Υποβάλλεται από: ' + esc(memberNameByEmail(sigCurrentEmail()) || sigCurrentEmail()) + '</span>';
+        h += '      <button type="submit" class="btn btn-primary" id="sig-submit-btn">Υποβολή Συνδέσμου</button>';
+        h += '    </div>';
+        h += '  </form>';
+        h += '</section>';
+
+        var kpis = [
+          { stage: "submitted", label: "Υποβληθέντα", accent: "#64748b", meta: "Αναμένουν προεγκεκριμένο σήμα" },
+          { stage: "pre_authorized", label: "Προεγκεκριμένα", accent: "#0047AB", meta: "Σε μορφή General Foresight" },
+          { stage: "under_evaluation", label: "Υπό Αξιολόγηση", accent: "#b08d3c", meta: "Eva και Cyprus Foresight Lab" },
+          { stage: "finalized", label: "Οριστικοποιημένα", accent: "#15803d", meta: "Έτοιμα για τα ταμπλό πρόβλεψης" }
+        ];
+        h += '<div class="kpi-grid">';
+        kpis.forEach(function (k) {
+          h += '<div class="kpi-card' + (f.stage === k.stage ? " sig-kpi-active" : "") + '" style="--kpi-accent:' + k.accent + ';" data-signal-stage="' + k.stage + '" role="button" tabindex="0">';
+          h += '  <div class="kpi-label">' + esc(k.label) + '</div>';
+          h += '  <div class="kpi-value">' + countStage(k.stage) + '</div>';
+          h += '  <div class="kpi-meta">' + esc(k.meta) + '</div>';
+          h += '</div>';
+        });
+        h += '</div>';
+
+        h += '<div class="filter-tabs">';
+        var pills = [{ key: "all", label: "Όλα", count: nonArchived }].concat(SIG_STAGES.map(function (s) { return { key: s.key, label: s.plural, count: countStage(s.key) }; }));
+        pills.forEach(function (p) {
+          h += '<button class="filter-pill' + (f.stage === p.key ? " active" : "") + '" data-signal-stage="' + p.key + '">' + esc(p.label) + ' <span class="filter-pill-count">' + p.count + '</span></button>';
+        });
+        h += '</div>';
+
+        h += '<div class="sig-filter-controls">';
+        h += '  <input id="sig-search" class="input" type="search" placeholder="Αναζήτηση σε τίτλο, σύνδεσμο, πηγή ή σημειώσεις..." value="' + esc(f.search) + '" />';
+        h += '  <select id="sig-filter-target" class="select"><option value="all">Όλα τα ταμπλό προορισμού</option>';
+        SIG_DASHBOARDS.forEach(function (d) { h += '<option value="' + d.key + '"' + (f.target === d.key ? " selected" : "") + '>' + esc(d.label) + '</option>'; });
+        h += '  </select>';
+        h += '  <select id="sig-filter-strength" class="select"><option value="all">Όλες οι βαθμίδες ισχύος</option><option value="weak"' + (f.strength === "weak" ? " selected" : "") + '>Ασθενές</option><option value="strong"' + (f.strength === "strong" ? " selected" : "") + '>Ισχυρό</option><option value="unset"' + (f.strength === "unset" ? " selected" : "") + '>Απροσδιόριστο</option></select>';
+        h += '</div>';
+
+        var list = getFilteredSignals();
+        if (all.length === 0) {
+          h += '<div class="empty-state">';
+          h += '  <div class="sig-empty-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>';
+          h += '  <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">Δεν έχουν υποβληθεί ακόμη σύνδεσμοι</div>';
+          h += '  <div>Υποβάλετε τον πρώτο σύνδεσμο από τη φόρμα «Υποβολή Νέου Συνδέσμου». Η Eva θα τον μετατρέψει σε προεγκεκριμένο σήμα σε μορφή General Foresight.</div>';
+          h += '</div>';
+        } else if (list.length === 0) {
+          h += '<div class="empty-state">Δεν βρέθηκαν σήματα με τα επιλεγμένα κριτήρια.</div>';
+        } else {
+          h += '<div class="sig-list">';
+          list.forEach(function (s) { h += sigCardHtml(s); });
+          h += '</div>';
+        }
+
+        $("tab-signals").innerHTML = h;
+        sigRestoreForm();
+        sigBindSignalsTab();
+      }
+
+      function sigBindSignalsTab() {
+        var form = $("sig-submit-form");
+        if (form) form.onsubmit = function (e) { e.preventDefault(); submitManualSignal(); };
+        var se = $("sig-search");
+        if (se) se.oninput = function (e) {
+          state.signalFilters.search = e.target.value;
+          var pos = e.target.selectionStart;
+          renderSignals();
+          var again = $("sig-search");
+          if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (err) {} }
+        };
+        var ft = $("sig-filter-target");
+        if (ft) ft.onchange = function (e) { state.signalFilters.target = e.target.value; renderSignals(); };
+        var fs = $("sig-filter-strength");
+        if (fs) fs.onchange = function (e) { state.signalFilters.strength = e.target.value; renderSignals(); };
+      }
+
+      async function submitManualSignal() {
+        var urlEl = $("sig-url");
+        var url = (urlEl.value || "").trim();
+        if (url && !/^https?:\/\//i.test(url) && /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(url)) url = "https://" + url;
+        if (!sigSafeUrl(url)) {
+          showToast("Εισαγάγετε έγκυρο σύνδεσμο που αρχίζει με http:// ή https://.", "err");
+          urlEl.focus();
+          return;
+        }
+        try { new URL(url); } catch (e) { showToast("Ο σύνδεσμος δεν είναι έγκυρος.", "err"); return; }
+        var targets = [];
+        if ($("sig-target-gf").checked) targets.push("general_foresight");
+        if ($("sig-target-cy").checked) targets.push("cyprus_foresight");
+        if (targets.length === 0) { showToast("Επιλέξτε τουλάχιστον ένα ταμπλό προορισμού.", "err"); return; }
+        var strength = $("sig-strength").value;
+        var payload = {
+          url: url,
+          submitted_by: sigCurrentEmail(),
+          signal_title: $("sig-title").value.trim() || null,
+          submitter_note: $("sig-note").value.trim() || null,
+          target_dashboards: targets,
+          signal_strength: (strength === "weak" || strength === "strong") ? strength : null,
+          stage: "submitted"
+        };
+        var btn = $("sig-submit-btn");
+        btn.disabled = true;
+        var res = await sb.from("mosap_manual_signals").insert([payload]);
+        btn.disabled = false;
+        if (res.error) { showToast("Σφάλμα υποβολής: " + res.error.message, "err"); return; }
+        state.signalFormDraft = null;
+        state.signalFormFocus = null;
+        ["sig-url", "sig-title", "sig-note"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+        if ($("sig-strength")) $("sig-strength").value = "";
+        await refreshAllData();
+        renderAll();
+        showToast("Ο σύνδεσμος υποβλήθηκε στο αποθετήριο.", "ok");
+      }
+
+      async function changeSignalStage(id, nextStage) {
+        var s = state.signals.find(function (x) { return x.id === id; });
+        if (!s) return;
+        var payload = { stage: nextStage };
+        var nowIso = new Date().toISOString();
+        if (nextStage === "under_evaluation" && !s.evaluated_at) payload.evaluated_at = nowIso;
+        if (nextStage === "finalized") {
+          if (!s.finalized_at) payload.finalized_at = nowIso;
+          if (!s.evaluated_at) payload.evaluated_at = nowIso;
+          if (sigArr(s.finalized_dashboards).length === 0) payload.finalized_dashboards = sigArr(s.target_dashboards).slice();
+        }
+        var res = await sb.from("mosap_manual_signals").update(payload).eq("id", id);
+        if (res.error) { showToast("Σφάλμα ενημέρωσης σταδίου: " + res.error.message, "err"); return; }
+        await refreshAllData();
+        renderAll();
+        showToast("Το στάδιο ενημερώθηκε σε: " + sigStageInfo(nextStage).label, "ok");
+      }
+
+      function sigScoreOptions(current) {
+        var out = '<option value="">Χωρίς βαθμό</option>';
+        for (var i = 1; i <= 5; i++) out += '<option value="' + i + '"' + (Number(current) === i ? " selected" : "") + '>' + i + '</option>';
+        return out;
+      }
+
+      function openSignalModal(s) {
+        if (!s) return;
+        var body = "";
+        body += '<div class="sig-modal-section">Υποβολή</div>';
+        body += '<div><label class="field-label" for="sm-url">Σύνδεσμος (URL) *</label><input id="sm-url" class="input" type="url" value="' + esc(s.url) + '" /></div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="sm-stage">Στάδιο *</label><select id="sm-stage" class="select">';
+        SIG_STAGES.forEach(function (st) { body += '<option value="' + st.key + '"' + (s.stage === st.key ? " selected" : "") + '>' + esc(st.label) + '</option>'; });
+        body += '  </select></div>';
+        body += '  <div><label class="field-label" for="sm-strength">Ισχύς σήματος</label><select id="sm-strength" class="select"><option value="">Απροσδιόριστο</option><option value="weak"' + (s.signal_strength === "weak" ? " selected" : "") + '>Ασθενές</option><option value="strong"' + (s.signal_strength === "strong" ? " selected" : "") + '>Ισχυρό</option></select></div>';
+        body += '</div>';
+        body += '<div><span class="field-label">Ταμπλό προορισμού *</span><div class="sig-checks">';
+        SIG_DASHBOARDS.forEach(function (d, i) {
+          body += '<label class="sig-check"><input type="checkbox" id="sm-target-' + i + '" value="' + d.key + '"' + (sigArr(s.target_dashboards).indexOf(d.key) >= 0 ? " checked" : "") + ' /> ' + esc(d.label) + '</label>';
+        });
+        body += '</div></div>';
+        body += '<div><label class="field-label" for="sm-note">Σημείωση υποβάλλοντος</label><textarea id="sm-note" class="textarea" style="min-height:64px;">' + esc(s.submitter_note || "") + '</textarea></div>';
+        body += '<div class="status-meta">Υποβολή: ' + esc(memberNameByEmail(s.submitted_by) || s.submitted_by) + ', ' + esc(formatDateTimeNicosia(s.submitted_at)) + ' (ώρα Κύπρου)</div>';
+
+        body += '<div class="sig-modal-section">Προεγκεκριμένο σήμα (μορφή General Foresight)</div>';
+        body += '<div><label class="field-label" for="sm-title">Τίτλος σήματος</label><input id="sm-title" class="input" type="text" value="' + esc(s.signal_title || "") + '" /></div>';
+        body += '<div><label class="field-label" for="sm-summary">Σύνοψη σήματος</label><textarea id="sm-summary" class="textarea">' + esc(s.signal_summary || "") + '</textarea></div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="sm-source">Πηγή</label><input id="sm-source" class="input" type="text" value="' + esc(s.source_name || "") + '" /></div>';
+        body += '  <div><label class="field-label" for="sm-source-date">Ημερομηνία πηγής</label><input id="sm-source-date" class="input" type="date" value="' + esc(s.source_date ? String(s.source_date).slice(0, 10) : "") + '" /></div>';
+        body += '</div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="sm-cat">Κατηγορία (General Foresight)</label><select id="sm-cat" class="select"><option value="">Χωρίς κατηγορία</option>';
+        SIG_CATEGORIES.forEach(function (c) { body += '<option value="' + esc(c.key) + '"' + (s.steep_category === c.key ? " selected" : "") + '>' + esc(c.label) + ' (STEEPV: ' + esc(c.steepv) + ')</option>'; });
+        if (s.steep_category && !SIG_CATEGORIES.some(function (c) { return c.key === s.steep_category; })) body += '<option value="' + esc(s.steep_category) + '" selected>' + esc(s.steep_category) + '</option>';
+        body += '  </select></div>';
+        body += '  <div><label class="field-label" for="sm-horizon">Χρονικός ορίζοντας</label><select id="sm-horizon" class="select"><option value="">Χωρίς βαθμό</option>';
+        var hz = s.horizon ? sigHorizonLabel(s.horizon) : "";
+        SIG_HORIZONS.forEach(function (x) { body += '<option value="' + esc(x.key) + '"' + (hz === x.label ? " selected" : "") + '>' + esc(x.label) + '</option>'; });
+        if (s.horizon && !SIG_HORIZONS.some(function (x) { return x.label === hz; })) body += '<option value="' + esc(s.horizon) + '" selected>' + esc(hz) + '</option>';
+        body += '  </select></div>';
+        body += '</div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="sm-impact">Επίπτωση (1 έως 5)</label><select id="sm-impact" class="select">' + sigScoreOptions(s.impact_score) + '</select></div>';
+        body += '  <div><label class="field-label" for="sm-unc">Αβεβαιότητα (1 έως 5)</label><select id="sm-unc" class="select">' + sigScoreOptions(s.uncertainty_score) + '</select></div>';
+        body += '</div>';
+        body += '<div><label class="field-label" for="sm-impl">Στρατηγική σημασία</label><textarea id="sm-impl" class="textarea">' + esc(s.strategic_implication || "") + '</textarea></div>';
+        body += '<div><label class="field-label" for="sm-fw">Τροχός του Μέλλοντος (Futures Wheel) και κρίσιμη αβεβαιότητα</label><textarea id="sm-fw" class="textarea">' + esc(s.futures_wheel_note || "") + '</textarea></div>';
+        body += '<label class="sig-check" style="align-self:flex-start;"><input type="checkbox" id="sm-workshop"' + (s.workshop_candidate ? " checked" : "") + ' /> Υποψήφιο για εργαστήριο ΜοΣΑΠ</label>';
+
+        body += '<div class="sig-modal-section">Αξιολόγηση και Οριστικοποίηση</div>';
+        body += '<div><label class="field-label" for="sm-eva">Σημείωση αξιολόγησης Eva</label><textarea id="sm-eva" class="textarea">' + esc(s.eva_review_note || "") + '</textarea></div>';
+        body += '<div><label class="field-label" for="sm-lab">Σημείωση Cyprus Foresight Lab</label><textarea id="sm-lab" class="textarea">' + esc(s.foresight_lab_note || "") + '</textarea></div>';
+        body += '<div><label class="field-label" for="sm-decision">Απόφαση αξιολόγησης</label><textarea id="sm-decision" class="textarea" style="min-height:64px;">' + esc(s.evaluation_decision || "") + '</textarea></div>';
+        body += '<div><span class="field-label">Οριστικοποιήθηκε για</span><div class="sig-checks">';
+        SIG_DASHBOARDS.forEach(function (d, i) {
+          body += '<label class="sig-check"><input type="checkbox" id="sm-final-' + i + '" value="' + d.key + '"' + (sigArr(s.finalized_dashboards).indexOf(d.key) >= 0 ? " checked" : "") + ' /> ' + esc(d.label) + '</label>';
+        });
+        body += '</div></div>';
+
+        var foot = '<button class="btn btn-danger-sm" id="sm-delete" style="margin-right:auto;">Διαγραφή</button><button class="btn btn-secondary" id="modal-cancel">Ακύρωση</button><button class="btn btn-primary" id="modal-save">Αποθήκευση</button>';
+        openModal("Επεξεργασία και Αξιολόγηση Σήματος", body, foot);
+        var card = $("modal-root").querySelector(".modal-card");
+        if (card) card.style.maxWidth = "720px";
+
+        $("modal-cancel").onclick = closeModal;
+        $("sm-delete").onclick = async function () { if (await deleteSignal(s.id)) closeModal(); };
+        $("modal-save").onclick = async function () {
+          var url = $("sm-url").value.trim();
+          if (!sigSafeUrl(url)) { showToast("Εισαγάγετε έγκυρο σύνδεσμο που αρχίζει με http:// ή https://.", "err"); return; }
+          var targets = [];
+          SIG_DASHBOARDS.forEach(function (d, i) { if ($("sm-target-" + i).checked) targets.push(d.key); });
+          if (targets.length === 0) { showToast("Επιλέξτε τουλάχιστον ένα ταμπλό προορισμού.", "err"); return; }
+          var finals = [];
+          SIG_DASHBOARDS.forEach(function (d, i) { if ($("sm-final-" + i).checked) finals.push(d.key); });
+          var stage = $("sm-stage").value;
+          var nowIso = new Date().toISOString();
+          var strength = $("sm-strength").value;
+          var impact = $("sm-impact").value;
+          var unc = $("sm-unc").value;
+          var payload = {
+            url: url,
+            stage: stage,
+            signal_strength: (strength === "weak" || strength === "strong") ? strength : null,
+            target_dashboards: targets,
+            submitter_note: $("sm-note").value.trim() || null,
+            signal_title: $("sm-title").value.trim() || null,
+            signal_summary: $("sm-summary").value.trim() || null,
+            source_name: $("sm-source").value.trim() || null,
+            source_date: $("sm-source-date").value || null,
+            steep_category: $("sm-cat").value || null,
+            horizon: $("sm-horizon").value || null,
+            impact_score: impact ? Number(impact) : null,
+            uncertainty_score: unc ? Number(unc) : null,
+            strategic_implication: $("sm-impl").value.trim() || null,
+            futures_wheel_note: $("sm-fw").value.trim() || null,
+            workshop_candidate: $("sm-workshop").checked,
+            eva_review_note: $("sm-eva").value.trim() || null,
+            foresight_lab_note: $("sm-lab").value.trim() || null,
+            evaluation_decision: $("sm-decision").value.trim() || null,
+            finalized_dashboards: finals
+          };
+          if ((stage === "under_evaluation" || stage === "finalized") && !s.evaluated_at) payload.evaluated_at = nowIso;
+          if (stage === "finalized") {
+            if (!s.finalized_at) payload.finalized_at = nowIso;
+            if (finals.length === 0) payload.finalized_dashboards = targets.slice();
+          }
+          $("modal-save").disabled = true;
+          var res = await sb.from("mosap_manual_signals").update(payload).eq("id", s.id);
+          $("modal-save").disabled = false;
+          if (res.error) { showToast("Σφάλμα αποθήκευσης: " + res.error.message, "err"); return; }
+          closeModal();
+          await refreshAllData();
+          renderAll();
+          showToast("Το σήμα αποθηκεύτηκε.", "ok");
+        };
+      }
+
+      async function deleteSignal(id) {
+        if (!confirm("Να διαγραφεί οριστικά ο σύνδεσμος ή το σήμα από το αποθετήριο;")) return false;
+        var res = await sb.from("mosap_manual_signals").delete().eq("id", id);
+        if (res.error) { showToast("Σφάλμα διαγραφής: " + res.error.message, "err"); return false; }
+        await refreshAllData();
+        renderAll();
+        showToast("Η καταχώριση διαγράφηκε από το αποθετήριο.", "ok");
+        return true;
+      }
+
       /* ===== GLOBAL EVENT DELEGATION ===== */
 
       document.addEventListener("click", async function (e) {
-        var el = e.target.closest("[data-tab], [data-jump-tab], [data-jump-tasks], [data-action], [data-open-project], [data-task-tab], [data-task-status], [data-edit-task], [data-delete-task], [data-toggle-task-note], [data-sort-col], [data-note-kind], [data-edit-note], [data-delete-note], [data-edit-project], [data-delete-project], [data-toggle-home]");
+        var el = e.target.closest("[data-tab], [data-jump-tab], [data-jump-tasks], [data-action], [data-open-project], [data-task-tab], [data-task-status], [data-edit-task], [data-delete-task], [data-toggle-task-note], [data-sort-col], [data-note-kind], [data-edit-note], [data-delete-note], [data-edit-project], [data-delete-project], [data-toggle-home], [data-signal-stage], [data-signal-stage-to], [data-edit-signal], [data-delete-signal]");
         if (!el) return;
 
         if (el.hasAttribute("data-tab")) {
@@ -2924,7 +3793,33 @@
           return;
         }
 
+        if (el.hasAttribute("data-signal-stage")) {
+          state.signalFilters.stage = el.getAttribute("data-signal-stage");
+          renderSignals();
+          return;
+        }
+        if (el.hasAttribute("data-signal-stage-to")) {
+          el.disabled = true;
+          await changeSignalStage(el.getAttribute("data-signal-id"), el.getAttribute("data-signal-stage-to"));
+          return;
+        }
+        if (el.hasAttribute("data-edit-signal")) {
+          var sEdit = state.signals.find(function (x) { return x.id === el.getAttribute("data-edit-signal"); });
+          if (sEdit) openSignalModal(sEdit);
+          return;
+        }
+        if (el.hasAttribute("data-delete-signal")) {
+          await deleteSignal(el.getAttribute("data-delete-signal"));
+          return;
+        }
+
         var action = el.getAttribute("data-action");
+        if (action === "focus-signal-form") {
+          var panel = $("sig-submit-panel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          if ($("sig-url")) $("sig-url").focus();
+          return;
+        }
         if (action === "new-task") openTaskModal(null);
         else if (action === "new-note") openNoteModal(null);
         else if (action === "new-project") openProjectModal(null);
