@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Κέντρο Ελέγχου ΜοΣΑΠ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230047AB%27/%3E%3Cpath d=%27M16 5l9 3.5v7.5c0 5.5-3.8 9.4-9 11-5.2-1.6-9-5.5-9-11V8.5L16 5z%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-width=%272.2%27/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="./supabase.min.js"></script>
+  <style>
+    :root {
+      --cobalt: #0047AB;
+      --cobalt-dark: #003580;
+      --cobalt-soft: #eaf1fc;
+      --navy: #0b2a5c;
+      --gold: #b08d3c;
+      --gold-soft: #fbf6e8;
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --border: #dce3ee;
+      --border-strong: #c5d1e3;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(11, 42, 92, 0.06);
+      --shadow: 0 4px 14px rgba(11, 42, 92, 0.08);
+      --shadow-lg: 0 16px 40px rgba(11, 42, 92, 0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Loading & Login Gate */
+    .gate-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: linear-gradient(160deg, #0b2a5c 0%, #0047AB 55%, #0f3673 100%);
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 36px 32px 30px;
+      box-shadow: var(--shadow-lg);
+      border-top: 4px solid var(--gold);
+    }
+
+    .gate-crest {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy), var(--cobalt));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      box-shadow: 0 6px 16px rgba(0, 71, 171, 0.25);
+    }
+
+    .gate-title {
+      margin: 0;
+      text-align: center;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .gate-sub {
+      margin: 6px 0 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 14px auto 22px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #7c5f1d;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(176, 141, 60, 0.35);
+    }
+
+    .gate-badge-row {
+      display: flex;
+      justify-content: center;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.92rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.14);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--cobalt-dark); }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover:not(:disabled) { background: #071d42; }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #f8fafc; border-color: var(--cobalt); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover:not(:disabled) { background: #eef2f7; color: var(--navy); }
+
+    .btn-accept {
+      background: var(--cobalt-soft);
+      color: var(--cobalt-dark);
+      border-color: #bfd6f8;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-accept:hover:not(:disabled) { background: #d6e6fb; }
+
+    .btn-deliver {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #86efac;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-deliver:hover:not(:disabled) { background: #bbf7d0; }
+
+    .btn-warn-sm {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #fcd34d;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .btn-warn-sm:hover:not(:disabled) { background: #fde68a; }
+
+    .btn-danger-sm {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fecaca;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+    .btn-danger-sm:hover:not(:disabled) { background: var(--danger-bg); }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-full { width: 100%; }
+
+    .gate-msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+    .gate-msg.err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .gate-msg.ok { background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0; }
+    .gate-msg.info { background: var(--cobalt-soft); color: var(--cobalt-dark); border: 1px solid #bfd6f8; }
+
+    .gate-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gate-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* App Shell */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(11, 42, 92, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--cobalt);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text-main {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-text-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.74);
+      line-height: 1.2;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.8);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .nav-tab.active {
+      background: var(--cobalt);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+    }
+
+    .user-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.2;
+    }
+
+    .user-chip-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .user-chip-role {
+      font-size: 0.7rem;
+      color: #e6cf93;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-logout:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Main Container */
+    .main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .page-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--kpi-accent, var(--cobalt));
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--cobalt);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 6px;
+      line-height: 1.1;
+    }
+
+    .kpi-meta {
+      margin-top: 6px;
+      font-size: 0.77rem;
+      color: var(--text-soft);
+    }
+
+    /* Sections & Cards */
+    .section-block {
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-rule {
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--gold);
+    }
+
+    .cat-group {
+      margin-bottom: 22px;
+    }
+
+    .cat-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-count {
+      background: var(--cobalt-soft);
+      color: var(--cobalt-dark);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .proj-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent, var(--cobalt));
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+      min-height: 132px;
+    }
+
+    .proj-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent, var(--cobalt));
+    }
+
+    .proj-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .proj-icon-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--cobalt-soft);
+      color: var(--accent, var(--cobalt));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .proj-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      margin: 0;
+      flex: 1;
+    }
+
+    .proj-ext {
+      color: var(--text-soft);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .proj-desc {
+      margin: 8px 0 12px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .proj-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid #eef2f7;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge-cobalt { background: var(--cobalt-soft); color: var(--cobalt-dark); }
+    .badge-navy { background: #e8edf5; color: var(--navy); }
+    .badge-gold { background: var(--gold-soft); color: #7c5f1d; }
+    .badge-green { background: var(--success-bg); color: var(--success); }
+    .badge-amber { background: var(--warn-bg); color: var(--warn); }
+    .badge-red { background: var(--danger-bg); color: var(--danger); }
+    .badge-slate { background: #eef2f7; color: #475569; }
+
+    /* Home Snapshot 2-Column */
+    .home-split {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fafbfd;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .panel-body {
+      padding: 16px 18px;
+    }
+
+    /* Notice Banner */
+    .notice-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--cobalt-soft);
+      border: 1px solid #bfd6f8;
+      border-left: 4px solid var(--cobalt);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--navy);
+    }
+
+    .protocol-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(176, 141, 60, 0.35);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 0.83rem;
+      color: #4a370f;
+    }
+
+    .protocol-code {
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Filter Toolbar */
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+    }
+
+    .filter-pill:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .filter-pill.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
+    }
+
+    .filter-pill-count {
+      background: rgba(15, 23, 42, 0.08);
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+    .filter-pill.active .filter-pill-count {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .filter-controls {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Tasks Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table.tasks-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.tasks-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: #f8fafd;
+      color: var(--navy);
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.tasks-table th.sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+    table.tasks-table th.sortable:hover { color: var(--cobalt); }
+
+    table.tasks-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: top;
+    }
+
+    table.tasks-table tr:last-child td { border-bottom: none; }
+    table.tasks-table tbody tr:hover { background: #fafcff; }
+
+    .prio-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 7px;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+    .prio-high { background: #dc2626; }
+    .prio-normal { background: var(--cobalt); }
+    .prio-low { background: #94a3b8; }
+
+    .task-title-cell {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .task-title-main {
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.38;
+    }
+
+    .task-title-delivered {
+      text-decoration: line-through;
+      color: var(--text-soft);
+    }
+
+    .task-meta-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+
+    .task-notes-toggle {
+      background: none;
+      border: none;
+      color: var(--cobalt);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0;
+      margin-top: 5px;
+      cursor: pointer;
+    }
+
+    .task-notes-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .status-meta {
+      margin-top: 5px;
+      font-size: 0.71rem;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* Mobile Task Cards (shown <= 820px) */
+    .mobile-tasks-list {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mtc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      margin: 10px 0 12px;
+      padding: 10px 0;
+      border-top: 1px solid #eef2f7;
+      border-bottom: 1px solid #eef2f7;
+      font-size: 0.8rem;
+    }
+
+    .mtc-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    /* Notes List */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 14px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .note-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .note-title {
+      margin: 6px 0 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .note-body {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .note-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f7;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+    }
+
+    /* Compact Home Snapshot items */
+    .snap-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #eef2f7;
+    }
+    .snap-item:first-child { padding-top: 0; }
+    .snap-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 42, 92, 0.52);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: #fafbfd;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 15px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--gold);
+    }
+    .toast.err { background: #7f1d1d; border-left-color: #fca5a5; }
+    .toast.ok { background: #14532d; border-left-color: #86efac; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-split { grid-template-columns: 1fr; }
+      .filter-controls { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .topbar-inner { padding: 10px 14px; gap: 10px; flex-wrap: wrap; }
+      .nav-tabs {
+        width: 100%;
+        order: 3;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+      .nav-tab { padding: 7px 10px; font-size: 0.81rem; flex-shrink: 0; }
+      .live-pill { display: none; }
+      .user-chip-role { display: none; }
+      .main { padding: 16px 12px 44px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-value { font-size: 1.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .notes-grid { grid-template-columns: 1fr; }
+      .protocol-bar { grid-template-columns: 1fr; }
+      .filter-controls { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+      .tasks-desktop-wrap { display: none; }
+      .mobile-tasks-list { display: flex; }
+      .gate-card { padding: 28px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading View -->
+  <div id="view-loading" class="gate-wrap">
+    <div style="text-align:center;color:#fff;">
+      <div class="spinner"></div>
+      <div style="font-size:0.95rem;font-weight:600;">Έλεγχος πρόσβασης Κέντρου Ελέγχου ΜοΣΑΠ...</div>
+    </div>
+  </div>
+
+  <!-- Login Gate View (ONLY thing unauthenticated visitors ever see) -->
+  <div id="view-login" class="gate-wrap hidden">
+    <div class="gate-card">
+      <div class="gate-crest" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h1 class="gate-title">Κέντρο Ελέγχου ΜοΣΑΠ</h1>
+      <p class="gate-sub">Μονάδα Στρατηγικής Ανάλυσης και Πρόβλεψης</p>
+      <div class="gate-badge-row">
+        <span class="gate-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Περιορισμένη Πρόσβαση Εξουσιοδοτημένων Μελών
+        </span>
+      </div>
+
+      <div id="step-email">
+        <label class="field-label" for="login-email">Υπηρεσιακό Ηλεκτρονικό Ταχυδρομείο</label>
+        <input id="login-email" class="input" type="email" autocomplete="email" placeholder="onoma@presidency.gov.cy" />
+        <button id="btn-send-otp" class="btn btn-primary btn-full" style="margin-top:12px;">
+          Αποστολή κωδικού εισόδου (OTP)
+        </button>
+      </div>
+
+      <div id="step-code" class="hidden">
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--text-muted);">
+          Εισαγάγετε τον 6ψήφιο κωδικό που στάλθηκε στο <strong id="sent-email-label"></strong> ή ανοίξτε τον σύνδεσμο εισόδου από το μήνυμα.
+        </p>
+        <label class="field-label" for="login-code">Κωδικός Επαλήθευσης (OTP)</label>
+        <input id="login-code" class="input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" style="letter-spacing:0.18em;font-weight:700;text-align:center;" />
+        <button id="btn-verify-otp" class="btn btn-primary btn-full" style="margin-top:12px;">
+          Επιβεβαίωση και Είσοδος
+        </button>
+        <div class="gate-actions">
+          <button id="btn-back-email" class="btn btn-secondary btn-full">Αλλαγή διεύθυνσης</button>
+          <button id="btn-resend-otp" class="btn btn-secondary btn-full">Επαναποστολή</button>
+        </div>
+      </div>
+
+      <div id="login-msg" class="gate-msg hidden"></div>
+
+      <div class="gate-footer">
+        Η πρόσβαση ελέγχεται μέσω κρυπτογραφημένης ταυτοποίησης και πολιτικών RLS.
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated App Shell -->
+  <div id="view-app" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-text-main">Κέντρο Ελέγχου ΜοΣΑΠ</div>
+            <div class="brand-text-sub">Μονάδα Στρατηγικής Ανάλυσης και Πρόβλεψης</div>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Κύρια πλοήγηση">
+          <button class="nav-tab active" data-tab="home">Αρχική</button>
+          <button class="nav-tab" data-tab="tasks">Εργασίες <span class="nav-count" id="nav-tasks-count">0</span></button>
+          <button class="nav-tab" data-tab="notes">Σημειώσεις &amp; METIS <span class="nav-count" id="nav-notes-count">0</span></button>
+          <button class="nav-tab" data-tab="projects">Έργα &amp; Πύλες <span class="nav-count" id="nav-projects-count">0</span></button>
+        </nav>
+
+        <div class="user-area">
+          <span class="live-pill" id="realtime-pill" title="Ζωντανός συγχρονισμός βάσης δεδομένων">
+            <span class="live-dot"></span>
+            Ζωντανή σύνδεση
+          </span>
+          <div class="user-chip">
+            <span class="user-chip-name" id="user-display-name"></span>
+            <span class="user-chip-role" id="user-role-label"></span>
+          </div>
+          <button class="btn-logout" id="btn-signout">Έξοδος</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-panel"></section>
+
+      <!-- TAB 2: TASKS -->
+      <section id="tab-tasks" class="tab-panel hidden"></section>
+
+      <!-- TAB 3: NOTES & METIS -->
+      <section id="tab-notes" class="tab-panel hidden"></section>
+
+      <!-- TAB 4: PROJECTS REGISTRY -->
+      <section id="tab-projects" class="tab-panel hidden"></section>
+    </main>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Toast Root -->
+  <div id="toast-root" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var SUPABASE_URL = "https://dnrksgxycgjzclzdikax.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_sqVedy86pf7gus64p9AfWQ_fMd8p8Ta";
+
+      var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      });
+
+      var state = {
+        session: null,
+        myProfile: null,
+        isAssigner: false,
+        members: [],
+        projects: [],
+        tasks: [],
+        notes: [],
+        activeTab: "home",
+        expandedTaskNotes: {},
+        taskFilters: {
+          status: "all",
+          search: "",
+          assignee: "all",
+          priority: "all",
+          sort: "assigned_desc"
+        },
+        noteFilters: {
+          kind: "all",
+          search: ""
+        },
+        projectFilters: {
+          category: "all",
+          status: "all",
+          search: ""
+        },
+        realtimeChannel: null,
+        loginEmail: ""
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      function esc(str) {
+        if (str === null || str === undefined) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function todayNicosia() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Nicosia",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+        } catch (e) {
+          return new Date().toISOString().slice(0, 10);
+        }
+      }
+
+      function formatDateEL(isoDate) {
+        if (!isoDate) return "";
+        var parts = String(isoDate).slice(0, 10).split("-");
+        if (parts.length !== 3) return isoDate;
+        return parts[2] + "/" + parts[1] + "/" + parts[0];
+      }
+
+      function formatDateTimeNicosia(isoTs) {
+        if (!isoTs) return "";
+        try {
+          return new Intl.DateTimeFormat("el-GR", {
+            timeZone: "Asia/Nicosia",
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          }).format(new Date(isoTs));
+        } catch (e) {
+          return String(isoTs).slice(0, 16);
+        }
+      }
+
+      function daysDiff(fromIso, toIso) {
+        if (!fromIso || !toIso) return null;
+        var a = new Date(fromIso + "T00:00:00Z").getTime();
+        var b = new Date(toIso + "T00:00:00Z").getTime();
+        return Math.round((b - a) / 86400000);
+      }
+
+      function memberNameByEmail(email) {
+        if (!email) return "";
+        var lower = String(email).toLowerCase();
+        for (var i = 0; i < state.members.length; i++) {
+          if (state.members[i].email.toLowerCase() === lower) {
+            return state.members[i].display_name;
+          }
+        }
+        return email;
+      }
+
+      function projectTitleBySlug(slug) {
+        if (!slug) return "";
+        for (var i = 0; i < state.projects.length; i++) {
+          if (state.projects[i].slug === slug) return state.projects[i].short_label || state.projects[i].title_el;
+        }
+        return slug;
+      }
+
+      function showToast(text, kind) {
+        var wrap = $("toast-root");
+        var el = document.createElement("div");
+        el.className = "toast" + (kind ? " " + kind : "");
+        el.textContent = text;
+        wrap.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3800);
+      }
+
+      function showView(name) {
+        $("view-loading").classList.toggle("hidden", name !== "loading");
+        $("view-login").classList.toggle("hidden", name !== "login");
+        $("view-app").classList.toggle("hidden", name !== "app");
+      }
+
+      function setLoginMsg(text, kind) {
+        var el = $("login-msg");
+        if (!text) {
+          el.classList.add("hidden");
+          el.textContent = "";
+          return;
+        }
+        el.className = "gate-msg " + (kind || "err");
+        el.textContent = text;
+        el.classList.remove("hidden");
+      }
+
+      function setOtpStep(isCode) {
+        $("step-email").classList.toggle("hidden", isCode);
+        $("step-code").classList.toggle("hidden", !isCode);
+        if (isCode) {
+          $("sent-email-label").textContent = state.loginEmail;
+          setTimeout(function () { $("login-code").focus(); }, 60);
+        }
+      }
+
+      function mapAuthError(err) {
+        var s = String((err && err.message) || err || "").toLowerCase();
+        if (s.indexOf("rate") >= 0 || s.indexOf("429") >= 0 || s.indexOf("seconds") >= 0) {
+          return "Έχουν γίνει πολλές προσπάθειες. Παρακαλώ περιμένετε λίγο και δοκιμάστε ξανά.";
+        }
+        if (s.indexOf("signup") >= 0 || s.indexOf("not allowed") >= 0 || s.indexOf("database error") >= 0 || s.indexOf("422") >= 0) {
+          return "Η διεύθυνση δεν έχει εξουσιοδότηση πρόσβασης στο Κέντρο Ελέγχου ΜοΣΑΠ.";
+        }
+        if (s.indexOf("expired") >= 0 || s.indexOf("invalid") >= 0 || s.indexOf("403") >= 0 || s.indexOf("token") >= 0) {
+          return "Ο κωδικός επαλήθευσης είναι εσφαλμένος ή έχει λήξει.";
+        }
+        return "Παρουσιάστηκε σφάλμα ταυτοποίησης. Δοκιμάστε ξανά.";
+      }
+
+      function iconSvg(name, size) {
+        var s = size || 18;
+        var map = {
+          newspaper: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+          landmark: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+          message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+          database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+          terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+          compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+          radar: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+          globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+          chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+          activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+          shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+          trending: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+          file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+          book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+          layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+          users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+          check: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+          briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+          heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+          mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',
+          building: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9.01" y2="6"/><line x1="15" y1="6" x2="15.01" y2="6"/><line x1="9" y1="10" x2="9.01" y2="10"/><line x1="15" y1="10" x2="15.01" y2="10"/><line x1="9" y1="14" x2="9.01" y2="14"/><line x1="15" y1="14" x2="15.01" y2="14"/><path d="M9 22v-4h6v4"/>',
+          calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+          external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
+          folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+          grid: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>'
+        };
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (map[name] || map.grid) + '</svg>';
+      }
+
+      function statusBadge(status) {
+        if (status === "accepted") return '<span class="badge badge-cobalt">Αποδεκτή</span>';
+        if (status === "delivered") return '<span class="badge badge-green">Παραδόθηκε</span>';
+        return '<span class="badge badge-amber">Σε αναμονή</span>';
+      }
+
+      function deadlineHtml(deadline, status) {
+        if (!deadline) {
+          return '<span style="color:var(--text-soft);font-size:0.81rem;">Χωρίς προθεσμία</span>';
+        }
+        var formatted = formatDateEL(deadline);
+        if (status === "delivered") {
+          return '<span>' + esc(formatted) + '</span>';
+        }
+        var diff = daysDiff(todayNicosia(), String(deadline).slice(0, 10));
+        if (diff !== null && diff < 0) {
+          return '<div><strong style="color:var(--danger);">' + esc(formatted) + '</strong></div><span class="badge badge-red" style="margin-top:4px;">Εκπρόθεσμη (' + Math.abs(diff) + ' ημ.)</span>';
+        }
+        if (diff !== null && diff <= 3) {
+          var label = diff === 0 ? "Σήμερα" : (diff === 1 ? "Αύριο" : "Σε " + diff + " ημ.");
+          return '<div><strong style="color:var(--warn);">' + esc(formatted) + '</strong></div><span class="badge badge-amber" style="margin-top:4px;">' + label + '</span>';
+        }
+        return '<span>' + esc(formatted) + '</span>';
+      }
+
+      function accessBadgeForProject(p) {
+        var note = String(p.access_note || "").toLowerCase();
+        if (p.status === "internal") return '<span class="badge badge-slate">Εσωτερικό Αρχείο</span>';
+        if (p.status === "draft") return '<span class="badge badge-amber">Μη Δημοσιευμένο</span>';
+        if (p.status === "archived") return '<span class="badge badge-slate">Αρχειοθετημένο</span>';
+        if (note.indexOf("περιορισμένη") >= 0) return '<span class="badge badge-gold">Περιορισμένη Πρόσβαση</span>';
+        if (note.indexOf("ιδιωτικός") >= 0) return '<span class="badge badge-navy">Ιδιωτικός Σύνδεσμος</span>';
+        return '<span class="badge badge-green">Δημόσιος Σύνδεσμος</span>';
+      }
+
+      function projectStatusLabel(st) {
+        if (st === "active") return "Ενεργό";
+        if (st === "internal") return "Εσωτερικό";
+        if (st === "draft") return "Πρόχειρο";
+        if (st === "archived") return "Αρχειοθετημένο";
+        return st;
+      }
+
+      function noteKindBadge(kind) {
+        var map = {
+          note: { label: "Σημείωση", cls: "badge-cobalt" },
+          decision: { label: "Απόφαση", cls: "badge-navy" },
+          meeting: { label: "Συνάντηση", cls: "badge-green" },
+          metis: { label: "METIS", cls: "badge-gold" },
+          protocol: { label: "Πρωτόκολλο", cls: "badge-amber" }
+        };
+        var item = map[kind] || { label: kind, cls: "badge-slate" };
+        return '<span class="badge ' + item.cls + '">' + item.label + '</span>';
+      }
+
+      function isOverdue(task) {
+        if (!task.deadline || task.status === "delivered") return false;
+        var diff = daysDiff(todayNicosia(), String(task.deadline).slice(0, 10));
+        return diff !== null && diff < 0;
+      }
+
+      /* ===== AUTH & DATA LOADING ===== */
+
+      var loadingGuard = false;
+      async function loadAuthenticatedSession(session) {
+        if (loadingGuard) return;
+        loadingGuard = true;
+        showView("loading");
+
+        try {
+          var allowedRes = await sb
+            .from("mosap_allowed_emails")
+            .select("email, display_name, role_el")
+            .order("email");
+
+          var userEmail = String((session && session.user && session.user.email) || "").toLowerCase();
+          var members = (!allowedRes.error && Array.isArray(allowedRes.data)) ? allowedRes.data : [];
+          var myProfile = null;
+          for (var i = 0; i < members.length; i++) {
+            if (String(members[i].email || "").toLowerCase() === userEmail) {
+              myProfile = members[i];
+              break;
+            }
+          }
+
+          if (!myProfile || members.length === 0) {
+            await sb.auth.signOut();
+            state.session = null;
+            state.myProfile = null;
+            state.isAssigner = false;
+            showView("login");
+            setOtpStep(false);
+            setLoginMsg("Δεν έχετε εξουσιοδότηση πρόσβασης στο Κέντρο Ελέγχου ΜοΣΑΠ.", "err");
+            loadingGuard = false;
+            return;
+          }
+
+          state.session = session;
+          state.members = members;
+          state.myProfile = myProfile;
+          state.isAssigner = myProfile.role_el === "Συντονιστής ΜοΣΑΠ";
+
+          $("user-display-name").textContent = myProfile.display_name || userEmail;
+          $("user-role-label").textContent = myProfile.role_el || "Μέλος ΜοΣΑΠ";
+
+          if (location.hash) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+
+          await refreshAllData();
+          setupRealtime();
+          showView("app");
+          renderAll();
+        } catch (err) {
+          console.error("Auth load error:", err);
+          showView("login");
+          setLoginMsg("Παρουσιάστηκε σφάλμα κατά τη φόρτωση των δεδομένων.", "err");
+        } finally {
+          loadingGuard = false;
+        }
+      }
+
+      async function refreshAllData() {
+        var results = await Promise.all([
+          sb.from("mosap_projects").select("*").order("sort_order", { ascending: true }).order("title_el", { ascending: true }),
+          sb.from("mosap_tasks").select("*").order("assigned_date", { ascending: false }).order("created_at", { ascending: false }),
+          sb.from("mosap_notes").select("*").order("entry_date", { ascending: false }).order("created_at", { ascending: false })
+        ]);
+
+        if (!results[0].error && Array.isArray(results[0].data)) state.projects = results[0].data;
+        if (!results[1].error && Array.isArray(results[1].data)) state.tasks = results[1].data;
+        if (!results[2].error && Array.isArray(results[2].data)) state.notes = results[2].data;
+      }
+
+      function setupRealtime() {
+        if (state.realtimeChannel) {
+          try { sb.removeChannel(state.realtimeChannel); } catch (e) {}
+        }
+        try {
+          state.realtimeChannel = sb
+            .channel("mosap-command-live")
+            .on("postgres_changes", { event: "*", schema: "public", table: "mosap_tasks" }, function () {
+              refreshAllData().then(renderAll);
+            })
+            .on("postgres_changes", { event: "*", schema: "public", table: "mosap_notes" }, function () {
+              refreshAllData().then(renderAll);
+            })
+            .on("postgres_changes", { event: "*", schema: "public", table: "mosap_projects" }, function () {
+              refreshAllData().then(renderAll);
+            })
+            .subscribe();
+        } catch (e) {
+          console.warn("Realtime subscription skipped:", e);
+        }
+      }
+
+      /* ===== RENDERING ===== */
+
+      function updateNavCounts() {
+        var pendingTasks = state.tasks.filter(function (t) { return t.status !== "delivered"; }).length;
+        $("nav-tasks-count").textContent = String(pendingTasks);
+        $("nav-notes-count").textContent = String(state.notes.length);
+        $("nav-projects-count").textContent = String(state.projects.length);
+      }
+
+      function setActiveTab(tab) {
+        state.activeTab = tab;
+        var buttons = document.querySelectorAll(".nav-tab");
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].classList.toggle("active", buttons[i].getAttribute("data-tab") === tab);
+        }
+        $("tab-home").classList.toggle("hidden", tab !== "home");
+        $("tab-tasks").classList.toggle("hidden", tab !== "tasks");
+        $("tab-notes").classList.toggle("hidden", tab !== "notes");
+        $("tab-projects").classList.toggle("hidden", tab !== "projects");
+        renderActiveTab();
+      }
+
+      function renderAll() {
+        updateNavCounts();
+        renderActiveTab();
+      }
+
+      function renderActiveTab() {
+        if (state.activeTab === "home") renderHome();
+        else if (state.activeTab === "tasks") renderTasks();
+        else if (state.activeTab === "notes") renderNotes();
+        else if (state.activeTab === "projects") renderProjects();
+      }
+
+      /* ----- TAB 1: HOME ----- */
+      function renderHome() {
+        var activeProjects = state.projects.filter(function (p) { return p.status === "active"; }).length;
+        var pendingCount = state.tasks.filter(function (t) { return t.status === "pending"; }).length;
+        var acceptedCount = state.tasks.filter(function (t) { return t.status === "accepted"; }).length;
+        var deliveredCount = state.tasks.filter(function (t) { return t.status === "delivered"; }).length;
+        var overdueCount = state.tasks.filter(isOverdue).length;
+
+        var homeProjects = state.projects.filter(function (p) { return p.show_on_home !== false; });
+        var groups = [
+          {
+            title: "Πύλες & Εφαρμογές",
+            items: homeProjects.filter(function (p) { return p.category === "portal" || p.category === "tool"; })
+          },
+          {
+            title: "Πίνακες Δεδομένων & Προβλεπτικής",
+            items: homeProjects.filter(function (p) { return p.category === "dashboard"; })
+          },
+          {
+            title: "Μελέτες, Εκθέσεις & Εσωτερικά Έργα",
+            items: homeProjects.filter(function (p) { return p.category === "report" || p.category === "study"; })
+          }
+        ];
+
+        var html = "";
+        html += '<div class="page-header">';
+        html += '  <div>';
+        html += '    <h1 class="page-title">Αρχική Επισκόπηση ΜοΣΑΠ</h1>';
+        html += '    <p class="page-sub">Άμεση πρόσβαση σε όλες τις πύλες, τους πίνακες, τις μελέτες και τη ζωντανή ροή εργασιών της Μονάδας.</p>';
+        html += '  </div>';
+        html += '  <div class="header-actions">';
+        if (state.isAssigner) {
+          html += '    <button class="btn btn-primary" data-action="new-task">+ Ανάθεση Εργασίας</button>';
+        }
+        html += '    <button class="btn btn-secondary" data-action="new-note">+ Νέα Σημείωση / METIS</button>';
+        html += '  </div>';
+        html += '</div>';
+
+        // KPI Strip
+        html += '<div class="kpi-grid">';
+        html += '  <div class="kpi-card" style="--kpi-accent:var(--cobalt);" data-jump-tab="projects">';
+        html += '    <div class="kpi-label">Ενεργά Έργα</div>';
+        html += '    <div class="kpi-value">' + activeProjects + '</div>';
+        html += '    <div class="kpi-meta">Σύνολο ' + state.projects.length + ' καταχωρισμένα έργα</div>';
+        html += '  </div>';
+        html += '  <div class="kpi-card" style="--kpi-accent:var(--warn);" data-jump-tasks="pending">';
+        html += '    <div class="kpi-label">Σε Αναμονή</div>';
+        html += '    <div class="kpi-value">' + pendingCount + '</div>';
+        html += '    <div class="kpi-meta">' + (overdueCount > 0 ? overdueCount + ' εκπρόθεσμες εργασίες' : 'Εργασίες προς αποδοχή') + '</div>';
+        html += '  </div>';
+        html += '  <div class="kpi-card" style="--kpi-accent:#1d4ed8;" data-jump-tasks="accepted">';
+        html += '    <div class="kpi-label">Αποδεκτές</div>';
+        html += '    <div class="kpi-value">' + acceptedCount + '</div>';
+        html += '    <div class="kpi-meta">Εργασίες σε υλοποίηση</div>';
+        html += '  </div>';
+        html += '  <div class="kpi-card" style="--kpi-accent:var(--success);" data-jump-tasks="delivered">';
+        html += '    <div class="kpi-label">Παραδόθηκαν</div>';
+        html += '    <div class="kpi-value">' + deliveredCount + '</div>';
+        html += '    <div class="kpi-meta">' + state.notes.length + ' σημειώσεις &amp; METIS</div>';
+        html += '  </div>';
+        html += '</div>';
+
+        // ALL PROJECTS AS PROMINENT BUTTONS
+        html += '<div class="section-block">';
+        html += '  <div class="section-head">';
+        html += '    <h2 class="section-title"><span class="section-rule"></span>Όλα τα Έργα, Πύλες &amp; Μελέτες ΜοΣΑΠ (' + homeProjects.length + ')</h2>';
+        html += '    <button class="btn btn-secondary btn-sm" data-jump-tab="projects">Διαχείριση Μητρώου Έργων</button>';
+        html += '  </div>';
+
+        groups.forEach(function (g) {
+          if (g.items.length === 0) return;
+          html += '<div class="cat-group">';
+          html += '  <h3 class="cat-label">' + esc(g.title) + ' <span class="cat-count">' + g.items.length + '</span></h3>';
+          html += '  <div class="projects-grid">';
+          g.items.forEach(function (p) {
+            var accent = p.accent_color || "#0047AB";
+            if (p.url) {
+              html += '<a class="proj-btn" style="--accent:' + esc(accent) + ';" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">';
+            } else {
+              html += '<button type="button" class="proj-btn" style="--accent:' + esc(accent) + ';" data-open-project="' + esc(p.id) + '">';
+            }
+            html += '  <div>';
+            html += '    <div class="proj-top">';
+            html += '      <div class="proj-icon-wrap">' + iconSvg(p.icon, 18) + '</div>';
+            html += '      <h4 class="proj-title">' + esc(p.title_el) + '</h4>';
+            html += '      <span class="proj-ext" aria-hidden="true">' + iconSvg(p.url ? "external" : "folder", 15) + '</span>';
+            html += '    </div>';
+            html += '    <p class="proj-desc">' + esc(p.description_el) + '</p>';
+            html += '  </div>';
+            html += '  <div class="proj-foot">';
+            html +=      accessBadgeForProject(p);
+            html += '    <span style="font-size:0.74rem;font-weight:600;color:var(--cobalt);">' + (p.url ? "Άνοιγμα συνδέσμου" : "Λεπτομέρειες αρχείου") + '</span>';
+            html += '  </div>';
+            html += (p.url ? '</a>' : '</button>');
+          });
+          html += '  </div>';
+          html += '</div>';
+        });
+        html += '</div>';
+
+        // Snapshot Split: Upcoming Tasks + Recent Notes
+        var topTasks = state.tasks.filter(function (t) { return t.status !== "delivered"; }).slice(0, 5);
+        if (topTasks.length === 0) topTasks = state.tasks.slice(0, 5);
+        var topNotes = state.notes.slice(0, 4);
+
+        html += '<div class="home-split">';
+        html += '  <div class="panel">';
+        html += '    <div class="panel-head">';
+        html += '      <h3 class="panel-title">Ζωντανή Λίστα Εργασιών</h3>';
+        html += '      <button class="btn btn-secondary btn-sm" data-jump-tab="tasks">Όλες οι εργασίες (' + state.tasks.length + ')</button>';
+        html += '    </div>';
+        html += '    <div style="overflow-x:auto;">';
+        if (topTasks.length === 0) {
+          html += '      <div class="panel-body" style="color:var(--text-soft);">Δεν υπάρχουν καταχωρισμένες εργασίες.</div>';
+        } else {
+          html += '      <table class="tasks-table">';
+          html += '        <thead><tr><th>Ημ. Ανάθεσης</th><th>Τίτλος Εργασίας</th><th>Υπεύθυνος</th><th>Προθεσμία</th><th>Κατάσταση</th></tr></thead>';
+          html += '        <tbody>';
+          topTasks.forEach(function (t) {
+            html += '<tr>';
+            html += '  <td style="white-space:nowrap;">' + esc(formatDateEL(t.assigned_date)) + '</td>';
+            html += '  <td><div class="task-title-main">' + esc(t.title) + '</div></td>';
+            html += '  <td><span class="badge badge-navy">' + esc(t.assignee) + '</span></td>';
+            html += '  <td style="white-space:nowrap;">' + deadlineHtml(t.deadline, t.status) + '</td>';
+            html += '  <td>' + statusBadge(t.status) + '</td>';
+            html += '</tr>';
+          });
+          html += '        </tbody>';
+          html += '      </table>';
+        }
+        html += '    </div>';
+        html += '  </div>';
+
+        html += '  <div class="panel">';
+        html += '    <div class="panel-head">';
+        html += '      <h3 class="panel-title">Πρόσφατες Σημειώσεις &amp; METIS</h3>';
+        html += '      <button class="btn btn-secondary btn-sm" data-jump-tab="notes">Όλες (' + state.notes.length + ')</button>';
+        html += '    </div>';
+        html += '    <div class="panel-body">';
+        if (topNotes.length === 0) {
+          html += '<div style="color:var(--text-soft);">Δεν υπάρχουν καταχωρισμένες σημειώσεις.</div>';
+        } else {
+          topNotes.forEach(function (n) {
+            html += '<div class="snap-item">';
+            html += '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">';
+            html +=      noteKindBadge(n.kind);
+            html += '    <span style="font-size:0.75rem;color:var(--text-soft);">' + esc(formatDateEL(n.entry_date)) + '</span>';
+            html += '  </div>';
+            html += '  <div style="font-weight:700;font-size:0.87rem;color:var(--navy);">' + esc(n.title) + '</div>';
+            html += '  <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + esc(n.body) + '</div>';
+            html += '</div>';
+          });
+        }
+        html += '    </div>';
+        html += '  </div>';
+        html += '</div>';
+
+        $("tab-home").innerHTML = html;
+      }
+
+      /* ----- TAB 2: TASKS ----- */
+      function getFilteredTasks() {
+        var f = state.taskFilters;
+        var q = f.search.trim().toLowerCase();
+        var list = state.tasks.filter(function (t) {
+          if (f.status === "overdue") {
+            if (!isOverdue(t)) return false;
+          } else if (f.status !== "all" && t.status !== f.status) {
+            return false;
+          }
+          if (f.assignee !== "all" && t.assignee !== f.assignee) return false;
+          if (f.priority !== "all" && t.priority !== f.priority) return false;
+          if (q) {
+            var hay = [t.title, t.assignee, t.protocol_ref, t.project_ref, t.notes].join(" ").toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (f.sort === "assigned_asc") return String(a.assigned_date || "").localeCompare(String(b.assigned_date || ""));
+          if (f.sort === "deadline_asc") {
+            var da = a.deadline || "9999-12-31";
+            var db = b.deadline || "9999-12-31";
+            return da.localeCompare(db);
+          }
+          if (f.sort === "deadline_desc") {
+            var da2 = a.deadline || "0000-01-01";
+            var db2 = b.deadline || "0000-01-01";
+            return db2.localeCompare(da2);
+          }
+          if (f.sort === "assignee_asc") return String(a.assignee || "").localeCompare(String(b.assignee || ""), "el");
+          return String(b.assigned_date || "").localeCompare(String(a.assigned_date || ""));
+        });
+
+        return list;
+      }
+
+      function renderTaskStatusAudit(t) {
+        var lines = [];
+        if (t.accepted_by || t.accepted_at) {
+          var whoA = memberNameByEmail(t.accepted_by);
+          var whenA = formatDateTimeNicosia(t.accepted_at);
+          lines.push("Αποδοχή: " + esc(whoA) + (whenA ? " (" + esc(whenA) + ")" : ""));
+        }
+        if (t.delivered_by || t.delivered_at) {
+          var whoD = memberNameByEmail(t.delivered_by);
+          var whenD = formatDateTimeNicosia(t.delivered_at);
+          lines.push("Παράδοση: " + esc(whoD) + (whenD ? " (" + esc(whenD) + ")" : ""));
+        }
+        if (lines.length === 0) return "";
+        return '<div class="status-meta">' + lines.join("<br />") + '</div>';
+      }
+
+      function renderTaskActions(t) {
+        var out = '<div class="row-actions">';
+        if (t.status === "pending") {
+          out += '<button class="btn btn-accept" data-task-status="accepted" data-task-id="' + esc(t.id) + '">Αποδοχή</button>';
+          out += '<button class="btn btn-deliver" data-task-status="delivered" data-task-id="' + esc(t.id) + '">Παράδοση</button>';
+        } else if (t.status === "accepted") {
+          out += '<button class="btn btn-deliver" data-task-status="delivered" data-task-id="' + esc(t.id) + '">Παράδοση</button>';
+        }
+
+        if (state.isAssigner) {
+          if (t.status !== "pending") {
+            out += '<button class="btn btn-warn-sm" data-task-status="pending" data-task-id="' + esc(t.id) + '" title="Επαναφορά σε αναμονή">Σε αναμονή</button>';
+          }
+          out += '<button class="btn btn-secondary btn-sm" data-edit-task="' + esc(t.id) + '">Επεξεργασία</button>';
+          out += '<button class="btn btn-danger-sm" data-delete-task="' + esc(t.id) + '">Διαγραφή</button>';
+        }
+        out += '</div>';
+        return out;
+      }
+
+      function renderTasks() {
+        var f = state.taskFilters;
+        var filtered = getFilteredTasks();
+
+        var counts = {
+          all: state.tasks.length,
+          pending: state.tasks.filter(function (t) { return t.status === "pending"; }).length,
+          accepted: state.tasks.filter(function (t) { return t.status === "accepted"; }).length,
+          delivered: state.tasks.filter(function (t) { return t.status === "delivered"; }).length,
+          overdue: state.tasks.filter(isOverdue).length
+        };
+
+        var assigneesSet = {};
+        state.members.forEach(function (m) { assigneesSet[m.display_name] = true; });
+        assigneesSet["Ομάδα ΜοΣΑΠ"] = true;
+        state.tasks.forEach(function (t) { if (t.assignee) assigneesSet[t.assignee] = true; });
+        var assigneeOptions = Object.keys(assigneesSet).sort(function (a, b) { return a.localeCompare(b, "el"); });
+
+        var html = "";
+        html += '<div class="page-header">';
+        html += '  <div>';
+        html += '    <h1 class="page-title">Ζωντανή Λίστα Εργασιών</h1>';
+        html += '    <p class="page-sub">Παρακολούθηση ανάθεσης, υπευθύνων, προθεσμιών και κατάστασης παράδοσης σε πραγματικό χρόνο.</p>';
+        html += '  </div>';
+        html += '  <div class="header-actions">';
+        html += '    <button class="btn btn-secondary" data-action="export-csv">Εξαγωγή CSV</button>';
+        if (state.isAssigner) {
+          html += '    <button class="btn btn-primary" data-action="new-task">+ Ανάθεση Εργασίας</button>';
+        }
+        html += '  </div>';
+        html += '</div>';
+
+        if (!state.isAssigner) {
+          html += '<div class="notice-bar">';
+          html += '  <div style="color:var(--cobalt);flex-shrink:0;margin-top:1px;">' + iconSvg("shield", 18) + '</div>';
+          html += '  <div>Η ανάθεση και τροποποίηση εργασιών πραγματοποιείται αποκλειστικά από τον Συντονιστή ΜοΣΑΠ. Μπορείτε να επισημάνετε κάθε εργασία ως <strong>Αποδεκτή</strong> ή <strong>Παραδόθηκε</strong>.</div>';
+          html += '</div>';
+        }
+
+        // Status filter tabs
+        var tabs = [
+          { key: "all", label: "Όλες" },
+          { key: "pending", label: "Σε αναμονή" },
+          { key: "accepted", label: "Αποδεκτή" },
+          { key: "delivered", label: "Παραδόθηκε" },
+          { key: "overdue", label: "Εκπρόθεσμες" }
+        ];
+        html += '<div class="filter-tabs">';
+        tabs.forEach(function (tb) {
+          html += '<button class="filter-pill' + (f.status === tb.key ? ' active' : '') + '" data-task-tab="' + tb.key + '">';
+          html += esc(tb.label) + ' <span class="filter-pill-count">' + counts[tb.key] + '</span>';
+          html += '</button>';
+        });
+        html += '</div>';
+
+        // Search & Selectors
+        html += '<div class="filter-controls">';
+        html += '  <input id="task-search" class="input" type="search" placeholder="Αναζήτηση τίτλου, υπευθύνου ή πρωτοκόλλου..." value="' + esc(f.search) + '" />';
+        html += '  <select id="task-assignee-filter" class="select">';
+        html += '    <option value="all">Όλοι οι υπεύθυνοι</option>';
+        assigneeOptions.forEach(function (name) {
+          html += '    <option value="' + esc(name) + '"' + (f.assignee === name ? ' selected' : '') + '>' + esc(name) + '</option>';
+        });
+        html += '  </select>';
+        html += '  <select id="task-priority-filter" class="select">';
+        html += '    <option value="all"' + (f.priority === "all" ? ' selected' : '') + '>Όλες οι προτεραιότητες</option>';
+        html += '    <option value="high"' + (f.priority === "high" ? ' selected' : '') + '>Υψηλή προτεραιότητα</option>';
+        html += '    <option value="normal"' + (f.priority === "normal" ? ' selected' : '') + '>Κανονική προτεραιότητα</option>';
+        html += '    <option value="low"' + (f.priority === "low" ? ' selected' : '') + '>Χαμηλή προτεραιότητα</option>';
+        html += '  </select>';
+        html += '  <select id="task-sort" class="select">';
+        html += '    <option value="assigned_desc"' + (f.sort === "assigned_desc" ? ' selected' : '') + '>Ημ. Ανάθεσης (Νεότερες)</option>';
+        html += '    <option value="assigned_asc"' + (f.sort === "assigned_asc" ? ' selected' : '') + '>Ημ. Ανάθεσης (Παλαιότερες)</option>';
+        html += '    <option value="deadline_asc"' + (f.sort === "deadline_asc" ? ' selected' : '') + '>Προθεσμία (Πιο άμεσες)</option>';
+        html += '    <option value="deadline_desc"' + (f.sort === "deadline_desc" ? ' selected' : '') + '>Προθεσμία (Απώτερες)</option>';
+        html += '    <option value="assignee_asc"' + (f.sort === "assignee_asc" ? ' selected' : '') + '>Υπεύθυνος (Α-Ω)</option>';
+        html += '  </select>';
+        html += '</div>';
+
+        if (filtered.length === 0) {
+          html += '<div class="empty-state">Δεν βρέθηκαν εργασίες με τα επιλεγμένα κριτήρια.</div>';
+        } else {
+          // Desktop 5-Column Table + Actions
+          html += '<div class="table-wrap tasks-desktop-wrap">';
+          html += '  <table class="tasks-table">';
+          html += '    <thead><tr>';
+          html += '      <th class="sortable" data-sort-col="assigned">Ημερομηνία Ανάθεσης</th>';
+          html += '      <th>Τίτλος Εργασίας</th>';
+          html += '      <th>Υπεύθυνος</th>';
+          html += '      <th class="sortable" data-sort-col="deadline">Προθεσμία</th>';
+          html += '      <th>Κατάσταση</th>';
+          html += '      <th>Ενέργειες</th>';
+          html += '    </tr></thead>';
+          html += '    <tbody>';
+          filtered.forEach(function (t) {
+            var prioCls = t.priority === "high" ? "prio-high" : (t.priority === "low" ? "prio-low" : "prio-normal");
+            var expanded = Boolean(state.expandedTaskNotes[t.id]);
+            html += '<tr>';
+            html += '  <td style="white-space:nowrap;font-weight:600;color:var(--navy);">' + esc(formatDateEL(t.assigned_date)) + '</td>';
+            html += '  <td>';
+            html += '    <div class="task-title-cell">';
+            html += '      <span class="prio-dot ' + prioCls + '" title="Προτεραιότητα"></span>';
+            html += '      <div>';
+            html += '        <div class="task-title-main' + (t.status === "delivered" ? ' task-title-delivered' : '') + '">' + esc(t.title) + '</div>';
+            if (t.project_ref || t.protocol_ref) {
+              html += '        <div class="task-meta-pills">';
+              if (t.project_ref) html += '<span class="badge badge-cobalt">' + esc(projectTitleBySlug(t.project_ref)) + '</span>';
+              if (t.protocol_ref) html += '<span class="badge badge-gold">' + esc(t.protocol_ref) + '</span>';
+              html += '        </div>';
+            }
+            if (t.notes) {
+              html += '        <button class="task-notes-toggle" data-toggle-task-note="' + esc(t.id) + '">' + (expanded ? "Απόκρυψη σημειώσεων" : "Προβολή σημειώσεων") + '</button>';
+              if (expanded) {
+                html += '        <div class="task-notes-box">' + esc(t.notes) + '</div>';
+              }
+            }
+            html += '      </div>';
+            html += '    </div>';
+            html += '  </td>';
+            html += '  <td><span class="badge badge-navy">' + esc(t.assignee) + '</span></td>';
+            html += '  <td style="white-space:nowrap;">' + deadlineHtml(t.deadline, t.status) + '</td>';
+            html += '  <td>' + statusBadge(t.status) + renderTaskStatusAudit(t) + '</td>';
+            html += '  <td>' + renderTaskActions(t) + '</td>';
+            html += '</tr>';
+          });
+          html += '    </tbody>';
+          html += '  </table>';
+          html += '</div>';
+
+          // Mobile 390px Stacked Cards
+          html += '<div class="mobile-tasks-list">';
+          filtered.forEach(function (t) {
+            var prioCls = t.priority === "high" ? "prio-high" : (t.priority === "low" ? "prio-low" : "prio-normal");
+            html += '<div class="mobile-task-card">';
+            html += '  <div class="task-title-cell">';
+            html += '    <span class="prio-dot ' + prioCls + '"></span>';
+            html += '    <div class="task-title-main' + (t.status === "delivered" ? ' task-title-delivered' : '') + '">' + esc(t.title) + '</div>';
+            html += '  </div>';
+            if (t.project_ref || t.protocol_ref) {
+              html += '  <div class="task-meta-pills" style="margin-top:8px;">';
+              if (t.project_ref) html += '<span class="badge badge-cobalt">' + esc(projectTitleBySlug(t.project_ref)) + '</span>';
+              if (t.protocol_ref) html += '<span class="badge badge-gold">' + esc(t.protocol_ref) + '</span>';
+              html += '  </div>';
+            }
+            html += '  <div class="mtc-grid">';
+            html += '    <div><span class="mtc-label">Ημ. Ανάθεσης</span><strong>' + esc(formatDateEL(t.assigned_date)) + '</strong></div>';
+            html += '    <div><span class="mtc-label">Υπεύθυνος</span><span class="badge badge-navy">' + esc(t.assignee) + '</span></div>';
+            html += '    <div><span class="mtc-label">Προθεσμία</span>' + deadlineHtml(t.deadline, t.status) + '</div>';
+            html += '    <div><span class="mtc-label">Κατάσταση</span>' + statusBadge(t.status) + renderTaskStatusAudit(t) + '</div>';
+            html += '  </div>';
+            if (t.notes) {
+              html += '  <div class="task-notes-box" style="margin-bottom:10px;">' + esc(t.notes) + '</div>';
+            }
+            html += renderTaskActions(t);
+            html += '</div>';
+          });
+          html += '</div>';
+        }
+
+        $("tab-tasks").innerHTML = html;
+
+        // Bind filter inputs
+        var searchEl = $("task-search");
+        if (searchEl) {
+          searchEl.oninput = function (e) {
+            state.taskFilters.search = e.target.value;
+            renderTasks();
+            var again = $("task-search");
+            if (again) {
+              again.focus();
+              again.setSelectionRange(again.value.length, again.value.length);
+            }
+          };
+        }
+        var asgEl = $("task-assignee-filter");
+        if (asgEl) asgEl.onchange = function (e) { state.taskFilters.assignee = e.target.value; renderTasks(); };
+        var prioEl = $("task-priority-filter");
+        if (prioEl) prioEl.onchange = function (e) { state.taskFilters.priority = e.target.value; renderTasks(); };
+        var sortEl = $("task-sort");
+        if (sortEl) sortEl.onchange = function (e) { state.taskFilters.sort = e.target.value; renderTasks(); };
+      }
+
+      /* ----- TAB 3: NOTES & METIS ----- */
+      function renderNotes() {
+        var f = state.noteFilters;
+        var q = f.search.trim().toLowerCase();
+        var filtered = state.notes.filter(function (n) {
+          if (f.kind !== "all" && n.kind !== f.kind) return false;
+          if (q) {
+            var hay = [n.title, n.body, n.protocol_ref, n.participants, n.related_project].join(" ").toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+
+        var kinds = [
+          { key: "all", label: "Όλες" },
+          { key: "note", label: "Σημειώσεις" },
+          { key: "decision", label: "Αποφάσεις" },
+          { key: "meeting", label: "Συναντήσεις" },
+          { key: "metis", label: "METIS" },
+          { key: "protocol", label: "Πρωτόκολλο" }
+        ];
+
+        var html = "";
+        html += '<div class="page-header">';
+        html += '  <div>';
+        html += '    <h1 class="page-title">Σημειώσεις, Αποφάσεις &amp; METIS</h1>';
+        html += '    <p class="page-sub">Μητρώο επιτελικών σημειώσεων, αποφάσεων, συναντήσεων, Συμβουλίου METIS και αριθμών πρωτοκόλλου.</p>';
+        html += '  </div>';
+        html += '  <div class="header-actions">';
+        html += '    <button class="btn btn-primary" data-action="new-note">+ Νέα Καταχώριση</button>';
+        html += '  </div>';
+        html += '</div>';
+
+        html += '<div class="protocol-bar">';
+        html += '  <div><span class="protocol-code">Αρ. Πρώτ. 30.03.001.008.002</span>Χρησιμοποιείται <strong>αποκλειστικά</strong> για εργασίες της Μονάδας Προβλεπτικής Ανάλυσης προς το Συμβούλιο METIS.</div>';
+        html += '  <div><span class="protocol-code">Αρ. Πρώτ. 30.03.001.008.001</span>Χρησιμοποιείται για όλα τα υπόλοιπα έγγραφα και ηλεκτρονικά μηνύματα της ΜοΣΑΠ.</div>';
+        html += '</div>';
+
+        html += '<div class="filter-tabs">';
+        kinds.forEach(function (k) {
+          var cnt = k.key === "all" ? state.notes.length : state.notes.filter(function (n) { return n.kind === k.key; }).length;
+          html += '<button class="filter-pill' + (f.kind === k.key ? ' active' : '') + '" data-note-kind="' + k.key + '">';
+          html += esc(k.label) + ' <span class="filter-pill-count">' + cnt + '</span>';
+          html += '</button>';
+        });
+        html += '</div>';
+
+        html += '<div style="margin-bottom:16px;max-width:460px;">';
+        html += '  <input id="note-search" class="input" type="search" placeholder="Αναζήτηση σε σημειώσεις, αποφάσεις, METIS ή πρωτόκολλο..." value="' + esc(f.search) + '" />';
+        html += '</div>';
+
+        if (filtered.length === 0) {
+          html += '<div class="empty-state">Δεν βρέθηκαν καταχωρίσεις με τα επιλεγμένα κριτήρια.</div>';
+        } else {
+          html += '<div class="notes-grid">';
+          filtered.forEach(function (n) {
+            html += '<article class="note-card">';
+            html += '  <div>';
+            html += '    <div class="note-head">';
+            html += '      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">';
+            html +=          noteKindBadge(n.kind);
+            if (n.protocol_ref) html += '<span class="badge badge-gold">' + esc(n.protocol_ref) + '</span>';
+            html += '      </div>';
+            html += '      <span style="font-size:0.78rem;color:var(--text-soft);white-space:nowrap;">' + esc(formatDateEL(n.entry_date)) + '</span>';
+            html += '    </div>';
+            html += '    <h3 class="note-title">' + esc(n.title) + '</h3>';
+            html += '    <div class="note-body" style="margin-top:8px;">' + esc(n.body) + '</div>';
+            html += '  </div>';
+            html += '  <div>';
+            if (n.participants || n.related_project) {
+              html += '    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">';
+              if (n.participants) html += '<span class="badge badge-slate">Συμμετέχοντες: ' + esc(n.participants) + '</span>';
+              if (n.related_project) html += '<span class="badge badge-cobalt">' + esc(projectTitleBySlug(n.related_project)) + '</span>';
+              html += '    </div>';
+            }
+            html += '    <div class="note-foot">';
+            html += '      <span>Καταχώριση: ' + esc(memberNameByEmail(n.created_by)) + '</span>';
+            html += '      <div style="display:flex;gap:6px;">';
+            html += '        <button class="btn btn-secondary btn-sm" data-edit-note="' + esc(n.id) + '">Επεξεργασία</button>';
+            html += '        <button class="btn btn-danger-sm" data-delete-note="' + esc(n.id) + '">Διαγραφή</button>';
+            html += '      </div>';
+            html += '    </div>';
+            html += '  </div>';
+            html += '</article>';
+          });
+          html += '</div>';
+        }
+
+        $("tab-notes").innerHTML = html;
+
+        var ns = $("note-search");
+        if (ns) {
+          ns.oninput = function (e) {
+            state.noteFilters.search = e.target.value;
+            renderNotes();
+            var again = $("note-search");
+            if (again) {
+              again.focus();
+              again.setSelectionRange(again.value.length, again.value.length);
+            }
+          };
+        }
+      }
+
+      /* ----- TAB 4: PROJECTS REGISTRY ----- */
+      function renderProjects() {
+        var f = state.projectFilters;
+        var q = f.search.trim().toLowerCase();
+        var filtered = state.projects.filter(function (p) {
+          if (f.category !== "all" && p.category !== f.category) return false;
+          if (f.status !== "all" && p.status !== f.status) return false;
+          if (q) {
+            var hay = [p.title_el, p.short_label, p.description_el, p.access_note, p.slug].join(" ").toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          return true;
+        });
+
+        var html = "";
+        html += '<div class="page-header">';
+        html += '  <div>';
+        html += '    <h1 class="page-title">Πλήρες Μητρώο Έργων &amp; Πυλών</h1>';
+        html += '    <p class="page-sub">Διαχείριση συνδέσμων, περιγραφών, κατηγοριοποίησης και εμφάνισης στην Αρχική σελίδα.</p>';
+        html += '  </div>';
+        html += '  <div class="header-actions">';
+        html += '    <button class="btn btn-primary" data-action="new-project">+ Προσθήκη Έργου</button>';
+        html += '  </div>';
+        html += '</div>';
+
+        html += '<div class="filter-controls" style="grid-template-columns:1.6fr 1fr 1fr;">';
+        html += '  <input id="proj-search" class="input" type="search" placeholder="Αναζήτηση έργου, πύλης ή φακέλου..." value="' + esc(f.search) + '" />';
+        html += '  <select id="proj-cat-filter" class="select">';
+        html += '    <option value="all"' + (f.category === "all" ? ' selected' : '') + '>Όλες οι κατηγορίες</option>';
+        html += '    <option value="portal"' + (f.category === "portal" ? ' selected' : '') + '>Πύλες</option>';
+        html += '    <option value="dashboard"' + (f.category === "dashboard" ? ' selected' : '') + '>Πίνακες Δεδομένων</option>';
+        html += '    <option value="report"' + (f.category === "report" ? ' selected' : '') + '>Εκθέσεις</option>';
+        html += '    <option value="study"' + (f.category === "study" ? ' selected' : '') + '>Μελέτες</option>';
+        html += '    <option value="tool"' + (f.category === "tool" ? ' selected' : '') + '>Εργαλεία</option>';
+        html += '  </select>';
+        html += '  <select id="proj-status-filter" class="select">';
+        html += '    <option value="all"' + (f.status === "all" ? ' selected' : '') + '>Όλες οι καταστάσεις</option>';
+        html += '    <option value="active"' + (f.status === "active" ? ' selected' : '') + '>Ενεργά</option>';
+        html += '    <option value="internal"' + (f.status === "internal" ? ' selected' : '') + '>Εσωτερικά</option>';
+        html += '    <option value="draft"' + (f.status === "draft" ? ' selected' : '') + '>Πρόχειρα</option>';
+        html += '    <option value="archived"' + (f.status === "archived" ? ' selected' : '') + '>Αρχειοθετημένα</option>';
+        html += '  </select>';
+        html += '</div>';
+
+        if (filtered.length === 0) {
+          html += '<div class="empty-state">Δεν βρέθηκαν έργα με τα επιλεγμένα κριτήρια.</div>';
+        } else {
+          html += '<div class="table-wrap">';
+          html += '  <table class="tasks-table">';
+          html += '    <thead><tr><th>Έργο / Πύλη</th><th>Πρόσβαση &amp; Κατάσταση</th><th>Αρχική</th><th>Ενέργειες</th></tr></thead>';
+          html += '    <tbody>';
+          filtered.forEach(function (p) {
+            html += '<tr>';
+            html += '  <td>';
+            html += '    <div style="font-weight:700;color:var(--navy);">' + esc(p.title_el) + '</div>';
+            html += '    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">' + esc(p.description_el) + '</div>';
+            if (p.access_note) {
+              html += '    <div style="font-size:0.75rem;color:var(--text-soft);margin-top:4px;">' + esc(p.access_note) + '</div>';
+            }
+            html += '  </td>';
+            html += '  <td style="white-space:nowrap;">';
+            html +=      accessBadgeForProject(p);
+            html += '    <div style="margin-top:5px;"><span class="badge badge-slate">' + esc(projectStatusLabel(p.status)) + '</span></div>';
+            html += '  </td>';
+            html += '  <td style="white-space:nowrap;">';
+            html += '    <button class="btn btn-sm ' + (p.show_on_home ? 'btn-accept' : 'btn-secondary') + '" data-toggle-home="' + esc(p.id) + '">' + (p.show_on_home ? "Εμφανίζεται" : "Κρυφό") + '</button>';
+            html += '  </td>';
+            html += '  <td>';
+            html += '    <div class="row-actions">';
+            if (p.url) {
+              html += '      <a class="btn btn-secondary btn-sm" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Άνοιγμα</a>';
+            }
+            html += '      <button class="btn btn-secondary btn-sm" data-edit-project="' + esc(p.id) + '">Επεξεργασία</button>';
+            html += '      <button class="btn btn-danger-sm" data-delete-project="' + esc(p.id) + '">Διαγραφή</button>';
+            html += '    </div>';
+            html += '  </td>';
+            html += '</tr>';
+          });
+          html += '    </tbody>';
+          html += '  </table>';
+          html += '</div>';
+        }
+
+        $("tab-projects").innerHTML = html;
+
+        var ps = $("proj-search");
+        if (ps) {
+          ps.oninput = function (e) {
+            state.projectFilters.search = e.target.value;
+            renderProjects();
+            var again = $("proj-search");
+            if (again) {
+              again.focus();
+              again.setSelectionRange(again.value.length, again.value.length);
+            }
+          };
+        }
+        var pc = $("proj-cat-filter");
+        if (pc) pc.onchange = function (e) { state.projectFilters.category = e.target.value; renderProjects(); };
+        var pst = $("proj-status-filter");
+        if (pst) pst.onchange = function (e) { state.projectFilters.status = e.target.value; renderProjects(); };
+      }
+
+      /* ===== MODALS ===== */
+
+      function closeModal() {
+        $("modal-root").classList.add("hidden");
+        $("modal-root").innerHTML = "";
+      }
+
+      function openModal(title, bodyHtml, footHtml) {
+        var root = $("modal-root");
+        root.innerHTML =
+          '<div class="modal-card">' +
+          '  <div class="modal-head">' +
+          '    <h3 class="modal-title">' + esc(title) + '</h3>' +
+          '    <button type="button" class="modal-close" id="modal-close-btn" aria-label="Κλείσιμο">&times;</button>' +
+          '  </div>' +
+          '  <div class="modal-body">' + bodyHtml + '</div>' +
+          '  <div class="modal-foot">' + footHtml + '</div>' +
+          '</div>';
+        root.classList.remove("hidden");
+        $("modal-close-btn").onclick = closeModal;
+      }
+
+      function openProjectDetailModal(projectId) {
+        var p = state.projects.find(function (x) { return x.id === projectId; });
+        if (!p) return;
+        var linkedTasks = state.tasks.filter(function (t) { return t.project_ref === p.slug; });
+        var linkedNotes = state.notes.filter(function (n) { return n.related_project === p.slug; });
+
+        var body = "";
+        body += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' + accessBadgeForProject(p) + '<span class="badge badge-slate">' + esc(projectStatusLabel(p.status)) + '</span></div>';
+        body += '<div style="font-size:0.9rem;color:var(--text);">' + esc(p.description_el) + '</div>';
+        if (p.access_note) {
+          body += '<div class="task-notes-box"><strong>Σημείωση αρχείου / πρόσβασης:</strong><br />' + esc(p.access_note) + '</div>';
+        }
+        body += '<div><strong style="font-size:0.84rem;color:var(--navy);">Συνδεδεμένες Εργασίες (' + linkedTasks.length + ')</strong>';
+        if (linkedTasks.length === 0) {
+          body += '<div style="font-size:0.82rem;color:var(--text-soft);margin-top:4px;">Καμία συνδεδεμένη εργασία.</div>';
+        } else {
+          linkedTasks.forEach(function (t) {
+            body += '<div class="snap-item" style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span>' + esc(t.title) + '</span>' + statusBadge(t.status) + '</div>';
+          });
+        }
+        body += '</div>';
+
+        body += '<div><strong style="font-size:0.84rem;color:var(--navy);">Συνδεδεμένες Σημειώσεις &amp; METIS (' + linkedNotes.length + ')</strong>';
+        if (linkedNotes.length === 0) {
+          body += '<div style="font-size:0.82rem;color:var(--text-soft);margin-top:4px;">Καμία συνδεδεμένη σημείωση.</div>';
+        } else {
+          linkedNotes.forEach(function (n) {
+            body += '<div class="snap-item"><strong>' + esc(n.title) + '</strong><div style="font-size:0.8rem;color:var(--text-muted);margin-top:2px;">' + esc(n.body) + '</div></div>';
+          });
+        }
+        body += '</div>';
+
+        var foot = '<button class="btn btn-secondary" id="modal-cancel">Κλείσιμο</button>';
+        openModal(p.title_el, body, foot);
+        $("modal-cancel").onclick = closeModal;
+      }
+
+      function openTaskModal(task) {
+        if (!state.isAssigner) {
+          showToast("Μόνο ο Συντονιστής ΜοΣΑΠ μπορεί να αναθέτει ή να τροποποιεί εργασίες.", "err");
+          return;
+        }
+        var isEdit = Boolean(task);
+        var defaultAssignees = state.members.map(function (m) { return m.display_name; });
+        if (defaultAssignees.indexOf("Ομάδα ΜοΣΑΠ") < 0) defaultAssignees.push("Ομάδα ΜοΣΑΠ");
+        var currentAssignee = isEdit ? task.assignee : (defaultAssignees[0] || "");
+        var isCustom = currentAssignee && defaultAssignees.indexOf(currentAssignee) < 0;
+
+        var body = "";
+        body += '<div><label class="field-label" for="tf-title">Τίτλος Εργασίας *</label><input id="tf-title" class="input" type="text" value="' + esc(isEdit ? task.title : "") + '" placeholder="Περιγραφή εργασίας..." /></div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="tf-assigned">Ημερομηνία Ανάθεσης *</label><input id="tf-assigned" class="input" type="date" value="' + esc(isEdit ? task.assigned_date : todayNicosia()) + '" /></div>';
+        body += '  <div><label class="field-label" for="tf-deadline">Προθεσμία (προαιρετικό)</label><input id="tf-deadline" class="input" type="date" value="' + esc(isEdit && task.deadline ? task.deadline : "") + '" /></div>';
+        body += '</div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="tf-assignee-sel">Υπεύθυνος *</label><select id="tf-assignee-sel" class="select">';
+        defaultAssignees.forEach(function (name) {
+          body += '<option value="' + esc(name) + '"' + (!isCustom && currentAssignee === name ? ' selected' : '') + '>' + esc(name) + '</option>';
+        });
+        body += '    <option value="__custom__"' + (isCustom ? ' selected' : '') + '>Άλλος υπεύθυνος...</option>';
+        body += '  </select>';
+        body += '  <input id="tf-assignee-custom" class="input' + (isCustom ? '' : ' hidden') + '" style="margin-top:6px;" type="text" placeholder="Ονοματεπώνυμο υπευθύνου" value="' + esc(isCustom ? currentAssignee : "") + '" /></div>';
+        body += '  <div><label class="field-label" for="tf-priority">Προτεραιότητα</label><select id="tf-priority" class="select">';
+        body += '    <option value="high"' + (isEdit && task.priority === "high" ? ' selected' : '') + '>Υψηλή</option>';
+        body += '    <option value="normal"' + (!isEdit || task.priority === "normal" ? ' selected' : '') + '>Κανονική</option>';
+        body += '    <option value="low"' + (isEdit && task.priority === "low" ? ' selected' : '') + '>Χαμηλή</option>';
+        body += '  </select></div>';
+        body += '</div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="tf-project">Σχετικό Έργο</label><select id="tf-project" class="select"><option value="">Κανένα</option>';
+        state.projects.forEach(function (p) {
+          body += '<option value="' + esc(p.slug) + '"' + (isEdit && task.project_ref === p.slug ? ' selected' : '') + '>' + esc(p.title_el) + '</option>';
+        });
+        body += '  </select></div>';
+        body += '  <div><label class="field-label" for="tf-protocol">Αριθμός Πρωτοκόλλου</label><input id="tf-protocol" class="input" type="text" value="' + esc(isEdit && task.protocol_ref ? task.protocol_ref : "Αρ. Πρώτ. 30.03.001.008.001") + '" /></div>';
+        body += '</div>';
+        if (isEdit) {
+          body += '<div><label class="field-label" for="tf-status">Κατάσταση</label><select id="tf-status" class="select">';
+          body += '  <option value="pending"' + (task.status === "pending" ? ' selected' : '') + '>Σε αναμονή</option>';
+          body += '  <option value="accepted"' + (task.status === "accepted" ? ' selected' : '') + '>Αποδεκτή</option>';
+          body += '  <option value="delivered"' + (task.status === "delivered" ? ' selected' : '') + '>Παραδόθηκε</option>';
+          body += '</select></div>';
+        }
+        body += '<div><label class="field-label" for="tf-notes">Σημειώσεις / Οδηγίες</label><textarea id="tf-notes" class="textarea" placeholder="Πρόσθετες λεπτομέρειες...">' + esc(isEdit && task.notes ? task.notes : "") + '</textarea></div>';
+
+        var foot = '<button class="btn btn-secondary" id="modal-cancel">Ακύρωση</button><button class="btn btn-primary" id="modal-save">' + (isEdit ? "Αποθήκευση Αλλαγών" : "Ανάθεση Εργασίας") + '</button>';
+        openModal(isEdit ? "Επεξεργασία Εργασίας" : "Ανάθεση Νέας Εργασίας", body, foot);
+
+        $("tf-assignee-sel").onchange = function (e) {
+          $("tf-assignee-custom").classList.toggle("hidden", e.target.value !== "__custom__");
+        };
+        $("modal-cancel").onclick = closeModal;
+        $("modal-save").onclick = async function () {
+          var title = $("tf-title").value.trim();
+          var assignedDate = $("tf-assigned").value;
+          var selVal = $("tf-assignee-sel").value;
+          var assignee = selVal === "__custom__" ? $("tf-assignee-custom").value.trim() : selVal;
+          if (!title || !assignedDate || !assignee) {
+            showToast("Συμπληρώστε τίτλο, ημερομηνία ανάθεσης και υπεύθυνο.", "err");
+            return;
+          }
+          var payload = {
+            title: title,
+            assigned_date: assignedDate,
+            assignee: assignee,
+            deadline: $("tf-deadline").value || null,
+            priority: $("tf-priority").value,
+            project_ref: $("tf-project").value || null,
+            protocol_ref: $("tf-protocol").value.trim() || null,
+            notes: $("tf-notes").value.trim() || null,
+            updated_by: state.session.user.email.toLowerCase()
+          };
+          if (isEdit) {
+            payload.status = $("tf-status").value;
+          } else {
+            payload.status = "pending";
+            payload.created_by = state.session.user.email.toLowerCase();
+          }
+
+          $("modal-save").disabled = true;
+          var res = isEdit
+            ? await sb.from("mosap_tasks").update(payload).eq("id", task.id)
+            : await sb.from("mosap_tasks").insert([payload]);
+          $("modal-save").disabled = false;
+
+          if (res.error) {
+            showToast("Σφάλμα αποθήκευσης: " + res.error.message, "err");
+            return;
+          }
+          closeModal();
+          await refreshAllData();
+          renderAll();
+          showToast(isEdit ? "Η εργασία ενημερώθηκε." : "Η εργασία ανατέθηκε επιτυχώς.", "ok");
+        };
+      }
+
+      function openNoteModal(note) {
+        var isEdit = Boolean(note);
+        var body = "";
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="nf-date">Ημερομηνία *</label><input id="nf-date" class="input" type="date" value="' + esc(isEdit ? note.entry_date : todayNicosia()) + '" /></div>';
+        body += '  <div><label class="field-label" for="nf-kind">Κατηγορία *</label><select id="nf-kind" class="select">';
+        body += '    <option value="note"' + (!isEdit || note.kind === "note" ? ' selected' : '') + '>Σημείωση</option>';
+        body += '    <option value="decision"' + (isEdit && note.kind === "decision" ? ' selected' : '') + '>Απόφαση</option>';
+        body += '    <option value="meeting"' + (isEdit && note.kind === "meeting" ? ' selected' : '') + '>Συνάντηση</option>';
+        body += '    <option value="metis"' + (isEdit && note.kind === "metis" ? ' selected' : '') + '>METIS</option>';
+        body += '    <option value="protocol"' + (isEdit && note.kind === "protocol" ? ' selected' : '') + '>Πρωτόκολλο</option>';
+        body += '  </select></div>';
+        body += '</div>';
+        body += '<div><label class="field-label" for="nf-title">Τίτλος *</label><input id="nf-title" class="input" type="text" value="' + esc(isEdit ? note.title : "") + '" placeholder="Σύντομος τίτλος..." /></div>';
+        body += '<div><label class="field-label" for="nf-body">Περιεχόμενο *</label><textarea id="nf-body" class="textarea" style="min-height:120px;" placeholder="Κείμενο σημείωσης, απόφασης ή πρακτικών...">' + esc(isEdit ? note.body : "") + '</textarea></div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="nf-protocol">Αριθμός Πρωτοκόλλου</label><input id="nf-protocol" class="input" type="text" value="' + esc(isEdit && note.protocol_ref ? note.protocol_ref : "Αρ. Πρώτ. 30.03.001.008.001") + '" /></div>';
+        body += '  <div><label class="field-label" for="nf-participants">Συμμετέχοντες</label><input id="nf-participants" class="input" type="text" value="' + esc(isEdit && note.participants ? note.participants : "") + '" placeholder="π.χ. ΜοΣΑΠ, METIS" /></div>';
+        body += '</div>';
+        body += '<div><label class="field-label" for="nf-project">Σχετικό Έργο</label><select id="nf-project" class="select"><option value="">Κανένα</option>';
+        state.projects.forEach(function (p) {
+          body += '<option value="' + esc(p.slug) + '"' + (isEdit && note.related_project === p.slug ? ' selected' : '') + '>' + esc(p.title_el) + '</option>';
+        });
+        body += '</select></div>';
+
+        var foot = '<button class="btn btn-secondary" id="modal-cancel">Ακύρωση</button><button class="btn btn-primary" id="modal-save">' + (isEdit ? "Αποθήκευση" : "Καταχώριση") + '</button>';
+        openModal(isEdit ? "Επεξεργασία Καταχώρισης" : "Νέα Σημείωση / METIS", body, foot);
+
+        $("nf-kind").onchange = function (e) {
+          if (!isEdit) {
+            $("nf-protocol").value = e.target.value === "metis" ? "Αρ. Πρώτ. 30.03.001.008.002" : "Αρ. Πρώτ. 30.03.001.008.001";
+          }
+        };
+        $("modal-cancel").onclick = closeModal;
+        $("modal-save").onclick = async function () {
+          var title = $("nf-title").value.trim();
+          var bodyText = $("nf-body").value.trim();
+          var entryDate = $("nf-date").value;
+          if (!title || !bodyText || !entryDate) {
+            showToast("Συμπληρώστε ημερομηνία, τίτλο και περιεχόμενο.", "err");
+            return;
+          }
+          var payload = {
+            entry_date: entryDate,
+            kind: $("nf-kind").value,
+            title: title,
+            body: bodyText,
+            protocol_ref: $("nf-protocol").value.trim() || null,
+            participants: $("nf-participants").value.trim() || null,
+            related_project: $("nf-project").value || null,
+            updated_by: state.session.user.email.toLowerCase()
+          };
+          if (!isEdit) payload.created_by = state.session.user.email.toLowerCase();
+
+          $("modal-save").disabled = true;
+          var res = isEdit
+            ? await sb.from("mosap_notes").update(payload).eq("id", note.id)
+            : await sb.from("mosap_notes").insert([payload]);
+          $("modal-save").disabled = false;
+
+          if (res.error) {
+            showToast("Σφάλμα αποθήκευσης: " + res.error.message, "err");
+            return;
+          }
+          closeModal();
+          await refreshAllData();
+          renderAll();
+          showToast(isEdit ? "Η καταχώριση ενημερώθηκε." : "Η καταχώριση αποθηκεύτηκε.", "ok");
+        };
+      }
+
+      function openProjectModal(proj) {
+        var isEdit = Boolean(proj);
+        var body = "";
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="pf-title">Τίτλος Έργου *</label><input id="pf-title" class="input" type="text" value="' + esc(isEdit ? proj.title_el : "") + '" /></div>';
+        body += '  <div><label class="field-label" for="pf-short">Σύντομη Ετικέτα *</label><input id="pf-short" class="input" type="text" value="' + esc(isEdit ? proj.short_label : "") + '" /></div>';
+        body += '</div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="pf-slug">Αναγνωριστικό (slug) *</label><input id="pf-slug" class="input" type="text" value="' + esc(isEdit ? proj.slug : "") + '" ' + (isEdit ? 'readonly style="background:#f1f5f9;"' : 'placeholder="px-neo-ergo"') + ' /></div>';
+        body += '  <div><label class="field-label" for="pf-cat">Κατηγορία</label><select id="pf-cat" class="select">';
+        body += '    <option value="portal"' + (isEdit && proj.category === "portal" ? ' selected' : '') + '>Πύλη</option>';
+        body += '    <option value="dashboard"' + (isEdit && proj.category === "dashboard" ? ' selected' : '') + '>Πίνακας Δεδομένων</option>';
+        body += '    <option value="report"' + (isEdit && proj.category === "report" ? ' selected' : '') + '>Έκθεση</option>';
+        body += '    <option value="study"' + (!isEdit || proj.category === "study" ? ' selected' : '') + '>Μελέτη</option>';
+        body += '    <option value="tool"' + (isEdit && proj.category === "tool" ? ' selected' : '') + '>Εργαλείο</option>';
+        body += '  </select></div>';
+        body += '</div>';
+        body += '<div><label class="field-label" for="pf-desc">Περιγραφή *</label><textarea id="pf-desc" class="textarea">' + esc(isEdit ? proj.description_el : "") + '</textarea></div>';
+        body += '<div><label class="field-label" for="pf-url">Σύνδεσμος URL (αφήστε κενό για εσωτερικό αρχείο)</label><input id="pf-url" class="input" type="url" value="' + esc(isEdit && proj.url ? proj.url : "") + '" placeholder="https://..." /></div>';
+        body += '<div><label class="field-label" for="pf-access">Σημείωση Πρόσβασης / Φακέλου</label><input id="pf-access" class="input" type="text" value="' + esc(isEdit && proj.access_note ? proj.access_note : "") + '" /></div>';
+        body += '<div class="form-grid-2">';
+        body += '  <div><label class="field-label" for="pf-status">Κατάσταση</label><select id="pf-status" class="select">';
+        body += '    <option value="active"' + (!isEdit || proj.status === "active" ? ' selected' : '') + '>Ενεργό</option>';
+        body += '    <option value="internal"' + (isEdit && proj.status === "internal" ? ' selected' : '') + '>Εσωτερικό</option>';
+        body += '    <option value="draft"' + (isEdit && proj.status === "draft" ? ' selected' : '') + '>Πρόχειρο</option>';
+        body += '    <option value="archived"' + (isEdit && proj.status === "archived" ? ' selected' : '') + '>Αρχειοθετημένο</option>';
+        body += '  </select></div>';
+        body += '  <div><label class="field-label" for="pf-order">Σειρά Εμφάνισης</label><input id="pf-order" class="input" type="number" value="' + esc(isEdit ? proj.sort_order : 260) + '" /></div>';
+        body += '</div>';
+        body += '<label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;color:var(--navy);cursor:pointer;">';
+        body += '  <input id="pf-home" type="checkbox"' + (!isEdit || proj.show_on_home !== false ? ' checked' : '') + ' /> Εμφάνιση ως κουμπί στην Αρχική σελίδα';
+        body += '</label>';
+
+        var foot = '<button class="btn btn-secondary" id="modal-cancel">Ακύρωση</button><button class="btn btn-primary" id="modal-save">Αποθήκευση</button>';
+        openModal(isEdit ? "Επεξεργασία Έργου" : "Προσθήκη Νέου Έργου", body, foot);
+
+        $("modal-cancel").onclick = closeModal;
+        $("modal-save").onclick = async function () {
+          var title = $("pf-title").value.trim();
+          var shortLabel = $("pf-short").value.trim();
+          var slug = $("pf-slug").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+          var desc = $("pf-desc").value.trim();
+          if (!title || !shortLabel || !slug || !desc) {
+            showToast("Συμπληρώστε τίτλο, σύντομη ετικέτα, slug και περιγραφή.", "err");
+            return;
+          }
+          var payload = {
+            slug: slug,
+            title_el: title,
+            short_label: shortLabel,
+            category: $("pf-cat").value,
+            description_el: desc,
+            url: $("pf-url").value.trim() || null,
+            access_note: $("pf-access").value.trim() || null,
+            status: $("pf-status").value,
+            sort_order: parseInt($("pf-order").value, 10) || 100,
+            show_on_home: $("pf-home").checked
+          };
+
+          $("modal-save").disabled = true;
+          var res = isEdit
+            ? await sb.from("mosap_projects").update(payload).eq("id", proj.id)
+            : await sb.from("mosap_projects").insert([payload]);
+          $("modal-save").disabled = false;
+
+          if (res.error) {
+            showToast("Σφάλμα αποθήκευσης: " + res.error.message, "err");
+            return;
+          }
+          closeModal();
+          await refreshAllData();
+          renderAll();
+          showToast(isEdit ? "Το έργο ενημερώθηκε." : "Το έργο προστέθηκε.", "ok");
+        };
+      }
+
+      function exportTasksCsv() {
+        var rows = getFilteredTasks();
+        var header = ["Ημερομηνία Ανάθεσης", "Τίτλος Εργασίας", "Υπεύθυνος", "Προθεσμία", "Κατάσταση", "Προτεραιότητα", "Έργο", "Πρωτόκολλο", "Αποδοχή από", "Παράδοση από", "Σημειώσεις"];
+        var statusMap = { pending: "Σε αναμονή", accepted: "Αποδεκτή", delivered: "Παραδόθηκε" };
+        var prioMap = { high: "Υψηλή", normal: "Κανονική", low: "Χαμηλή" };
+        var csvCell = function (v) {
+          var s = String(v === null || v === undefined ? "" : v).replace(/"/g, '""');
+          return '"' + s + '"';
+        };
+        var lines = [header.map(csvCell).join(",")];
+        rows.forEach(function (t) {
+          lines.push([
+            formatDateEL(t.assigned_date),
+            t.title,
+            t.assignee,
+            t.deadline ? formatDateEL(t.deadline) : "Χωρίς προθεσμία",
+            statusMap[t.status] || t.status,
+            prioMap[t.priority] || t.priority,
+            projectTitleBySlug(t.project_ref),
+            t.protocol_ref || "",
+            t.accepted_by ? memberNameByEmail(t.accepted_by) : "",
+            t.delivered_by ? memberNameByEmail(t.delivered_by) : "",
+            t.notes || ""
+          ].map(csvCell).join(","));
+        });
+        var blob = new Blob([String.fromCharCode(0xFEFF) + lines.join(String.fromCharCode(13, 10))], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "mosap-ergasies-" + todayNicosia() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Η εξαγωγή CSV ολοκληρώθηκε.", "ok");
+      }
+
+      /* ===== GLOBAL EVENT DELEGATION ===== */
+
+      document.addEventListener("click", async function (e) {
+        var el = e.target.closest("[data-tab], [data-jump-tab], [data-jump-tasks], [data-action], [data-open-project], [data-task-tab], [data-task-status], [data-edit-task], [data-delete-task], [data-toggle-task-note], [data-sort-col], [data-note-kind], [data-edit-note], [data-delete-note], [data-edit-project], [data-delete-project], [data-toggle-home]");
+        if (!el) return;
+
+        if (el.hasAttribute("data-tab")) {
+          setActiveTab(el.getAttribute("data-tab"));
+          return;
+        }
+        if (el.hasAttribute("data-jump-tab")) {
+          setActiveTab(el.getAttribute("data-jump-tab"));
+          return;
+        }
+        if (el.hasAttribute("data-jump-tasks")) {
+          state.taskFilters.status = el.getAttribute("data-jump-tasks");
+          setActiveTab("tasks");
+          return;
+        }
+        if (el.hasAttribute("data-open-project")) {
+          openProjectDetailModal(el.getAttribute("data-open-project"));
+          return;
+        }
+        if (el.hasAttribute("data-task-tab")) {
+          state.taskFilters.status = el.getAttribute("data-task-tab");
+          renderTasks();
+          return;
+        }
+        if (el.hasAttribute("data-sort-col")) {
+          var col = el.getAttribute("data-sort-col");
+          if (col === "assigned") {
+            state.taskFilters.sort = state.taskFilters.sort === "assigned_desc" ? "assigned_asc" : "assigned_desc";
+          } else if (col === "deadline") {
+            state.taskFilters.sort = state.taskFilters.sort === "deadline_asc" ? "deadline_desc" : "deadline_asc";
+          }
+          renderTasks();
+          return;
+        }
+        if (el.hasAttribute("data-toggle-task-note")) {
+          var tid = el.getAttribute("data-toggle-task-note");
+          state.expandedTaskNotes[tid] = !state.expandedTaskNotes[tid];
+          renderTasks();
+          return;
+        }
+        if (el.hasAttribute("data-task-status")) {
+          var nextStatus = el.getAttribute("data-task-status");
+          var taskId = el.getAttribute("data-task-id");
+          el.disabled = true;
+          // Send ONLY { status: nextStatus } so non-assigner RLS/trigger accepts it cleanly
+          var upRes = await sb.from("mosap_tasks").update({ status: nextStatus }).eq("id", taskId);
+          el.disabled = false;
+          if (upRes.error) {
+            showToast("Δεν επιτράπηκε η ενημέρωση κατάστασης: " + upRes.error.message, "err");
+            return;
+          }
+          await refreshAllData();
+          renderAll();
+          var labels = { pending: "Σε αναμονή", accepted: "Αποδεκτή", delivered: "Παραδόθηκε" };
+          showToast("Η κατάσταση ενημερώθηκε σε: " + (labels[nextStatus] || nextStatus), "ok");
+          return;
+        }
+        if (el.hasAttribute("data-edit-task")) {
+          var tEdit = state.tasks.find(function (x) { return x.id === el.getAttribute("data-edit-task"); });
+          if (tEdit) openTaskModal(tEdit);
+          return;
+        }
+        if (el.hasAttribute("data-delete-task")) {
+          if (!state.isAssigner) return;
+          var delTaskId = el.getAttribute("data-delete-task");
+          if (!confirm("Να διαγραφεί οριστικά η επιλεγμένη εργασία;")) return;
+          var dRes = await sb.from("mosap_tasks").delete().eq("id", delTaskId);
+          if (dRes.error) { showToast("Σφάλμα διαγραφής: " + dRes.error.message, "err"); return; }
+          await refreshAllData();
+          renderAll();
+          showToast("Η εργασία διαγράφηκε.", "ok");
+          return;
+        }
+        if (el.hasAttribute("data-note-kind")) {
+          state.noteFilters.kind = el.getAttribute("data-note-kind");
+          renderNotes();
+          return;
+        }
+        if (el.hasAttribute("data-edit-note")) {
+          var nEdit = state.notes.find(function (x) { return x.id === el.getAttribute("data-edit-note"); });
+          if (nEdit) openNoteModal(nEdit);
+          return;
+        }
+        if (el.hasAttribute("data-delete-note")) {
+          var delNoteId = el.getAttribute("data-delete-note");
+          if (!confirm("Να διαγραφεί οριστικά η επιλεγμένη καταχώριση;")) return;
+          var dnRes = await sb.from("mosap_notes").delete().eq("id", delNoteId);
+          if (dnRes.error) { showToast("Σφάλμα διαγραφής: " + dnRes.error.message, "err"); return; }
+          await refreshAllData();
+          renderAll();
+          showToast("Η καταχώριση διαγράφηκε.", "ok");
+          return;
+        }
+        if (el.hasAttribute("data-edit-project")) {
+          var pEdit = state.projects.find(function (x) { return x.id === el.getAttribute("data-edit-project"); });
+          if (pEdit) openProjectModal(pEdit);
+          return;
+        }
+        if (el.hasAttribute("data-delete-project")) {
+          var delProjId = el.getAttribute("data-delete-project");
+          if (!confirm("Να διαγραφεί το έργο από το μητρώο;")) return;
+          var dpRes = await sb.from("mosap_projects").delete().eq("id", delProjId);
+          if (dpRes.error) { showToast("Σφάλμα διαγραφής: " + dpRes.error.message, "err"); return; }
+          await refreshAllData();
+          renderAll();
+          showToast("Το έργο διαγράφηκε.", "ok");
+          return;
+        }
+        if (el.hasAttribute("data-toggle-home")) {
+          var pTog = state.projects.find(function (x) { return x.id === el.getAttribute("data-toggle-home"); });
+          if (!pTog) return;
+          var tRes = await sb.from("mosap_projects").update({ show_on_home: !pTog.show_on_home }).eq("id", pTog.id);
+          if (tRes.error) { showToast("Σφάλμα ενημέρωσης: " + tRes.error.message, "err"); return; }
+          await refreshAllData();
+          renderAll();
+          return;
+        }
+
+        var action = el.getAttribute("data-action");
+        if (action === "new-task") openTaskModal(null);
+        else if (action === "new-note") openNoteModal(null);
+        else if (action === "new-project") openProjectModal(null);
+        else if (action === "export-csv") exportTasksCsv();
+      });
+
+      $("modal-root").addEventListener("click", function (e) {
+        if (e.target === $("modal-root")) closeModal();
+      });
+
+      $("brand-home").onclick = function () { setActiveTab("home"); };
+
+      /* ===== LOGIN HANDLERS ===== */
+
+      async function sendOtp() {
+        var v = $("login-email").value.trim().toLowerCase();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+          setLoginMsg("Εισαγάγετε έγκυρη διεύθυνση ηλεκτρονικού ταχυδρομείου.", "err");
+          return;
+        }
+        state.loginEmail = v;
+        $("btn-send-otp").disabled = true;
+        $("btn-resend-otp").disabled = true;
+        setLoginMsg("", "");
+
+        var r = await sb.auth.signInWithOtp({
+          email: v,
+          options: {
+            shouldCreateUser: true,
+            emailRedirectTo: location.origin + location.pathname
+          }
+        });
+
+        $("btn-send-otp").disabled = false;
+        $("btn-resend-otp").disabled = false;
+
+        if (r.error) {
+          setLoginMsg(mapAuthError(r.error), "err");
+          return;
+        }
+        setOtpStep(true);
+        setLoginMsg("Ο κωδικός εισόδου στάλθηκε στο ηλεκτρονικό σας ταχυδρομείο.", "ok");
+      }
+
+      async function verifyOtp() {
+        var code = $("login-code").value.replace(/\D/g, "");
+        if (code.length < 6) {
+          setLoginMsg("Εισαγάγετε τον 6ψήφιο κωδικό επαλήθευσης.", "err");
+          return;
+        }
+        $("btn-verify-otp").disabled = true;
+        setLoginMsg("", "");
+        var r = await sb.auth.verifyOtp({
+          email: state.loginEmail,
+          token: code,
+          type: "email"
+        });
+        $("btn-verify-otp").disabled = false;
+        if (r.error) {
+          setLoginMsg(mapAuthError(r.error), "err");
+          return;
+        }
+        if (r.data && r.data.session) {
+          loadAuthenticatedSession(r.data.session);
+        }
+      }
+
+      $("btn-send-otp").onclick = sendOtp;
+      $("login-email").onkeydown = function (e) { if (e.key === "Enter") sendOtp(); };
+      $("btn-verify-otp").onclick = verifyOtp;
+      $("login-code").onkeydown = function (e) { if (e.key === "Enter") verifyOtp(); };
+      $("btn-back-email").onclick = function () { setOtpStep(false); setLoginMsg("", ""); };
+      $("btn-resend-otp").onclick = sendOtp;
+      $("btn-signout").onclick = function () {
+        sb.auth.signOut().finally(function () {
+          location.replace(location.pathname);
+        });
+      };
+
+      /* ===== INIT ===== */
+      var hasLinkErr = (location.hash + location.search).indexOf("error=") >= 0;
+
+      sb.auth.onAuthStateChange(function (ev, session) {
+        if (session && session.user) {
+          loadAuthenticatedSession(session);
+        } else if (ev === "SIGNED_OUT") {
+          showView("login");
+        }
+      });
+
+      showView("loading");
+      sb.auth.getSession().then(function (r) {
+        if (r.data && r.data.session) {
+          loadAuthenticatedSession(r.data.session);
+        } else {
+          showView("login");
+          if (hasLinkErr) {
+            setLoginMsg("Ο σύνδεσμος εισόδου έχει λήξει ή δεν είναι έγκυρος. Ζητήστε νέο κωδικό.", "err");
+            history.replaceState(null, "", location.pathname);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
