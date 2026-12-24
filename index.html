@@ -1346,12 +1346,13 @@
 
       function esc(str) {
         if (str === null || str === undefined) return "";
+        var a = String.fromCharCode(38);
         return String(str)
-          .replace(/&/g, "&")
-          .replace(/</g, "<")
-          .replace(/>/g, ">")
-          .replace(/"/g, """)
-          .replace(/'/g, "&#39;");
+          .replace(/&/g, a + "amp;")
+          .replace(/</g, a + "lt;")
+          .replace(/>/g, a + "gt;")
+          .replace(/"/g, a + "quot;")
+          .replace(/'/g, a + "#39;");
       }
 
       function todayNicosia() {
