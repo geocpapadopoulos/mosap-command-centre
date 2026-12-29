@@ -1672,6 +1672,100 @@
     tr.is-prov td:first-child { box-shadow: inset 3px 0 0 #8b5cf6; }
     .mobile-task-card.is-prov { border: 1px dashed #8b5cf6; }
 
+
+    /* ===== Αξιολόγηση Σημάτων ===== */
+    .sf-toolbar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 16px; margin-bottom: 16px; }
+    .sf-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .sf-field label, .sf-combo-label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .sf-field .select { width: 100%; min-width: 0; }
+    .sf-combo { position: relative; }
+    .sf-combo-row { display: flex; gap: 8px; align-items: stretch; }
+    .sf-combo-row .input { flex: 1; min-width: 0; }
+    .sf-combo-toggle { flex: 0 0 auto; }
+    .sf-count { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .sf-count strong { color: var(--navy); }
+    .sf-listbox { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; background: #fff; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); max-height: 380px; overflow-y: auto; }
+    .sf-opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; width: 100%; text-align: left; background: #fff; border: none; border-bottom: 1px solid #eef2f7; padding: 9px 12px; cursor: pointer; font: inherit; color: var(--text); }
+    .sf-opt:hover, .sf-opt.sf-active { background: var(--cobalt-soft); }
+    .sf-opt[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--cobalt); }
+    .sf-opt-id { font-weight: 700; color: var(--navy); font-size: 0.8rem; white-space: nowrap; }
+    .sf-opt-title { font-size: 0.86rem; overflow-wrap: anywhere; }
+    .sf-opt-meta { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+    .sf-opt-badges { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .sf-empty-opt { padding: 14px; color: var(--text-soft); font-size: 0.86rem; }
+    .sf-status { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; line-height: 1.5; }
+    .sf-src { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; border: 1px solid var(--border-strong); color: var(--navy); background: #f8fafc; white-space: nowrap; }
+    .sf-src-cyprus_foresight { border-color: #b9c9e6; background: #f1f5fd; }
+    .sf-src-manual { border-color: #e3d3a3; background: var(--gold-soft); color: #7c5f1d; }
+    .sf-fb-ind { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--success-bg); color: var(--success); white-space: nowrap; }
+    .sf-fb-ind.sf-fb-mine { background: var(--cobalt); color: #fff; }
+    .sf-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 0 0 16px; font-size: 0.78rem; color: var(--text-muted); }
+    .sf-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .sf-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .sf-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px; min-width: 0; }
+    .sf-card h2 { font-size: 1rem; color: var(--navy); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .sf-card-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .sf-card-id { font-weight: 800; color: var(--cobalt); font-size: 0.9rem; }
+    .sf-card-title { font-size: 1.08rem; line-height: 1.4; color: var(--navy); margin: 0 0 12px; overflow-wrap: anywhere; }
+    .sf-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0 0 12px; }
+    .sf-meta dt { font-size: 0.72rem; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.02em; }
+    .sf-meta dd { margin: 2px 0 0; font-size: 0.88rem; color: var(--text); overflow-wrap: anywhere; }
+    .sf-block { border-top: 1px solid #eef2f7; padding-top: 10px; margin-top: 10px; }
+    .sf-block-title { font-size: 0.74rem; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 4px; }
+    .sf-block-text { font-size: 0.86rem; line-height: 1.55; color: var(--text); white-space: pre-line; overflow-wrap: anywhere; }
+    .sf-block-text.sf-clamp { max-height: 9.4em; overflow: hidden; position: relative; }
+    .sf-link { color: var(--cobalt); font-weight: 600; overflow-wrap: anywhere; }
+    .sf-placeholder { color: var(--text-soft); font-size: 0.9rem; padding: 24px 8px; text-align: center; }
+    .sf-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+    .sf-q { min-width: 0; }
+    .sf-q.sf-q-full { grid-column: 1 / -1; }
+    .sf-q-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .sf-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sf-choice { position: relative; }
+    .sf-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .sf-choice span { display: inline-flex; align-items: center; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); background: #fff; cursor: pointer; }
+    .sf-choice input:checked + span { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+    .sf-choice input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .sf-q .select, .sf-q .input, .sf-q .textarea { width: 100%; min-width: 0; }
+    .sf-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+    .sf-saved-note { font-size: 0.78rem; color: var(--text-soft); }
+    .sf-consensus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .sf-cons-item { background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; min-width: 0; }
+    .sf-cons-label { font-size: 0.72rem; font-weight: 700; color: var(--text-soft); }
+    .sf-cons-value { font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-top: 2px; overflow-wrap: anywhere; }
+    .sf-fb-list { display: flex; flex-direction: column; gap: 8px; }
+    .sf-fb-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; }
+    .sf-fb-item.sf-fb-own { border-color: #b9c9e6; background: #f8fbff; }
+    .sf-fb-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px; }
+    .sf-fb-name { font-weight: 700; color: var(--navy); font-size: 0.86rem; }
+    .sf-fb-date { font-size: 0.74rem; color: var(--text-soft); }
+    .sf-fb-vals { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+    .sf-fb-val { font-size: 0.76rem; background: #eef2f7; color: #334155; border-radius: 6px; padding: 2px 7px; }
+    .sf-fb-val b { color: var(--navy); }
+    .sf-fb-comment { margin-top: 6px; font-size: 0.84rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+    .sf-missing { font-size: 0.78rem; color: var(--text-soft); margin-top: 8px; }
+    .sf-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    @media (max-width: 1024px) {
+      .sf-layout { grid-template-columns: minmax(0, 1fr); }
+      .sf-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .sf-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sf-meta, .sf-form-grid, .sf-consensus { grid-template-columns: minmax(0, 1fr); }
+      .sf-toolbar, .sf-card { padding: 12px; }
+      .sf-opt { grid-template-columns: auto minmax(0, 1fr); }
+      .sf-opt-badges { grid-column: 1 / -1; justify-content: flex-start; }
+      .sf-opt-meta { grid-column: 1 / -1; }
+      .sf-listbox { max-height: 320px; }
+    }
+
+    /* Seven tabs: keep the user area inside the header on desktop widths */
+    @media (min-width: 821px) and (max-width: 1500px) {
+      .topbar-inner { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; row-gap: 6px; }
+      .topbar-inner .nav-tabs { order: 3; width: 100%; flex-wrap: wrap; }
+      .topbar-inner .brand { flex: 0 0 auto; }
+      .topbar-inner .user-area { margin-left: auto; }
+    }
     .home-tasks-mobile { display: none; }
     @media (max-width: 820px) {
       .home-tasks-desktop { display: none; }
@@ -1760,6 +1854,7 @@
           <button class="nav-tab" data-tab="tasks">Εργασίες <span class="nav-count" id="nav-tasks-count">0</span></button>
           <button class="nav-tab" data-tab="calendar">Ημερολόγιο</button>
           <button class="nav-tab" data-tab="signals">Χειροκίνητα Σήματα <span class="nav-count" id="nav-signals-count">0</span></button>
+          <button class="nav-tab" data-tab="signal-review">Αξιολόγηση Σημάτων <span class="nav-count" id="nav-signal-review-count">0</span></button>
           <button class="nav-tab" data-tab="notes">Σημειώσεις & METIS <span class="nav-count" id="nav-notes-count">0</span></button>
           <button class="nav-tab" data-tab="projects">Έργα & Πύλες <span class="nav-count" id="nav-projects-count">0</span></button>
         </nav>
@@ -1796,6 +1891,9 @@
 
       <!-- TAB 5: MANUAL SIGNALS REPOSITORY -->
       <section id="tab-signals" class="tab-panel hidden"></section>
+
+      <!-- TAB: SIGNALS FEEDBACK -->
+      <section id="tab-signal-review" class="tab-panel hidden"></section>
     </main>
   </div>
 
@@ -1832,6 +1930,22 @@
         notes: [],
         signals: [],
         signalsError: "",
+        reviewSignals: [],
+        reviewFeedback: [],
+        reviewError: "",
+        sfSelected: null,
+        sfOpen: false,
+        sfActiveIdx: -1,
+        sfDraft: null,
+        sfSkipCapture: false,
+        sfFilters: {
+          search: "",
+          source: "all",
+          status: "all",
+          category: "all",
+          strength: "all",
+          feedback: "all"
+        },
         signalFilters: {
           stage: "all",
           search: "",
@@ -2159,6 +2273,7 @@
         if (!results[0].error && Array.isArray(results[0].data)) state.projects = results[0].data;
         if (!results[1].error && Array.isArray(results[1].data)) state.tasks = results[1].data;
         if (!results[2].error && Array.isArray(results[2].data)) state.notes = results[2].data;
+        await sfLoadReviewData();
         if (results[3]) {
           if (!results[3].error && Array.isArray(results[3].data)) {
             state.signals = results[3].data;
@@ -2186,6 +2301,12 @@
               refreshAllData().then(renderAll);
             })
             .on("postgres_changes", { event: "*", schema: "public", table: "mosap_manual_signals" }, function () {
+              refreshAllData().then(renderAll);
+            })
+            .on("postgres_changes", { event: "*", schema: "public", table: "mosap_signal_feedback" }, function () {
+              refreshAllData().then(renderAll);
+            })
+            .on("postgres_changes", { event: "*", schema: "public", table: "mosap_signals" }, function () {
               refreshAllData().then(renderAll);
             })
             .subscribe();
@@ -2491,6 +2612,7 @@
         $("nav-notes-count").textContent = String(state.notes.length);
         $("nav-projects-count").textContent = String(state.projects.length);
         $("nav-signals-count").textContent = String(state.signals.filter(function (s) { return s.stage !== "archived"; }).length);
+        if ($("nav-signal-review-count")) $("nav-signal-review-count").textContent = String(sfAllSignals().length);
       }
 
       function setActiveTab(tab) {
@@ -2505,6 +2627,7 @@
         $("tab-notes").classList.toggle("hidden", tab !== "notes");
         $("tab-projects").classList.toggle("hidden", tab !== "projects");
         $("tab-signals").classList.toggle("hidden", tab !== "signals");
+        $("tab-signal-review").classList.toggle("hidden", tab !== "signal-review");
         renderActiveTab();
       }
 
@@ -2520,6 +2643,7 @@
         else if (state.activeTab === "notes") renderNotes();
         else if (state.activeTab === "projects") renderProjects();
         else if (state.activeTab === "signals") renderSignals();
+        else if (state.activeTab === "signal-review") renderSignalReview();
       }
 
       /* ----- TAB 1: HOME ----- */
@@ -4199,10 +4323,598 @@
         return true;
       }
 
+
+      /* ===== TAB: ΑΞΙΟΛΟΓΗΣΗ ΣΗΜΑΤΩΝ (signals feedback) ===== */
+      var SF_SOURCES = [
+        { key: "general_foresight", label: "General Foresight" },
+        { key: "cyprus_foresight", label: "Cyprus Foresight" },
+        { key: "manual", label: "Χειροκίνητο" }
+      ];
+      /* Exact General Foresight status labels and colours (general-foresight-data.json, statuses) */
+      var SF_STATUSES = [
+        { code: "A", label: "Active", el: "Ενεργό", fill: "#2E7D32", ink: "#FFFFFF" },
+        { code: "R", label: "Under revision", el: "Υπό αναθεώρηση", fill: "#FFB300", ink: "#1F1F1F" },
+        { code: "W", label: "Extremely weak", el: "Εξαιρετικά ασθενές", fill: "#90A4AE", ink: "#1F1F1F" },
+        { code: "X", label: "Expired", el: "Έληξε", fill: "#424242", ink: "#FFFFFF" }
+      ];
+      var SF_STATUS_ORDER = { A: 0, R: 1, W: 2, X: 3 };
+      var SF_CATEGORY_ORDER = ["Economic", "Geopolitics & Security", "Education", "Demographics", "Political", "Environmental", "Technological", "Legal", "Social"];
+      var SF_HORIZON_CHOICES = ["<6 months", "6-24 months", "2-5 years", "5+ years", "2026-2028", "2027-2030", "2030-2040"];
+      var SF_MANUAL_STAGE_STATUS = { submitted: "R", pre_authorized: "R", under_evaluation: "R", finalized: "A", archived: "X" };
+      var SF_PERTINENCE = { pertinent: "Συναφές", not_pertinent: "Μη συναφές" };
+      var SF_STRENGTH = { weak: "Ασθενές", strong: "Ισχυρό" };
+
+      function sfClean(v) {
+        if (v === null || v === undefined) return "";
+        return String(v).split(String.fromCharCode(8211)).join("-").split(String.fromCharCode(8212)).join("-").split(String.fromCharCode(8213)).join("-");
+      }
+
+      function sfStatus(code) {
+        for (var i = 0; i < SF_STATUSES.length; i++) if (SF_STATUSES[i].code === code) return SF_STATUSES[i];
+        return SF_STATUSES[0];
+      }
+
+      function sfStatusBadge(code) {
+        var s = sfStatus(code);
+        return '<span class="sf-status" style="background:' + s.fill + ';color:' + s.ink + ';" title="' + esc(s.el) + '">' + esc(s.label) + '</span>';
+      }
+
+      function sfSourceLabel(k) {
+        for (var i = 0; i < SF_SOURCES.length; i++) if (SF_SOURCES[i].key === k) return SF_SOURCES[i].label;
+        return k;
+      }
+
+      function sfSourceBadge(k) {
+        return '<span class="sf-src sf-src-' + esc(k) + '">' + esc(sfSourceLabel(k)) + '</span>';
+      }
+
+      function sfCategoryLabel(cat) {
+        if (!cat) return "";
+        var info = sigCategoryInfo(cat);
+        return info ? info.label : cat;
+      }
+
+      function sfHorizonText(h) {
+        if (!h) return "";
+        var norm = sfClean(h);
+        var base = sigHorizonLabel(norm);
+        return base;
+      }
+
+      function sfKey(source, id) { return source + "|" + id; }
+
+      function sfManualSignals() {
+        return (state.signals || []).map(function (m, idx) {
+          var stage = m.stage || "submitted";
+          var code = SF_MANUAL_STAGE_STATUS[stage] || "R";
+          var title = m.signal_title || "";
+          if (!title) {
+            var host = sigHost(m.url);
+            title = host ? "Σύνδεσμος: " + host : "Χειροκίνητο σήμα";
+          }
+          return {
+            source: "manual",
+            signal_id: String(m.id),
+            display_id: "ΧΣ-" + String(idx + 1),
+            title: title,
+            category: m.steep_category || "",
+            category_secondary: "",
+            status_code: code,
+            status_basis: "manual_stage",
+            manual_stage: stage,
+            source_status: stage,
+            strength: (m.signal_strength === "weak" || m.signal_strength === "strong") ? m.signal_strength : "",
+            trend: "",
+            horizon: m.horizon || "",
+            impact: m.impact_score || null,
+            evidence: m.signal_summary || m.submitter_note || "",
+            implication: m.strategic_implication || "",
+            status_reason: "",
+            cyprus_relevance: "",
+            source_url: m.url || "",
+            signal_date: m.source_date || "",
+            data_date: "",
+            submitted_at: m.submitted_at || "",
+            submitted_by: m.submitted_by || "",
+            in_source: true
+          };
+        });
+      }
+
+      function sfAllSignals() {
+        var out = [];
+        (state.reviewSignals || []).forEach(function (s) {
+          if (s.in_source === false) return;
+          out.push(s);
+        });
+        return out.concat(sfManualSignals());
+      }
+
+      function sfFind(key) {
+        var all = sfAllSignals();
+        for (var i = 0; i < all.length; i++) if (sfKey(all[i].source, all[i].signal_id) === key) return all[i];
+        return null;
+      }
+
+      function sfDisplayId(s) {
+        return s.source === "manual" ? (s.display_id || "ΧΣ") : s.signal_id;
+      }
+
+      function sfFeedbackFor(source, id) {
+        return (state.reviewFeedback || []).filter(function (f) { return f.source === source && String(f.signal_id) === String(id); });
+      }
+
+      function sfMyEmail() {
+        return String((state.session && state.session.user && state.session.user.email) || "").toLowerCase();
+      }
+
+      function sfNorm(s) {
+        return sfClean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function sfIdNum(id) {
+        var m = String(id).match(/(\d+)/);
+        return m ? parseInt(m[1], 10) : 0;
+      }
+
+      function sfSortSignals(list) {
+        var srcOrder = { general_foresight: 0, cyprus_foresight: 1, manual: 2 };
+        return list.slice().sort(function (a, b) {
+          if (srcOrder[a.source] !== srcOrder[b.source]) return srcOrder[a.source] - srcOrder[b.source];
+          var pa = String(a.signal_id).charAt(0), pb = String(b.signal_id).charAt(0);
+          if (a.source === "general_foresight" && pa !== pb) return pa < pb ? -1 : 1;
+          return sfIdNum(a.source === "manual" ? a.display_id : a.signal_id) - sfIdNum(b.source === "manual" ? b.display_id : b.signal_id);
+        });
+      }
+
+      function sfFilteredSignals(includeSearch) {
+        var f = state.sfFilters;
+        var q = includeSearch ? sfNorm(f.search).trim() : "";
+        var terms = q ? q.split(/\s+/) : [];
+        var list = sfAllSignals().filter(function (s) {
+          if (f.source !== "all" && s.source !== f.source) return false;
+          if (f.status !== "all" && s.status_code !== f.status) return false;
+          if (f.category !== "all") {
+            if (f.category === "unset") { if (s.category) return false; }
+            else if (s.category !== f.category) return false;
+          }
+          if (f.strength !== "all") {
+            if (f.strength === "unset") { if (s.strength) return false; }
+            else if (s.strength !== f.strength) return false;
+          }
+          var fb = sfFeedbackFor(s.source, s.signal_id);
+          if (f.feedback === "none" && fb.length > 0) return false;
+          if (f.feedback === "any" && fb.length === 0) return false;
+          if (f.feedback === "mine_missing" && fb.some(function (x) { return String(x.user_email).toLowerCase() === sfMyEmail(); })) return false;
+          if (terms.length) {
+            var hay = sfNorm(sfDisplayId(s) + " " + s.signal_id + " " + s.title + " " + sfSourceLabel(s.source) + " " + sfStatus(s.status_code).label + " " + sfCategoryLabel(s.category));
+            for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) === -1) return false;
+          }
+          return true;
+        });
+        return sfSortSignals(list);
+      }
+
+      function sfFeedbackIndicator(s) {
+        var fb = sfFeedbackFor(s.source, s.signal_id);
+        if (!fb.length) return "";
+        var mine = fb.some(function (x) { return String(x.user_email).toLowerCase() === sfMyEmail(); });
+        var total = Math.max(3, (state.members || []).length || 3);
+        return '<span class="sf-fb-ind' + (mine ? " sf-fb-mine" : "") + '" title="' + (mine ? "Έχετε υποβάλει αξιολόγηση" : "Υπάρχει αξιολόγηση") + '">✓ ' + fb.length + "/" + total + '</span>';
+      }
+
+      function sfOptionsHtml() {
+        var list = sfFilteredSignals(true);
+        if (!list.length) return '<div class="sf-empty-opt">Δεν βρέθηκαν σήματα με τα επιλεγμένα κριτήρια.</div>';
+        var h = "";
+        list.forEach(function (s, i) {
+          var key = sfKey(s.source, s.signal_id);
+          var sel = state.sfSelected === key;
+          h += '<button type="button" class="sf-opt' + (i === state.sfActiveIdx ? " sf-active" : "") + '" role="option" id="sf-opt-' + i + '" data-sf-pick="' + esc(key) + '" aria-selected="' + (sel ? "true" : "false") + '">';
+          h += '<span class="sf-opt-id">' + esc(sfDisplayId(s)) + '</span>';
+          h += '<span class="sf-opt-title">' + esc(sfClean(s.title)) + '</span>';
+          h += '<span class="sf-opt-badges">' + sfStatusBadge(s.status_code) + sfFeedbackIndicator(s) + '</span>';
+          h += '<span class="sf-opt-meta">' + sfSourceBadge(s.source);
+          if (s.category) h += '<span class="sf-fb-val">' + esc(sfCategoryLabel(s.category)) + '</span>';
+          if (s.strength) h += '<span class="sf-fb-val">' + esc(SF_STRENGTH[s.strength] || s.strength) + '</span>';
+          h += '</span></button>';
+        });
+        return h;
+      }
+
+      function sfRefreshListbox() {
+        var lb = $("sf-listbox");
+        if (!lb) return;
+        var wasHidden = lb.classList.contains("hidden");
+        lb.innerHTML = sfOptionsHtml();
+        lb.classList.toggle("hidden", !state.sfOpen);
+        var inp = $("sf-search");
+        if (inp) inp.setAttribute("aria-expanded", state.sfOpen ? "true" : "false");
+        var cnt = $("sf-count");
+        if (cnt) cnt.innerHTML = sfCountHtml();
+        if (state.sfOpen && wasHidden && lb.scrollIntoView) {
+          var r = lb.getBoundingClientRect();
+          if (r.bottom > window.innerHeight || r.top < 0) lb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }
+
+      function sfCountHtml() {
+        var all = sfAllSignals();
+        var shown = sfFilteredSignals(true).length;
+        var withFb = all.filter(function (s) { return sfFeedbackFor(s.source, s.signal_id).length > 0; }).length;
+        var bySrc = SF_SOURCES.map(function (src) {
+          return esc(src.label) + ": " + all.filter(function (s) { return s.source === src.key; }).length;
+        }).join(" · ");
+        return '<span><strong>' + shown + '</strong> από ' + all.length + ' σήματα</span><span>' + bySrc + '</span><span>Με αξιολόγηση: <strong>' + withFb + '</strong></span>';
+      }
+
+      function sfDetailHtml(s) {
+        if (!s) return '<div class="sf-card"><h2><span class="section-rule"></span>Στοιχεία σήματος</h2><div class="sf-placeholder">Επιλέξτε ένα σήμα από την αναπτυσσόμενη λίστα για να δείτε τα στοιχεία του και να υποβάλετε την αξιολόγησή σας.</div></div>';
+        var h = '<div class="sf-card" id="sf-detail">';
+        h += '<div class="sf-card-top"><span class="sf-card-id">' + esc(sfDisplayId(s)) + '</span>' + sfSourceBadge(s.source) + sfStatusBadge(s.status_code) + sfFeedbackIndicator(s) + '</div>';
+        h += '<h3 class="sf-card-title">' + esc(sfClean(s.title)) + '</h3>';
+        h += '<dl class="sf-meta">';
+        h += '<div><dt>Κατάσταση (General Foresight)</dt><dd>' + esc(sfStatus(s.status_code).label) + ' (' + esc(sfStatus(s.status_code).el) + ')';
+        if (s.source === "cyprus_foresight" && s.source_status) h += '<br><span class="sf-saved-note">Κατάσταση στο Cyprus Foresight: ' + esc(sfClean(s.source_status)) + (s.status_basis === "general_foresight" ? ", ταξινόμηση κατά General Foresight" : "") + '</span>';
+        if (s.source === "manual") h += '<br><span class="sf-saved-note">Στάδιο χειροκίνητου σήματος: ' + esc(sigStageInfo(s.manual_stage).label) + '</span>';
+        h += '</dd></div>';
+        h += '<div><dt>Κατηγορία</dt><dd>' + (s.category ? esc(sfCategoryLabel(s.category)) : "Δεν έχει οριστεί") + (s.category_secondary ? ' <span class="sf-saved-note">(δευτερεύουσα: ' + esc(sfCategoryLabel(s.category_secondary)) + ')</span>' : "") + '</dd></div>';
+        h += '<div><dt>Τρέχουσα ισχύς</dt><dd>' + (s.strength ? esc(SF_STRENGTH[s.strength] || s.strength) : "Απροσδιόριστη") + (s.trend ? ' <span class="sf-saved-note">(τάση: ' + esc(sfClean(s.trend)) + ')</span>' : "") + '</dd></div>';
+        h += '<div><dt>Ορίζοντας</dt><dd>' + (s.horizon ? esc(sfHorizonText(s.horizon)) : "Δεν έχει οριστεί") + '</dd></div>';
+        h += '<div><dt>Αντίκτυπος</dt><dd>' + (s.impact ? esc(String(s.impact)) + " / 5" : "Δεν έχει βαθμολογηθεί") + (s.attention ? ' <span class="sf-saved-note">(προσοχή: ' + esc(s.attention) + ')</span>' : "") + '</dd></div>';
+        h += '<div><dt>Πηγή</dt><dd>';
+        var url = sigSafeUrl(s.source_url);
+        h += url ? '<a class="sf-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(sigHost(url) || url) + '</a>' : "Δεν υπάρχει σύνδεσμος";
+        h += '</dd></div>';
+        h += '<div><dt>Ημερομηνία σήματος</dt><dd>' + (s.signal_date ? esc(sfClean(s.signal_date)) : (s.submitted_at ? esc(formatDateTimeNicosia(s.submitted_at)) : "Δεν έχει καταγραφεί")) + '</dd></div>';
+        h += '<div><dt>Ημερομηνία δεδομένων</dt><dd>' + (s.data_date ? esc(formatDateEL(s.data_date)) : (s.source === "manual" ? "Χειροκίνητη καταχώριση" : "Δεν έχει καταγραφεί")) + '</dd></div>';
+        if (s.cyprus_relevance) h += '<div><dt>Συνάφεια με την Κύπρο (πρώτη εκτίμηση)</dt><dd>' + esc(sfClean(s.cyprus_relevance)) + '</dd></div>';
+        h += '</dl>';
+        if (s.evidence) h += '<div class="sf-block"><div class="sf-block-title">Τεκμηρίωση</div><div class="sf-block-text">' + esc(sfClean(s.evidence)) + '</div></div>';
+        if (s.implication) h += '<div class="sf-block"><div class="sf-block-title">Στρατηγική σημασία</div><div class="sf-block-text">' + esc(sfClean(s.implication)) + '</div></div>';
+        if (s.status_reason) h += '<div class="sf-block"><div class="sf-block-title">Σκεπτικό κατάστασης</div><div class="sf-block-text">' + esc(sfClean(s.status_reason)) + '</div></div>';
+        h += '</div>';
+        return h;
+      }
+
+      function sfChoice(name, value, label, checked) {
+        return '<label class="sf-choice"><input type="radio" name="' + name + '" value="' + esc(value) + '"' + (checked ? " checked" : "") + '><span>' + esc(label) + '</span></label>';
+      }
+
+      function sfFormHtml(s) {
+        if (!s) return "";
+        var mine = sfFeedbackFor(s.source, s.signal_id).filter(function (x) { return String(x.user_email).toLowerCase() === sfMyEmail(); })[0] || null;
+        var d = (state.sfDraft && state.sfDraft.key === sfKey(s.source, s.signal_id)) ? state.sfDraft : {
+          pertinence: mine ? (mine.pertinence || "") : "",
+          strength_view: mine ? (mine.strength_view || "") : "",
+          proposed_status: mine ? (mine.proposed_status || "") : "",
+          impact_view: mine && mine.impact_view ? String(mine.impact_view) : "",
+          horizon_view: mine ? (mine.horizon_view || "") : "",
+          comment: mine ? (mine.comment || "") : ""
+        };
+        var h = '<div class="sf-card" id="sf-form-card">';
+        h += '<h2><span class="section-rule"></span>Η αξιολόγησή μου</h2>';
+        h += '<form id="sf-form" autocomplete="off">';
+        h += '<div class="sf-form-grid">';
+        h += '<div class="sf-q"><span class="sf-q-label">Συνάφεια με την Κύπρο</span><div class="sf-choices">';
+        h += sfChoice("sf-pertinence", "pertinent", "Συναφές", d.pertinence === "pertinent");
+        h += sfChoice("sf-pertinence", "not_pertinent", "Μη συναφές", d.pertinence === "not_pertinent");
+        h += '</div></div>';
+        h += '<div class="sf-q"><span class="sf-q-label">Εκτίμηση ισχύος</span><div class="sf-choices">';
+        h += sfChoice("sf-strength", "weak", "Ασθενές", d.strength_view === "weak");
+        h += sfChoice("sf-strength", "strong", "Ισχυρό", d.strength_view === "strong");
+        h += '</div></div>';
+        h += '<div class="sf-q"><label class="sf-q-label" for="sf-proposed">Προτεινόμενη κατάσταση</label><select class="select" id="sf-proposed"><option value="">Χωρίς πρόταση</option>';
+        SF_STATUSES.forEach(function (st) {
+          h += '<option value="' + st.code + '"' + (d.proposed_status === st.code ? " selected" : "") + '>' + esc(st.label) + " (" + esc(st.el) + ')</option>';
+        });
+        h += '</select></div>';
+        h += '<div class="sf-q"><span class="sf-q-label">Εκτίμηση αντικτύπου (1 έως 5)</span><div class="sf-choices">';
+        for (var i = 1; i <= 5; i++) h += sfChoice("sf-impact", String(i), String(i), String(d.impact_view) === String(i));
+        h += '</div></div>';
+        h += '<div class="sf-q"><label class="sf-q-label" for="sf-horizon">Ορίζοντας</label><input class="input" id="sf-horizon" list="sf-horizon-list" maxlength="80" placeholder="π.χ. 6-24 months" value="' + esc(sfClean(d.horizon_view)) + '"><datalist id="sf-horizon-list">';
+        var hz = SF_HORIZON_CHOICES.slice();
+        if (s.horizon && hz.indexOf(sfClean(s.horizon)) === -1) hz.unshift(sfClean(s.horizon));
+        hz.forEach(function (x) { h += '<option value="' + esc(x) + '">' + esc(sfHorizonText(x)) + '</option>'; });
+        h += '</datalist></div>';
+        h += '<div class="sf-q sf-q-full"><label class="sf-q-label" for="sf-comment">Σχόλιο</label><textarea class="textarea" id="sf-comment" rows="3" maxlength="4000" placeholder="Προαιρετικό σχόλιο για το σήμα">' + esc(sfClean(d.comment)) + '</textarea></div>';
+        h += '</div>';
+        h += '<div class="sf-actions"><button type="submit" class="btn btn-primary" id="sf-save">' + (mine ? "Ενημέρωση αξιολόγησης" : "Αποθήκευση αξιολόγησης") + '</button>';
+        if (mine) h += '<span class="sf-saved-note">Τελευταία αποθήκευση: ' + esc(formatDateTimeNicosia(mine.updated_at)) + '</span>';
+        h += '</div></form></div>';
+        return h;
+      }
+
+      function sfMajority(values, labels) {
+        var counts = {};
+        var n = 0;
+        values.forEach(function (v) { if (v === null || v === undefined || v === "") return; n++; counts[v] = (counts[v] || 0) + 1; });
+        if (!n) return "Καμία απάντηση";
+        var best = null, bestN = 0, tie = false;
+        Object.keys(counts).forEach(function (k) {
+          if (counts[k] > bestN) { best = k; bestN = counts[k]; tie = false; }
+          else if (counts[k] === bestN) tie = true;
+        });
+        var total = Math.max((state.members || []).length || 3, n);
+        var lab = labels ? (labels[best] || best) : best;
+        if (tie) return "Χωρίς πλειοψηφία: " + Object.keys(counts).sort().map(function (k) { return counts[k] + " από " + total + " " + (labels ? (labels[k] || k) : k); }).join(", ");
+        return bestN + " από " + total + ": " + lab;
+      }
+
+      function sfFeedbackHtml(s) {
+        if (!s) return "";
+        var fb = sfFeedbackFor(s.source, s.signal_id).slice().sort(function (a, b) {
+          return String(a.created_at).localeCompare(String(b.created_at));
+        });
+        var members = state.members || [];
+        var h = '<div class="sf-card" id="sf-feedback-card">';
+        h += '<h2><span class="section-rule"></span>Αξιολογήσεις των μελών (' + fb.length + " από " + Math.max(members.length, 3) + ')</h2>';
+        if (fb.length) {
+          var statusLabels = {};
+          SF_STATUSES.forEach(function (st) { statusLabels[st.code] = st.label; });
+          var impacts = fb.filter(function (x) { return x.impact_view; }).map(function (x) { return Number(x.impact_view); });
+          var avg = impacts.length ? (impacts.reduce(function (a, b) { return a + b; }, 0) / impacts.length) : null;
+          h += '<div class="sf-consensus">';
+          h += '<div class="sf-cons-item"><div class="sf-cons-label">Συνάφεια με την Κύπρο</div><div class="sf-cons-value">' + esc(sfMajority(fb.map(function (x) { return x.pertinence; }), SF_PERTINENCE)) + '</div></div>';
+          h += '<div class="sf-cons-item"><div class="sf-cons-label">Ισχύς</div><div class="sf-cons-value">' + esc(sfMajority(fb.map(function (x) { return x.strength_view; }), SF_STRENGTH)) + '</div></div>';
+          h += '<div class="sf-cons-item"><div class="sf-cons-label">Προτεινόμενη κατάσταση</div><div class="sf-cons-value">' + esc(sfMajority(fb.map(function (x) { return x.proposed_status; }), statusLabels)) + '</div></div>';
+          h += '<div class="sf-cons-item"><div class="sf-cons-label">Μέσος αντίκτυπος</div><div class="sf-cons-value">' + (avg === null ? "Καμία απάντηση" : esc(avg.toFixed(1).replace(".", ",")) + " / 5") + '</div></div>';
+          h += '</div>';
+          h += '<div class="sf-fb-list">';
+          fb.forEach(function (x) {
+            var own = String(x.user_email).toLowerCase() === sfMyEmail();
+            h += '<div class="sf-fb-item' + (own ? " sf-fb-own" : "") + '">';
+            h += '<div class="sf-fb-head"><span class="sf-fb-name">' + esc(memberNameByEmail(x.user_email)) + (own ? " (εσείς)" : "") + '</span><span class="sf-fb-date">' + esc(formatDateTimeNicosia(x.updated_at || x.created_at)) + '</span></div>';
+            h += '<div class="sf-fb-vals">';
+            if (x.pertinence) h += '<span class="sf-fb-val">Συνάφεια: <b>' + esc(SF_PERTINENCE[x.pertinence] || x.pertinence) + '</b></span>';
+            if (x.strength_view) h += '<span class="sf-fb-val">Ισχύς: <b>' + esc(SF_STRENGTH[x.strength_view] || x.strength_view) + '</b></span>';
+            if (x.proposed_status) h += '<span class="sf-fb-val">Κατάσταση: <b>' + esc(sfStatus(x.proposed_status).label) + '</b></span>';
+            if (x.impact_view) h += '<span class="sf-fb-val">Αντίκτυπος: <b>' + esc(String(x.impact_view)) + '/5</b></span>';
+            if (x.horizon_view) h += '<span class="sf-fb-val">Ορίζοντας: <b>' + esc(sfHorizonText(x.horizon_view)) + '</b></span>';
+            h += '</div>';
+            if (x.comment) h += '<div class="sf-fb-comment">' + esc(sfClean(x.comment)) + '</div>';
+            h += '</div>';
+          });
+          h += '</div>';
+        } else {
+          h += '<div class="sf-placeholder">Δεν έχει υποβληθεί ακόμη αξιολόγηση για αυτό το σήμα.</div>';
+        }
+        var missing = members.filter(function (m) {
+          return !fb.some(function (x) { return String(x.user_email).toLowerCase() === String(m.email).toLowerCase(); });
+        }).map(function (m) { return m.display_name; });
+        if (missing.length && fb.length) h += '<div class="sf-missing">Εκκρεμεί αξιολόγηση από: ' + esc(missing.join(", ")) + '</div>';
+        h += '</div>';
+        return h;
+      }
+
+      function sfCaptureDraft() {
+        if (state.sfSkipCapture) { state.sfSkipCapture = false; return; }
+        var form = $("sf-form");
+        if (!form || !state.sfSelected) return;
+        var val = function (name) { var el = form.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; };
+        state.sfDraft = {
+          key: state.sfSelected,
+          pertinence: val("sf-pertinence"),
+          strength_view: val("sf-strength"),
+          proposed_status: $("sf-proposed") ? $("sf-proposed").value : "",
+          impact_view: val("sf-impact"),
+          horizon_view: $("sf-horizon") ? $("sf-horizon").value : "",
+          comment: $("sf-comment") ? $("sf-comment").value : ""
+        };
+      }
+
+      function renderSignalReview() {
+        if (state.activeTab !== "signal-review") return;
+        sfCaptureDraft();
+        var f = state.sfFilters;
+        var h = "";
+        h += '<div class="page-header"><div>';
+        h += '<h1 class="page-title">Αξιολόγηση Σημάτων</h1>';
+        h += '<p class="page-sub">Όλα τα σήματα των ταμπλό General Foresight και Cyprus Foresight, μαζί με τα χειροκίνητα σήματα. Επιλέξτε ένα σήμα από την αναπτυσσόμενη λίστα και καταγράψτε αν είναι συναφές με την Κύπρο, αν το θεωρείτε ασθενές ή ισχυρό, την προτεινόμενη κατάσταση, τον αντίκτυπο και τον ορίζοντα.</p>';
+        h += '</div><div class="header-actions"><button class="btn btn-secondary" data-action="sf-export">Εξαγωγή αξιολογήσεων CSV</button></div></div>';
+
+        if (state.reviewError) h += '<div class="notice-bar">Τα σήματα δεν φορτώθηκαν: ' + esc(state.reviewError) + '</div>';
+
+        h += '<div class="sf-legend"><span>Καταστάσεις General Foresight:</span>';
+        SF_STATUSES.forEach(function (st) {
+          h += '<span class="sf-legend-item">' + sfStatusBadge(st.code) + '<span>' + esc(st.el) + '</span></span>';
+        });
+        h += '</div>';
+
+        h += '<div class="sf-toolbar">';
+        h += '<div class="sf-filters">';
+        h += '<div class="sf-field"><label for="sf-filter-source">Πηγή</label><select class="select" id="sf-filter-source"><option value="all">Όλες οι πηγές</option>';
+        SF_SOURCES.forEach(function (src) { h += '<option value="' + src.key + '"' + (f.source === src.key ? " selected" : "") + '>' + esc(src.label) + '</option>'; });
+        h += '</select></div>';
+        h += '<div class="sf-field"><label for="sf-filter-status">Κατάσταση</label><select class="select" id="sf-filter-status"><option value="all">Όλες οι καταστάσεις</option>';
+        SF_STATUSES.forEach(function (st) { h += '<option value="' + st.code + '"' + (f.status === st.code ? " selected" : "") + '>' + esc(st.label) + " (" + esc(st.el) + ')</option>'; });
+        h += '</select></div>';
+        h += '<div class="sf-field"><label for="sf-filter-category">Κατηγορία</label><select class="select" id="sf-filter-category"><option value="all">Όλες οι κατηγορίες</option>';
+        SF_CATEGORY_ORDER.forEach(function (c) { h += '<option value="' + esc(c) + '"' + (f.category === c ? " selected" : "") + '>' + esc(sfCategoryLabel(c)) + '</option>'; });
+        h += '<option value="unset"' + (f.category === "unset" ? " selected" : "") + '>Χωρίς κατηγορία</option></select></div>';
+        h += '<div class="sf-field"><label for="sf-filter-strength">Ισχύς</label><select class="select" id="sf-filter-strength"><option value="all">Όλες οι βαθμίδες ισχύος</option><option value="weak"' + (f.strength === "weak" ? " selected" : "") + '>Ασθενές</option><option value="strong"' + (f.strength === "strong" ? " selected" : "") + '>Ισχυρό</option><option value="unset"' + (f.strength === "unset" ? " selected" : "") + '>Απροσδιόριστη</option></select></div>';
+        h += '<div class="sf-field"><label for="sf-filter-feedback">Αξιολόγηση</label><select class="select" id="sf-filter-feedback"><option value="all">Όλα τα σήματα</option><option value="none"' + (f.feedback === "none" ? " selected" : "") + '>Χωρίς αξιολόγηση</option><option value="any"' + (f.feedback === "any" ? " selected" : "") + '>Με αξιολόγηση</option><option value="mine_missing"' + (f.feedback === "mine_missing" ? " selected" : "") + '>Χωρίς τη δική μου αξιολόγηση</option></select></div>';
+        h += '</div>';
+
+        var sel = state.sfSelected ? sfFind(state.sfSelected) : null;
+        h += '<div class="sf-combo">';
+        h += '<label class="sf-combo-label" for="sf-search">Επιλογή σήματος</label>';
+        h += '<div class="sf-combo-row">';
+        h += '<input class="input" id="sf-search" type="search" role="combobox" aria-autocomplete="list" aria-controls="sf-listbox" aria-expanded="' + (state.sfOpen ? "true" : "false") + '" placeholder="Αναζήτηση με κωδικό ή τίτλο σήματος" value="' + esc(f.search) + '">';
+        h += '<button type="button" class="btn btn-secondary sf-combo-toggle" id="sf-combo-toggle" data-sf-toggle="1" aria-label="Άνοιγμα λίστας σημάτων">' + (state.sfOpen ? "▲" : "▼") + '</button>';
+        h += '</div>';
+        h += '<div class="sf-listbox' + (state.sfOpen ? "" : " hidden") + '" id="sf-listbox" role="listbox" aria-label="Λίστα σημάτων">' + sfOptionsHtml() + '</div>';
+        h += '<div class="sf-count" id="sf-count">' + sfCountHtml() + '</div>';
+        if (sel && !state.sfOpen) h += '<div class="sf-count"><span>Επιλεγμένο: <strong>' + esc(sfDisplayId(sel)) + '</strong> ' + esc(sfClean(sel.title)) + '</span></div>';
+        h += '</div></div>';
+
+        h += '<div class="sf-layout">';
+        h += '<div>' + sfDetailHtml(sel) + '</div>';
+        h += '<div class="sf-side">' + sfFormHtml(sel) + sfFeedbackHtml(sel) + '</div>';
+        h += '</div>';
+
+        $("tab-signal-review").innerHTML = h;
+        sfBind();
+      }
+
+      function sfBind() {
+        var inp = $("sf-search");
+        if (inp) {
+          inp.addEventListener("input", function () {
+            state.sfFilters.search = inp.value;
+            state.sfOpen = true;
+            state.sfActiveIdx = -1;
+            sfRefreshListbox();
+          });
+          inp.addEventListener("focus", function () {
+            if (!state.sfOpen) { state.sfOpen = true; sfRefreshListbox(); var t = $("sf-combo-toggle"); if (t) t.textContent = "▲"; }
+          });
+          inp.addEventListener("keydown", function (e) {
+            var opts = document.querySelectorAll("#sf-listbox .sf-opt");
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              if (!state.sfOpen) { state.sfOpen = true; sfRefreshListbox(); opts = document.querySelectorAll("#sf-listbox .sf-opt"); }
+              if (!opts.length) return;
+              state.sfActiveIdx = e.key === "ArrowDown" ? Math.min(opts.length - 1, state.sfActiveIdx + 1) : Math.max(0, state.sfActiveIdx - 1);
+              sfRefreshListbox();
+              var act = $("sf-opt-" + state.sfActiveIdx);
+              if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest" });
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              var pick = state.sfActiveIdx >= 0 ? $("sf-opt-" + state.sfActiveIdx) : document.querySelector("#sf-listbox .sf-opt");
+              if (pick) sfSelect(pick.getAttribute("data-sf-pick"));
+            } else if (e.key === "Escape") {
+              state.sfOpen = false;
+              sfRefreshListbox();
+            }
+          });
+        }
+        [["sf-filter-source", "source"], ["sf-filter-status", "status"], ["sf-filter-category", "category"], ["sf-filter-strength", "strength"], ["sf-filter-feedback", "feedback"]].forEach(function (pair) {
+          var el = $(pair[0]);
+          if (!el) return;
+          el.addEventListener("change", function () {
+            state.sfFilters[pair[1]] = el.value;
+            state.sfActiveIdx = -1;
+            state.sfOpen = true;
+            renderSignalReview();
+          });
+        });
+        var form = $("sf-form");
+        if (form) {
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            sfSaveFeedback();
+          });
+        }
+      }
+
+      function sfSelect(key) {
+        sfCaptureDraft();
+        if (state.sfSelected !== key) { state.sfDraft = null; state.sfSkipCapture = true; }
+        state.sfSelected = key;
+        state.sfOpen = false;
+        state.sfActiveIdx = -1;
+        renderSignalReview();
+        var d = $("sf-detail");
+        if (d && window.innerWidth <= 1024 && d.scrollIntoView) d.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function sfSaveFeedback() {
+        var s = state.sfSelected ? sfFind(state.sfSelected) : null;
+        if (!s) return;
+        sfCaptureDraft();
+        var d = state.sfDraft || {};
+        if (!d.pertinence && !d.strength_view && !d.proposed_status && !d.impact_view && !(d.horizon_view || "").trim() && !(d.comment || "").trim()) {
+          showToast("Συμπληρώστε τουλάχιστον ένα πεδίο αξιολόγησης.", "err");
+          return;
+        }
+        var payload = {
+          source: s.source,
+          signal_id: String(s.signal_id),
+          pertinence: d.pertinence || null,
+          strength_view: d.strength_view || null,
+          proposed_status: d.proposed_status || null,
+          impact_view: d.impact_view ? parseInt(d.impact_view, 10) : null,
+          horizon_view: (d.horizon_view || "").trim() ? sfClean(d.horizon_view).trim().slice(0, 80) : null,
+          comment: (d.comment || "").trim() ? sfClean(d.comment).trim().slice(0, 4000) : null
+        };
+        var btn = $("sf-save");
+        if (btn) btn.disabled = true;
+        var res = await sb.from("mosap_signal_feedback").upsert(payload, { onConflict: "source,signal_id,user_email" });
+        if (btn) btn.disabled = false;
+        if (res.error) {
+          showToast("Η αξιολόγηση δεν αποθηκεύτηκε: " + res.error.message, "err");
+          return;
+        }
+        state.sfDraft = null;
+        await sfLoadReviewData();
+        renderSignalReview();
+        updateNavCounts();
+        showToast("Η αξιολόγηση αποθηκεύτηκε.", "ok");
+      }
+
+      async function sfLoadReviewData() {
+        var results = await Promise.all([
+          sb.from("mosap_signals").select("*").order("source", { ascending: true }).order("signal_id", { ascending: true }),
+          sb.from("mosap_signal_feedback").select("*").order("updated_at", { ascending: false })
+        ]);
+        if (results[0] && !results[0].error && Array.isArray(results[0].data)) {
+          state.reviewSignals = results[0].data;
+          state.reviewError = "";
+        } else if (results[0] && results[0].error) {
+          state.reviewError = results[0].error.message || "σφάλμα";
+        }
+        if (results[1] && !results[1].error && Array.isArray(results[1].data)) state.reviewFeedback = results[1].data;
+      }
+
+      function sfExportCsv() {
+        var header = ["Πηγή", "Κωδικός σήματος", "Τίτλος σήματος", "Κατάσταση σήματος", "Κατηγορία", "Τρέχουσα ισχύς", "Μέλος", "Συνάφεια με την Κύπρο", "Εκτίμηση ισχύος", "Προτεινόμενη κατάσταση", "Εκτίμηση αντικτύπου", "Ορίζοντας", "Σχόλιο", "Πρώτη υποβολή", "Τελευταία ενημέρωση"];
+        var csvCell = function (v) {
+          var s = sfClean(v === null || v === undefined ? "" : v).replace(/"/g, '""');
+          return '"' + s + '"';
+        };
+        var lines = [header.map(csvCell).join(",")];
+        var rows = (state.reviewFeedback || []).slice().sort(function (a, b) {
+          var ka = a.source + "|" + a.signal_id, kb = b.source + "|" + b.signal_id;
+          if (ka !== kb) return ka < kb ? -1 : 1;
+          return String(a.user_email).localeCompare(String(b.user_email));
+        });
+        rows.forEach(function (x) {
+          var s = sfFind(sfKey(x.source, x.signal_id));
+          lines.push([
+            sfSourceLabel(x.source),
+            s ? sfDisplayId(s) : x.signal_id,
+            s ? s.title : "",
+            s ? sfStatus(s.status_code).label : "",
+            s && s.category ? sfCategoryLabel(s.category) : "",
+            s && s.strength ? (SF_STRENGTH[s.strength] || s.strength) : "",
+            memberNameByEmail(x.user_email),
+            x.pertinence ? (SF_PERTINENCE[x.pertinence] || x.pertinence) : "",
+            x.strength_view ? (SF_STRENGTH[x.strength_view] || x.strength_view) : "",
+            x.proposed_status ? sfStatus(x.proposed_status).label : "",
+            x.impact_view || "",
+            x.horizon_view || "",
+            x.comment || "",
+            formatDateTimeNicosia(x.created_at),
+            formatDateTimeNicosia(x.updated_at)
+          ].map(csvCell).join(","));
+        });
+        var blob = new Blob([String.fromCharCode(0xFEFF) + lines.join(String.fromCharCode(13, 10))], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "mosap-axiologiseis-simaton-" + todayNicosia() + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(rows.length ? "Η εξαγωγή CSV ολοκληρώθηκε." : "Δεν υπάρχουν ακόμη αξιολογήσεις. Εξήχθη μόνο η κεφαλίδα.", "ok");
+      }
+
       /* ===== GLOBAL EVENT DELEGATION ===== */
 
       document.addEventListener("click", async function (e) {
-        var el = e.target.closest("[data-tab], [data-jump-tab], [data-jump-tasks], [data-action], [data-open-project], [data-task-tab], [data-task-status], [data-edit-task], [data-delete-task], [data-toggle-task-note], [data-sort-col], [data-note-kind], [data-edit-note], [data-delete-note], [data-edit-project], [data-delete-project], [data-toggle-home], [data-signal-stage], [data-signal-stage-to], [data-edit-signal], [data-delete-signal], [data-cal-nav], [data-cal-task], [data-cal-day], [data-approve-task]");
+        var el = e.target.closest("[data-tab], [data-jump-tab], [data-jump-tasks], [data-action], [data-open-project], [data-task-tab], [data-task-status], [data-edit-task], [data-delete-task], [data-toggle-task-note], [data-sort-col], [data-note-kind], [data-edit-note], [data-delete-note], [data-edit-project], [data-delete-project], [data-toggle-home], [data-signal-stage], [data-signal-stage-to], [data-edit-signal], [data-delete-signal], [data-cal-nav], [data-cal-task], [data-cal-day], [data-approve-task], [data-sf-pick], [data-sf-toggle]");
         if (!el) return;
 
         if (el.hasAttribute("data-cal-nav")) {
@@ -4232,6 +4944,17 @@
         }
         if (el.hasAttribute("data-approve-task")) {
           openApproveModal(el.getAttribute("data-approve-task"));
+          return;
+        }
+
+        if (el.hasAttribute("data-sf-pick")) {
+          sfSelect(el.getAttribute("data-sf-pick"));
+          return;
+        }
+        if (el.hasAttribute("data-sf-toggle")) {
+          state.sfOpen = !state.sfOpen;
+          renderSignalReview();
+          if (state.sfOpen && $("sf-search")) $("sf-search").focus();
           return;
         }
 
@@ -4382,6 +5105,7 @@
         else if (action === "new-note") openNoteModal(null);
         else if (action === "new-project") openProjectModal(null);
         else if (action === "export-csv") exportTasksCsv();
+        else if (action === "sf-export") sfExportCsv();
       });
 
       $("modal-root").addEventListener("click", function (e) {
@@ -4389,6 +5113,16 @@
       });
 
       $("brand-home").onclick = function () { setActiveTab("home"); };
+
+      document.addEventListener("click", function (e) {
+        if (state.activeTab !== "signal-review" || !state.sfOpen) return;
+        if (e.target.closest(".sf-combo")) return;
+        state.sfOpen = false;
+        var lb = $("sf-listbox");
+        if (lb) lb.classList.add("hidden");
+        var t = $("sf-combo-toggle");
+        if (t) t.textContent = "▼";
+      });
 
       /* ===== LOGIN HANDLERS ===== */
 
