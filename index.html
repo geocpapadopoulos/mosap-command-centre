@@ -1766,6 +1766,52 @@
       .topbar-inner .brand { flex: 0 0 auto; }
       .topbar-inner .user-area { margin-left: auto; }
     }
+
+    /* Visible list of all signals for evaluation */
+    #tab-signal-review .sf-all-card { margin-bottom: 16px; padding: 16px; scroll-margin-top: 120px; }
+    #tab-signal-review .sf-all-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    #tab-signal-review .sf-all-head h2 { margin: 0; }
+    #tab-signal-review .sf-all-hint { font-size: 0.8rem; color: var(--text-muted); }
+    #tab-signal-review .sf-all-count { margin-bottom: 10px; }
+    #tab-signal-review #sf-reset-filters:disabled { display: none; }
+    #tab-signal-review .sf-all-scroll { max-height: 640px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); overscroll-behavior-y: auto; }
+    #tab-signal-review .sf-all-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 0.84rem; }
+    #tab-signal-review .sf-all-table th { position: sticky; top: 0; z-index: 2; background: #eef2f7; color: var(--navy); text-align: left; padding: 10px 8px; font-size: 0.74rem; font-weight: 700; border-bottom: 1px solid var(--border-strong); vertical-align: bottom; }
+    #tab-signal-review .sf-all-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: left; overflow-wrap: anywhere; background: #fff; }
+    #tab-signal-review .sf-all-table tbody tr { cursor: pointer; }
+    #tab-signal-review .sf-all-table tbody tr:hover td { background: var(--cobalt-soft, #f1f5fd); }
+    #tab-signal-review .sf-all-table tbody tr.sf-all-selected td { background: #e8f0fe; }
+    #tab-signal-review .sf-all-table tbody tr.sf-all-selected td:first-child { box-shadow: inset 3px 0 0 var(--cobalt); }
+    #tab-signal-review .sf-all-id { font-weight: 700; color: var(--navy); font-size: 0.78rem; }
+    #tab-signal-review .sf-all-title { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--text); text-align: left; font-weight: 600; line-height: 1.45; cursor: pointer; overflow-wrap: anywhere; }
+    #tab-signal-review .sf-all-title:hover { color: var(--cobalt); text-decoration: underline; }
+    #tab-signal-review .sf-all-title:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+    #tab-signal-review .sf-all-table .sf-src, #tab-signal-review .sf-all-table .sf-status { white-space: normal; }
+    #tab-signal-review .sf-all-gloss { display: block; margin-top: 3px; font-size: 0.73rem; color: var(--text-muted); }
+    #tab-signal-review .sf-all-fb { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; font-size: 0.74rem; color: var(--text-muted); line-height: 1.35; }
+    #tab-signal-review .sf-selected-area { scroll-margin-top: 120px; border-radius: var(--radius); outline: none; }
+    #tab-signal-review .sf-selected-area.sf-flash { animation: sfHighlight 1.8s ease-out; }
+    @keyframes sfHighlight { 0%, 35% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.45); } 100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0); } }
+    @media (prefers-reduced-motion: reduce) { #tab-signal-review .sf-selected-area.sf-flash { animation: none; } }
+    @media (max-width: 800px) {
+      #tab-signal-review .sf-all-card { padding: 10px; }
+      #tab-signal-review .sf-all-scroll { max-height: 70vh; border: 0; }
+      #tab-signal-review .sf-all-table, #tab-signal-review .sf-all-table tbody { display: block; width: 100%; }
+      #tab-signal-review .sf-all-table colgroup, #tab-signal-review .sf-all-table thead { display: none; }
+      #tab-signal-review .sf-all-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; padding: 11px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; }
+      #tab-signal-review .sf-all-table tbody tr.sf-all-selected { border-color: var(--cobalt); box-shadow: inset 3px 0 0 var(--cobalt); background: #e8f0fe; }
+      #tab-signal-review .sf-all-table tbody tr:hover, #tab-signal-review .sf-all-table tbody tr:hover td { background: transparent; }
+      #tab-signal-review .sf-all-table td, #tab-signal-review .sf-all-table tbody tr.sf-all-selected td { padding: 0; border: 0; background: transparent; box-shadow: none; min-width: 0; }
+      #tab-signal-review .sf-all-table td.sf-all-cell-title, #tab-signal-review .sf-all-table td.sf-all-cell-feedback { grid-column: 1 / -1; }
+      #tab-signal-review .sf-all-table td.sf-all-cell-id { grid-column: 1; grid-row: 1; }
+      #tab-signal-review .sf-all-table td.sf-all-cell-title { grid-row: 2; }
+      #tab-signal-review .sf-all-table td.sf-all-cell-source { grid-column: 2; grid-row: 1; text-align: right; }
+      #tab-signal-review .sf-all-title { font-size: 0.92rem; }
+      #tab-signal-review .sf-mobile-label { display: block; font-size: 0.68rem; color: var(--text-muted); font-weight: 700; margin-bottom: 2px; }
+      #tab-signal-review .sf-all-gloss { display: inline; margin: 0 0 0 5px; }
+    }
+    @media (min-width: 801px) { #tab-signal-review .sf-mobile-label { display: none; } }
+
     .home-tasks-mobile { display: none; }
     @media (max-width: 820px) {
       .home-tasks-desktop { display: none; }
@@ -4526,7 +4572,9 @@
         var lb = $("sf-listbox");
         if (!lb) return;
         var wasHidden = lb.classList.contains("hidden");
-        lb.innerHTML = sfOptionsHtml();
+        lb.innerHTML = state.sfOpen ? sfOptionsHtml() : "";
+        var toggle = $("sf-combo-toggle");
+        if (toggle) toggle.textContent = state.sfOpen ? "▲" : "▼";
         lb.classList.toggle("hidden", !state.sfOpen);
         var inp = $("sf-search");
         if (inp) inp.setAttribute("aria-expanded", state.sfOpen ? "true" : "false");
@@ -4549,7 +4597,7 @@
       }
 
       function sfDetailHtml(s) {
-        if (!s) return '<div class="sf-card"><h2><span class="section-rule"></span>Στοιχεία σήματος</h2><div class="sf-placeholder">Επιλέξτε ένα σήμα από την αναπτυσσόμενη λίστα για να δείτε τα στοιχεία του και να υποβάλετε την αξιολόγησή σας.</div></div>';
+        if (!s) return '<div class="sf-card"><h2><span class="section-rule"></span>Στοιχεία σήματος</h2><div class="sf-placeholder">Επιλέξτε ένα σήμα από τον κατάλογο για να δείτε τα στοιχεία του και να υποβάλετε την αξιολόγησή σας.</div></div>';
         var h = '<div class="sf-card" id="sf-detail">';
         h += '<div class="sf-card-top"><span class="sf-card-id">' + esc(sfDisplayId(s)) + '</span>' + sfSourceBadge(s.source) + sfStatusBadge(s.status_code) + sfFeedbackIndicator(s) + '</div>';
         h += '<h3 class="sf-card-title">' + esc(sfClean(s.title)) + '</h3>';
@@ -4703,6 +4751,74 @@
         };
       }
 
+      function sfAllRowsHtml() {
+        var list = sfFilteredSignals(true);
+        if (!list.length) {
+          var msg = sfAllSignals().length ? "Δεν βρέθηκαν σήματα με τα επιλεγμένα κριτήρια." : "Δεν υπάρχουν διαθέσιμα σήματα.";
+          return '<tr class="sf-all-empty"><td colspan="7">' + msg + '</td></tr>';
+        }
+        var fbMap = new Map();
+        (state.reviewFeedback || []).forEach(function (f) {
+          var k = sfKey(f.source, f.signal_id);
+          if (!fbMap.has(k)) fbMap.set(k, []);
+          fbMap.get(k).push(f);
+        });
+        var me = sfMyEmail();
+        var total = Math.max(3, (state.members || []).length || 3);
+        var out = [];
+        list.forEach(function (s) {
+          var key = sfKey(s.source, s.signal_id);
+          var selected = state.sfSelected === key;
+          var st = sfStatus(s.status_code);
+          var fb = fbMap.get(key) || [];
+          var evalHtml = '<span>Χωρίς αξιολόγηση</span>';
+          if (fb.length) {
+            var mine = fb.some(function (x) { return String(x.user_email).toLowerCase() === me; });
+            evalHtml = '<span class="sf-fb-ind' + (mine ? " sf-fb-mine" : "") + '" title="' + (mine ? "Έχετε υποβάλει αξιολόγηση" : "Υπάρχει αξιολόγηση") + '">✓ ' + fb.length + "/" + total + '</span>';
+            evalHtml += '<span>' + esc(sfClean(sfMajority(fb.map(function (x) { return x.pertinence; }), SF_PERTINENCE))) + '</span>';
+            evalHtml += '<span>' + esc(sfClean(sfMajority(fb.map(function (x) { return x.strength_view; }), SF_STRENGTH))) + '</span>';
+          }
+          out.push('<tr role="row" class="' + (selected ? "sf-all-selected" : "") + '" data-sf-row="' + esc(key) + '"' + (selected ? ' aria-current="true"' : '') + '>' +
+            '<td role="cell" class="sf-all-cell-id sf-all-id">' + esc(sfClean(sfDisplayId(s))) + '</td>' +
+            '<td role="cell" class="sf-all-cell-title"><button type="button" class="sf-all-title" aria-pressed="' + (selected ? "true" : "false") + '">' + esc(sfClean(s.title)) + '</button></td>' +
+            '<td role="cell" class="sf-all-cell-source">' + sfSourceBadge(s.source) + '</td>' +
+            '<td role="cell">' + sfStatusBadge(s.status_code) + '<span class="sf-all-gloss">' + esc(st.el) + '</span></td>' +
+            '<td role="cell"><span class="sf-mobile-label">Κατηγορία</span>' + esc(s.category ? sfClean(sfCategoryLabel(s.category)) : "Δεν έχει οριστεί") + '</td>' +
+            '<td role="cell"><span class="sf-mobile-label">Ισχύς</span>' + esc(s.strength ? sfClean(SF_STRENGTH[s.strength] || s.strength) : "Απροσδιόριστη") + '</td>' +
+            '<td role="cell" class="sf-all-cell-feedback"><span class="sf-mobile-label">Αξιολογήσεις</span><div class="sf-all-fb">' + evalHtml + '</div></td>' +
+            '</tr>');
+        });
+        return out.join("");
+      }
+
+      function sfAllCountHtml() {
+        return '<strong>' + sfFilteredSignals(true).length + '</strong> από ' + sfAllSignals().length + ' σήματα';
+      }
+
+      function sfAllTableHtml() {
+        return '<div class="sf-card sf-all-card" id="sf-all-card">' +
+          '<div class="sf-all-head"><h2><span class="section-rule"></span>Κατάλογος σημάτων</h2><span class="sf-all-hint">Επιλέξτε ένα σήμα για να δείτε τα στοιχεία του και να υποβάλετε την αξιολόγησή σας.</span></div>' +
+          '<div class="sf-count sf-all-count" id="sf-all-count" aria-live="polite"><span>' + sfAllCountHtml() + '</span><button type="button" class="btn btn-secondary" id="sf-reset-filters" style="padding:2px 10px;font-size:0.76rem;"' + (sfHasFilters() ? "" : " disabled") + '>Επαναφορά φίλτρων</button></div>' +
+          '<div class="sf-all-scroll" id="sf-all-scroll" role="region" aria-label="Κατάλογος σημάτων" tabindex="0">' +
+          '<table class="sf-all-table" id="sf-all-table" role="table">' +
+          '<colgroup><col style="width:7%"><col style="width:29%"><col style="width:11%"><col style="width:14%"><col style="width:12%"><col style="width:9%"><col style="width:18%"></colgroup>' +
+          '<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Κωδικός</th><th role="columnheader" scope="col">Τίτλος</th><th role="columnheader" scope="col">Πηγή</th><th role="columnheader" scope="col">Κατάσταση</th><th role="columnheader" scope="col">Κατηγορία</th><th role="columnheader" scope="col">Ισχύς</th><th role="columnheader" scope="col">Αξιολογήσεις</th></tr></thead>' +
+          '<tbody role="rowgroup" id="sf-all-body">' + sfAllRowsHtml() + '</tbody></table></div></div>';
+      }
+
+      function sfHasFilters() {
+        var f = state.sfFilters;
+        return Object.keys(f).some(function (k) { return k === "search" ? !!String(f[k] || "").trim() : f[k] !== "all"; });
+      }
+
+      function sfScrollTo(el) {
+        if (!el) return;
+        var topbar = document.querySelector(".topbar");
+        if (topbar) el.style.scrollMarginTop = (Math.ceil(topbar.getBoundingClientRect().height) + 12) + "px";
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+
       function renderSignalReview() {
         if (state.activeTab !== "signal-review") return;
         sfCaptureDraft();
@@ -4710,7 +4826,7 @@
         var h = "";
         h += '<div class="page-header"><div>';
         h += '<h1 class="page-title">Αξιολόγηση Σημάτων</h1>';
-        h += '<p class="page-sub">Όλα τα σήματα των ταμπλό General Foresight και Cyprus Foresight, μαζί με τα χειροκίνητα σήματα. Επιλέξτε ένα σήμα από την αναπτυσσόμενη λίστα και καταγράψτε αν είναι συναφές με την Κύπρο, αν το θεωρείτε ασθενές ή ισχυρό, την προτεινόμενη κατάσταση, τον αντίκτυπο και τον ορίζοντα.</p>';
+        h += '<p class="page-sub">Όλα τα σήματα των ταμπλό General Foresight και Cyprus Foresight, μαζί με τα χειροκίνητα σήματα. Επιλέξτε ένα σήμα από τον κατάλογο ή από την αναπτυσσόμενη λίστα και καταγράψτε αν είναι συναφές με την Κύπρο, αν το θεωρείτε ασθενές ή ισχυρό, την προτεινόμενη κατάσταση, τον αντίκτυπο και τον ορίζοντα.</p>';
         h += '</div><div class="header-actions"><button class="btn btn-secondary" data-action="sf-export">Εξαγωγή αξιολογήσεων CSV</button></div></div>';
 
         if (state.reviewError) h += '<div class="notice-bar">Τα σήματα δεν φορτώθηκαν: ' + esc(state.reviewError) + '</div>';
@@ -4743,18 +4859,42 @@
         h += '<input class="input" id="sf-search" type="search" role="combobox" aria-autocomplete="list" aria-controls="sf-listbox" aria-expanded="' + (state.sfOpen ? "true" : "false") + '" placeholder="Αναζήτηση με κωδικό ή τίτλο σήματος" value="' + esc(f.search) + '">';
         h += '<button type="button" class="btn btn-secondary sf-combo-toggle" id="sf-combo-toggle" data-sf-toggle="1" aria-label="Άνοιγμα λίστας σημάτων">' + (state.sfOpen ? "▲" : "▼") + '</button>';
         h += '</div>';
-        h += '<div class="sf-listbox' + (state.sfOpen ? "" : " hidden") + '" id="sf-listbox" role="listbox" aria-label="Λίστα σημάτων">' + sfOptionsHtml() + '</div>';
+        h += '<div class="sf-listbox' + (state.sfOpen ? "" : " hidden") + '" id="sf-listbox" role="listbox" aria-label="Λίστα σημάτων">' + (state.sfOpen ? sfOptionsHtml() : "") + '</div>';
         h += '<div class="sf-count" id="sf-count">' + sfCountHtml() + '</div>';
         if (sel && !state.sfOpen) h += '<div class="sf-count"><span>Επιλεγμένο: <strong>' + esc(sfDisplayId(sel)) + '</strong> ' + esc(sfClean(sel.title)) + '</span></div>';
         h += '</div></div>';
 
-        h += '<div class="sf-layout">';
-        h += '<div>' + sfDetailHtml(sel) + '</div>';
-        h += '<div class="sf-side">' + sfFormHtml(sel) + sfFeedbackHtml(sel) + '</div>';
-        h += '</div>';
+        h += sfAllTableHtml();
+        if (sel) {
+          h += '<div id="sf-selected-area" class="sf-selected-area" tabindex="-1" aria-label="Επιλεγμένο σήμα">';
+          h += '<div class="sf-all-head"><button type="button" class="btn btn-secondary" id="sf-back-to-list">Επιστροφή στον κατάλογο</button></div>';
+          h += '<div class="sf-layout">';
+          h += '<div>' + sfDetailHtml(sel) + '</div>';
+          h += '<div class="sf-side">' + sfFormHtml(sel) + sfFeedbackHtml(sel) + '</div>';
+          h += '</div></div>';
+        }
 
+        var prevScroll = $("sf-all-scroll");
+        var savedScroll = prevScroll ? prevScroll.scrollTop : (state.sfListScroll || 0);
+        var active = document.activeElement;
+        var restoreSearch = active && active.id === "sf-search";
+        var caret = null;
+        if (restoreSearch) {
+          try { caret = [active.selectionStart, active.selectionEnd]; } catch (err) { caret = null; }
+        }
         $("tab-signal-review").innerHTML = h;
+        var newScroll = $("sf-all-scroll");
+        if (newScroll) {
+          newScroll.scrollTop = savedScroll;
+          newScroll.addEventListener("scroll", function () { state.sfListScroll = newScroll.scrollTop; }, { passive: true });
+        }
         sfBind();
+        if (restoreSearch && $("sf-search")) {
+          $("sf-search").focus({ preventScroll: true });
+          if (caret) {
+            try { $("sf-search").setSelectionRange(caret[0], caret[1]); } catch (err) {}
+          }
+        }
       }
 
       function sfBind() {
@@ -4762,12 +4902,8 @@
         if (inp) {
           inp.addEventListener("input", function () {
             state.sfFilters.search = inp.value;
-            state.sfOpen = true;
             state.sfActiveIdx = -1;
-            sfRefreshListbox();
-          });
-          inp.addEventListener("focus", function () {
-            if (!state.sfOpen) { state.sfOpen = true; sfRefreshListbox(); var t = $("sf-combo-toggle"); if (t) t.textContent = "▲"; }
+            sfApplyFilters();
           });
           inp.addEventListener("keydown", function (e) {
             var opts = document.querySelectorAll("#sf-listbox .sf-opt");
@@ -4781,6 +4917,7 @@
               if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest" });
             } else if (e.key === "Enter") {
               e.preventDefault();
+              if (!state.sfOpen) return;
               var pick = state.sfActiveIdx >= 0 ? $("sf-opt-" + state.sfActiveIdx) : document.querySelector("#sf-listbox .sf-opt");
               if (pick) sfSelect(pick.getAttribute("data-sf-pick"));
             } else if (e.key === "Escape") {
@@ -4795,10 +4932,37 @@
           el.addEventListener("change", function () {
             state.sfFilters[pair[1]] = el.value;
             state.sfActiveIdx = -1;
-            state.sfOpen = true;
-            renderSignalReview();
+            sfApplyFilters();
           });
         });
+        var body = $("sf-all-body");
+        if (body) {
+          body.addEventListener("click", function (e) {
+            var row = e.target.closest("tr[data-sf-row]");
+            if (row && body.contains(row)) sfSelect(row.getAttribute("data-sf-row"));
+          });
+        }
+        var reset = $("sf-reset-filters");
+        if (reset) {
+          reset.addEventListener("click", function () {
+            Object.keys(state.sfFilters).forEach(function (k) { state.sfFilters[k] = k === "search" ? "" : "all"; });
+            state.sfActiveIdx = -1;
+            if ($("sf-search")) $("sf-search").value = "";
+            ["source", "status", "category", "strength", "feedback"].forEach(function (k) {
+              var el = $("sf-filter-" + k);
+              if (el) el.value = "all";
+            });
+            sfApplyFilters();
+          });
+        }
+        var back = $("sf-back-to-list");
+        if (back) {
+          back.addEventListener("click", function () {
+            sfScrollTo($("sf-all-card"));
+            var box = $("sf-all-scroll");
+            if (box) box.focus({ preventScroll: true });
+          });
+        }
         var form = $("sf-form");
         if (form) {
           form.addEventListener("submit", function (e) {
@@ -4808,6 +4972,19 @@
         }
       }
 
+      function sfApplyFilters() {
+        state.sfListScroll = 0;
+        var body = $("sf-all-body");
+        if (body) body.innerHTML = sfAllRowsHtml();
+        var box = $("sf-all-scroll");
+        if (box) box.scrollTop = 0;
+        var count = $("sf-all-count");
+        if (count && count.firstElementChild) count.firstElementChild.innerHTML = sfAllCountHtml();
+        var reset = $("sf-reset-filters");
+        if (reset) reset.disabled = !sfHasFilters();
+        sfRefreshListbox();
+      }
+
       function sfSelect(key) {
         sfCaptureDraft();
         if (state.sfSelected !== key) { state.sfDraft = null; state.sfSkipCapture = true; }
@@ -4815,8 +4992,12 @@
         state.sfOpen = false;
         state.sfActiveIdx = -1;
         renderSignalReview();
-        var d = $("sf-detail");
-        if (d && window.innerWidth <= 1024 && d.scrollIntoView) d.scrollIntoView({ behavior: "smooth", block: "start" });
+        var d = $("sf-selected-area");
+        if (d) {
+          d.classList.add("sf-flash");
+          d.focus({ preventScroll: true });
+          sfScrollTo(d);
+        }
       }
 
       async function sfSaveFeedback() {
